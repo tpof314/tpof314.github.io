@@ -35,7 +35,7 @@
         }
         /* Custom scrollbar inside card content if needed */
         .card-content {
-            max-height: calc(100vh - 360px);
+            max-height: calc(100vh - 400px);
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
         }
@@ -45,6 +45,35 @@
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
+        }
+
+        /* ---- Larger mobile font sizes (overrides Tailwind CDN defaults) ---- */
+        .text-xs {
+            font-size: 0.9375rem !important;   /* 15px, was 12px */
+            line-height: 1.3rem !important;
+        }
+        .text-sm {
+            font-size: 1.0625rem !important;   /* 17px, was 14px */
+            line-height: 1.5rem !important;
+        }
+        .text-base {
+            font-size: 1.125rem !important;    /* 18px, was 16px */
+            line-height: 1.6rem !important;
+        }
+        .text-lg {
+            font-size: 1.375rem !important;    /* 22px, was 18px */
+            line-height: 1.75rem !important;
+        }
+        .text-xl {
+            font-size: 1.625rem !important;    /* 26px, was 20px */
+            line-height: 2rem !important;
+        }
+        /* Small badges/pills need a touch more padding so bigger text doesn't feel cramped */
+        .rounded-full.px-2.py-0\.5,
+        .rounded-md.px-2.py-0\.5,
+        .rounded-md.px-2.py-1 {
+            padding-top: 0.3rem !important;
+            padding-bottom: 0.3rem !important;
         }
     </style>
 </head>
