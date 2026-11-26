@@ -1,0 +1,1177 @@
+{
+  "sources": {
+    "system-design": {
+      "title": "System Design: The Complete Guide",
+      "url": "https://www.systemdesignhandbook.com/guides/system-design/"
+    },
+    "ai-system-design": {
+      "title": "AI System Design: A Complete Guide",
+      "url": "https://www.systemdesignhandbook.com/guides/ai-system-design/"
+    },
+    "ml-system-design": {
+      "title": "ML System Design: A Complete Guide",
+      "url": "https://www.systemdesignhandbook.com/guides/ml-system-design/"
+    },
+    "system-design-primer": {
+      "title": "System Design Primer",
+      "url": "https://www.systemdesignhandbook.com/guides/system-design-primer/"
+    },
+    "system-design-fundamentals": {
+      "title": "System Design Fundamentals",
+      "url": "https://www.systemdesignhandbook.com/guides/system-design-fundamentals/"
+    },
+    "design-dropbox": {
+      "title": "Design a Cloud Storage System Like Dropbox",
+      "url": "https://www.systemdesignhandbook.com/guides/design-dropbox/"
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which of these is a non-functional requirement?",
+      "options": [
+        "Users can post photos",
+        "p99 latency under 100 ms",
+        "Users can follow other users",
+        "Search suggestions update as you type"
+      ],
+      "answer": 1,
+      "explanation": "Non-functional requirements describe how the system performs (latency, uptime, throughput). The others are features.",
+      "tags": [
+        "Fundamentals"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 2,
+      "question": "\"99% of requests complete under 200 ms\" is an example of a…",
+      "options": [
+        "SLI",
+        "SLA",
+        "SLO",
+        "RPO"
+      ],
+      "answer": 2,
+      "explanation": "An SLO is a target. An SLI is the measured metric, and an SLA is the contract with users.",
+      "tags": [
+        "Fundamentals",
+        "Reliability",
+        "Observability"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 3,
+      "question": "Why measure latency with p95/p99 instead of the average?",
+      "options": [
+        "Percentiles are cheaper to compute",
+        "Averages hide the experience of the slowest users",
+        "Averages are always too high",
+        "p99 also measures throughput"
+      ],
+      "answer": 1,
+      "explanation": "A good average can hide a long tail of slow requests. Percentiles expose it.",
+      "tags": [
+        "Fundamentals",
+        "Observability"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 4,
+      "question": "What should you do first in a system design interview?",
+      "options": [
+        "Draw the database schema",
+        "Choose a cloud provider",
+        "Clarify requirements and expected scale",
+        "Write the API code"
+      ],
+      "answer": 2,
+      "explanation": "Clarifying functional/non-functional requirements and scale (DAU, QPS, data growth) prevents over- or under-designing.",
+      "tags": [
+        "Fundamentals"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 5,
+      "question": "Throughput measures…",
+      "options": [
+        "The time to process a single request",
+        "The number of requests handled per second",
+        "The percentage of uptime",
+        "The size of a response payload"
+      ],
+      "answer": 1,
+      "explanation": "Throughput is volume (RPS/QPS). Latency is the time for one request.",
+      "tags": [
+        "Fundamentals"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 6,
+      "question": "Which three goals does the fundamentals guide say every design must balance?",
+      "options": [
+        "Scalability, reliability, performance",
+        "Cost, security, usability",
+        "Speed, simplicity, style",
+        "Latency, storage, bandwidth"
+      ],
+      "answer": 0,
+      "explanation": "Scalability, reliability and performance often compete, so trade-offs are central to design.",
+      "tags": [
+        "Fundamentals"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 7,
+      "question": "Vertical scaling means…",
+      "options": [
+        "Adding more machines",
+        "Adding CPU/RAM to a single machine",
+        "Splitting data by a shard key",
+        "Caching content in a CDN"
+      ],
+      "answer": 1,
+      "explanation": "Scale-up adds resources to one machine. Scale-out (horizontal) adds more machines.",
+      "tags": [
+        "Scalability"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 8,
+      "question": "Main drawback of vertical scaling?",
+      "options": [
+        "It requires rewriting code",
+        "Hard hardware limit and a single point of failure",
+        "Data consistency across nodes",
+        "It needs a load balancer"
+      ],
+      "answer": 1,
+      "explanation": "One machine can only grow so far, gets very expensive, and its failure takes the system down.",
+      "tags": [
+        "Scalability"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 9,
+      "question": "Why are stateless application servers easy to scale?",
+      "options": [
+        "They need no database",
+        "They use less memory",
+        "Any instance can serve any request",
+        "They avoid network calls"
+      ],
+      "answer": 2,
+      "explanation": "With no per-user state on the server, you can add instances behind a load balancer freely.",
+      "tags": [
+        "Scalability",
+        "Load Balancing"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 10,
+      "question": "Which technique lets a system absorb traffic spikes without overwhelming the database?",
+      "options": [
+        "Vertical scaling",
+        "Asynchronous message queues",
+        "Adding more indexes",
+        "IP hash load balancing"
+      ],
+      "answer": 1,
+      "explanation": "Queues (Kafka, RabbitMQ) buffer work and decouple producers from consumers.",
+      "tags": [
+        "Scalability",
+        "Communication"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 11,
+      "question": "Relational (SQL) databases provide which transaction guarantees?",
+      "options": [
+        "ACID",
+        "BASE",
+        "CAP",
+        "CRUD"
+      ],
+      "answer": 0,
+      "explanation": "ACID = Atomicity, Consistency, Isolation, Durability.",
+      "tags": [
+        "Databases"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 12,
+      "question": "What does BASE stand for in NoSQL?",
+      "options": [
+        "Backup, Availability, Sharding, Encryption",
+        "Basically Available, Soft state, Eventual consistency",
+        "Balanced, Atomic, Synchronous, Exact",
+        "Batch, Async, Stream, Event"
+      ],
+      "answer": 1,
+      "explanation": "BASE favours availability and partition tolerance over immediate consistency.",
+      "tags": [
+        "Databases"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 13,
+      "question": "Best storage choice for a banking ledger?",
+      "options": [
+        "Eventually consistent NoSQL",
+        "SQL database with ACID transactions",
+        "In-memory cache only",
+        "CDN"
+      ],
+      "answer": 1,
+      "explanation": "Payments need strict transactions and integrity, so SQL is the safer choice.",
+      "tags": [
+        "Databases"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 14,
+      "question": "A common downside of sharding a database?",
+      "options": [
+        "Reads always get slower",
+        "Joins across shards become hard",
+        "It prevents horizontal scaling",
+        "Data can no longer be replicated"
+      ],
+      "answer": 1,
+      "explanation": "Cross-shard joins are difficult, so aggregation often moves to the application layer.",
+      "tags": [
+        "Databases",
+        "Scalability"
+      ],
+      "source": "system-design-primer"
+    },
+    {
+      "id": 15,
+      "question": "In primary-replica replication…",
+      "options": [
+        "Any node accepts writes",
+        "Writes go to one primary; reads can use many replicas",
+        "No node accepts writes",
+        "Each replica stores different data"
+      ],
+      "answer": 1,
+      "explanation": "It boosts read capacity. Multi-master allows writes anywhere but complicates conflict resolution.",
+      "tags": [
+        "Databases",
+        "Distributed Systems"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 16,
+      "question": "Why is Cassandra a common choice for storing chat message history?",
+      "options": [
+        "Strong multi-table joins",
+        "High write throughput and huge storage",
+        "ACID across all rows",
+        "Built-in full-text search"
+      ],
+      "answer": 1,
+      "explanation": "Wide-column stores like Cassandra/HBase handle massive write volume and history.",
+      "tags": [
+        "Databases",
+        "Case Studies"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 17,
+      "question": "In the cache-aside pattern, what happens on a cache miss?",
+      "options": [
+        "Return an error",
+        "Read the DB, then put the result in the cache",
+        "Write to the cache, then the DB",
+        "Forward the request to the CDN"
+      ],
+      "answer": 1,
+      "explanation": "The app checks the cache, falls back to the DB on a miss, then populates the cache.",
+      "tags": [
+        "Caching"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 18,
+      "question": "Write-through caching…",
+      "options": [
+        "Writes only to the DB",
+        "Writes to the cache and synchronously to the DB",
+        "Writes to the cache and updates the DB later",
+        "Skips the cache for all writes"
+      ],
+      "answer": 1,
+      "explanation": "It reduces read misses at the cost of higher write latency.",
+      "tags": [
+        "Caching"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 19,
+      "question": "What does a TTL do in a cache?",
+      "options": [
+        "Encrypts cached data",
+        "Expires entries automatically after a set time",
+        "Replicates the cache",
+        "Limits requests per user"
+      ],
+      "answer": 1,
+      "explanation": "Time-to-live bounds how stale cached data can get.",
+      "tags": [
+        "Caching"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 20,
+      "question": "An LRU eviction policy removes…",
+      "options": [
+        "The largest item",
+        "The newest item",
+        "The least recently used item",
+        "A random item"
+      ],
+      "answer": 2,
+      "explanation": "LRU = least recently used, a common way to manage cache memory.",
+      "tags": [
+        "Caching"
+      ],
+      "source": "system-design-primer"
+    },
+    {
+      "id": 21,
+      "question": "A CDN is best suited for…",
+      "options": [
+        "Database transactions",
+        "Static assets served near users",
+        "Leader election",
+        "Message ordering"
+      ],
+      "answer": 1,
+      "explanation": "CDNs cache images, CSS, JS and video on geographically close servers.",
+      "tags": [
+        "Caching"
+      ],
+      "source": "system-design-primer"
+    },
+    {
+      "id": 22,
+      "question": "Main trade-off of adding a cache?",
+      "options": [
+        "Higher database load",
+        "Stale data and invalidation complexity",
+        "Higher read latency",
+        "Less memory usage"
+      ],
+      "answer": 1,
+      "explanation": "Caches are fast but can serve outdated data; keeping them correct is hard.",
+      "tags": [
+        "Caching"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 23,
+      "question": "In a write-heavy system, a safe way to avoid stale reads is to…",
+      "options": [
+        "Write to the DB, then invalidate the cache",
+        "Never use a cache",
+        "Write only to the cache",
+        "Increase the TTL"
+      ],
+      "answer": 0,
+      "explanation": "Invalidating after the DB write forces the next read to fetch fresh data.",
+      "tags": [
+        "Caching"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 24,
+      "question": "The \"Least Connections\" load-balancing algorithm sends traffic to…",
+      "options": [
+        "The next server in rotation",
+        "The server with the fewest active connections",
+        "The same server per client IP",
+        "The geographically nearest server"
+      ],
+      "answer": 1,
+      "explanation": "Round Robin rotates; IP Hashing pins a client to a server.",
+      "tags": [
+        "Load Balancing"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 25,
+      "question": "IP hashing in a load balancer is useful for…",
+      "options": [
+        "Encrypting traffic",
+        "Session persistence",
+        "Even CPU usage",
+        "Caching static files"
+      ],
+      "answer": 1,
+      "explanation": "It maps the same client to the same server.",
+      "tags": [
+        "Load Balancing"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 26,
+      "question": "How does a load balancer improve fault tolerance?",
+      "options": [
+        "It replicates the database",
+        "Health checks detect failed nodes and traffic is rerouted",
+        "It retries every request twice",
+        "It caches all responses"
+      ],
+      "answer": 1,
+      "explanation": "Failed health checks remove a node from rotation automatically.",
+      "tags": [
+        "Load Balancing",
+        "Reliability"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 27,
+      "question": "Under CAP, since network partitions are inevitable, the real choice is between…",
+      "options": [
+        "Consistency and availability",
+        "Consistency and partition tolerance",
+        "Availability and partition tolerance",
+        "Latency and throughput"
+      ],
+      "answer": 0,
+      "explanation": "Partition tolerance is mandatory, so systems pick CP or AP.",
+      "tags": [
+        "Distributed Systems"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 28,
+      "question": "A social feed keeps serving slightly old posts during a network partition. It is…",
+      "options": [
+        "CP",
+        "AP",
+        "CA",
+        "ACID"
+      ],
+      "answer": 1,
+      "explanation": "It favours availability. Banking systems usually choose CP.",
+      "tags": [
+        "Distributed Systems"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 29,
+      "question": "In CAP, \"consistency\" means…",
+      "options": [
+        "Every request gets a non-error response",
+        "Every read returns the latest write or an error",
+        "Data is stored in one place",
+        "The schema never changes"
+      ],
+      "answer": 1,
+      "explanation": "Availability is the one where every request gets a non-error response.",
+      "tags": [
+        "Distributed Systems"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 30,
+      "question": "Paxos and Raft are used to…",
+      "options": [
+        "Compress network traffic",
+        "Get nodes to agree on a value, e.g. leader election",
+        "Encrypt data at rest",
+        "Balance load across servers"
+      ],
+      "answer": 1,
+      "explanation": "Consensus algorithms ensure all nodes agree, which is crucial for leader election.",
+      "tags": [
+        "Distributed Systems"
+      ],
+      "source": "system-design-primer"
+    },
+    {
+      "id": 31,
+      "question": "In a gossip protocol, nodes…",
+      "options": [
+        "Send all updates to a central leader",
+        "Randomly share information with neighbours",
+        "Lock the cluster before each write",
+        "Only talk to the load balancer"
+      ],
+      "answer": 1,
+      "explanation": "Information eventually spreads cluster-wide. Cassandra uses it for failure detection.",
+      "tags": [
+        "Distributed Systems"
+      ],
+      "source": "system-design-primer"
+    },
+    {
+      "id": 32,
+      "question": "Why is gRPC preferred for internal microservice calls?",
+      "options": [
+        "It is human-readable JSON",
+        "Binary Protobuf makes it faster and more compact",
+        "Browsers support it natively",
+        "It needs no schema"
+      ],
+      "answer": 1,
+      "explanation": "gRPC is faster but requires schema management; REST is readable and standard.",
+      "tags": [
+        "Communication"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 33,
+      "question": "Main benefit of GraphQL?",
+      "options": [
+        "Clients request exactly the data they need",
+        "It is always faster than gRPC",
+        "It replaces the database",
+        "It guarantees strong consistency"
+      ],
+      "answer": 0,
+      "explanation": "It reduces over-fetching in complex front-ends.",
+      "tags": [
+        "Communication"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 34,
+      "question": "Which protocol keeps a persistent connection for real-time chat?",
+      "options": [
+        "Plain HTTP polling",
+        "WebSockets",
+        "FTP",
+        "SMTP"
+      ],
+      "answer": 1,
+      "explanation": "Standard HTTP requests are too slow for chat; WebSockets keep the connection open.",
+      "tags": [
+        "Communication",
+        "Case Studies"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 35,
+      "question": "In a ride-hailing app, which task should be asynchronous?",
+      "options": [
+        "Fetching nearby drivers",
+        "Showing the fare before booking",
+        "Sending the email receipt",
+        "Logging in"
+      ],
+      "answer": 2,
+      "explanation": "The user isn't waiting for the receipt, so it can go through a queue.",
+      "tags": [
+        "Communication"
+      ],
+      "source": "system-design-primer"
+    },
+    {
+      "id": 36,
+      "question": "A downside of WebSockets compared with polling?",
+      "options": [
+        "Higher latency",
+        "Stateful connections use memory and complicate load balancing",
+        "No real-time updates",
+        "Wastes more bandwidth"
+      ],
+      "answer": 1,
+      "explanation": "Polling is simple and stateless but wastes bandwidth.",
+      "tags": [
+        "Communication"
+      ],
+      "source": "design-dropbox"
+    },
+    {
+      "id": 37,
+      "question": "What does a circuit breaker do?",
+      "options": [
+        "Retries failed calls forever",
+        "Temporarily blocks calls to a failing service",
+        "Encrypts service traffic",
+        "Adds servers automatically"
+      ],
+      "answer": 1,
+      "explanation": "It prevents cascading failures and gives the service time to recover.",
+      "tags": [
+        "Reliability"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 38,
+      "question": "Exponential backoff with jitter mainly prevents…",
+      "options": [
+        "Thundering herd on reconnect",
+        "Cache misses",
+        "SQL injection",
+        "Data drift"
+      ],
+      "answer": 0,
+      "explanation": "Randomised, growing delays stop millions of clients retrying at the same instant.",
+      "tags": [
+        "Reliability"
+      ],
+      "source": "design-dropbox"
+    },
+    {
+      "id": 39,
+      "question": "The recommendation service is down, so the homepage shows popular items. This is…",
+      "options": [
+        "Sharding",
+        "Graceful degradation",
+        "Event sourcing",
+        "Vertical scaling"
+      ],
+      "answer": 1,
+      "explanation": "The system fails partially rather than showing an error page.",
+      "tags": [
+        "Reliability"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 40,
+      "question": "Rate limiting protects a service from…",
+      "options": [
+        "Disk failures",
+        "Too many requests from one user or bot",
+        "Stale cache data",
+        "Schema changes"
+      ],
+      "answer": 1,
+      "explanation": "It is both a reliability and an API security measure.",
+      "tags": [
+        "Reliability",
+        "Security"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 41,
+      "question": "If the main ML model times out, a robust system should…",
+      "options": [
+        "Return a 500 error",
+        "Serve a simpler fallback model",
+        "Retrain the model immediately",
+        "Disable the feature permanently"
+      ],
+      "answer": 1,
+      "explanation": "A smaller model or heuristic still gives users a response.",
+      "tags": [
+        "Reliability",
+        "ML Systems"
+      ],
+      "source": "ml-system-design"
+    },
+    {
+      "id": 42,
+      "question": "The three pillars of observability are…",
+      "options": [
+        "Metrics, logs, traces",
+        "CPU, memory, disk",
+        "Alerts, dashboards, tickets",
+        "SLI, SLO, SLA"
+      ],
+      "answer": 0,
+      "explanation": "Metrics aggregate over time, logs record events, traces follow requests.",
+      "tags": [
+        "Observability"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 43,
+      "question": "Distributed tracing is used to…",
+      "options": [
+        "Count CPU usage per host",
+        "Follow one request across microservices",
+        "Store backups",
+        "Balance traffic"
+      ],
+      "answer": 1,
+      "explanation": "It pinpoints where latency or errors occur along a request's path.",
+      "tags": [
+        "Observability"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 44,
+      "question": "Authentication vs authorization: authorization…",
+      "options": [
+        "Verifies who the user is",
+        "Controls what the user may do",
+        "Encrypts the password",
+        "Logs the user out"
+      ],
+      "answer": 1,
+      "explanation": "AuthN = identity; AuthZ = permissions (e.g. RBAC).",
+      "tags": [
+        "Security"
+      ],
+      "source": "system-design-primer"
+    },
+    {
+      "id": 45,
+      "question": "A zero-trust model means…",
+      "options": [
+        "Trusting internal traffic by default",
+        "Verifying identity on every internal request",
+        "Turning off encryption inside the network",
+        "Using only one firewall"
+      ],
+      "answer": 1,
+      "explanation": "No component is assumed safe, even inside the network.",
+      "tags": [
+        "Security"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 46,
+      "question": "A monolithic architecture is a good fit for…",
+      "options": [
+        "Very large orgs with many teams",
+        "Small teams and early prototypes",
+        "Independent scaling of features",
+        "Global multi-region systems"
+      ],
+      "answer": 1,
+      "explanation": "It is simple to build and deploy but gets hard to scale as code grows.",
+      "tags": [
+        "Architecture Patterns"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 47,
+      "question": "CQRS separates…",
+      "options": [
+        "Frontend and backend",
+        "Read and write models",
+        "Cache and database",
+        "Logs and metrics"
+      ],
+      "answer": 1,
+      "explanation": "Commands (writes) and queries (reads) can then scale independently.",
+      "tags": [
+        "Architecture Patterns"
+      ],
+      "source": "system-design-primer"
+    },
+    {
+      "id": 48,
+      "question": "Event sourcing stores…",
+      "options": [
+        "Only the current state",
+        "The sequence of events that led to the state",
+        "Only aggregated metrics",
+        "Cached query results"
+      ],
+      "answer": 1,
+      "explanation": "Like a bank ledger, it gives a full audit trail and lets you rebuild any past state.",
+      "tags": [
+        "Architecture Patterns"
+      ],
+      "source": "system-design-primer"
+    },
+    {
+      "id": 49,
+      "question": "An e-commerce checkout across cart, payment and inventory services may use…",
+      "options": [
+        "Sagas or two-phase commit",
+        "A CDN",
+        "A trie index",
+        "IP hashing"
+      ],
+      "answer": 0,
+      "explanation": "Distributed transactions coordinate multiple services.",
+      "tags": [
+        "Architecture Patterns",
+        "Case Studies"
+      ],
+      "source": "system-design-primer"
+    },
+    {
+      "id": 50,
+      "question": "Lambda architecture combines…",
+      "options": [
+        "A batch layer and a real-time speed layer",
+        "SQL and NoSQL",
+        "REST and gRPC",
+        "Caching and indexing"
+      ],
+      "answer": 0,
+      "explanation": "Batch gives accurate history; the speed layer gives fresh data.",
+      "tags": [
+        "Architecture Patterns",
+        "ML Systems"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 51,
+      "question": "B-tree indexes are especially good for…",
+      "options": [
+        "Range queries in relational DBs",
+        "Full-text search",
+        "Prefix autocomplete",
+        "Vector similarity"
+      ],
+      "answer": 0,
+      "explanation": "B-trees are the relational default for range and equality lookups.",
+      "tags": [
+        "Indexing"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 52,
+      "question": "An inverted index maps…",
+      "options": [
+        "Users to sessions",
+        "Words to the documents containing them",
+        "Keys to shards",
+        "Vectors to clusters"
+      ],
+      "answer": 1,
+      "explanation": "It is the backbone of keyword search engines like Elasticsearch.",
+      "tags": [
+        "Indexing"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 53,
+      "question": "Which structure suits autocomplete prefix lookups?",
+      "options": [
+        "Hash index",
+        "Trie",
+        "Bloom filter",
+        "Linked list"
+      ],
+      "answer": 1,
+      "explanation": "A trie finds all strings sharing a prefix quickly.",
+      "tags": [
+        "Indexing"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 54,
+      "question": "What is the cost of adding too many indexes?",
+      "options": [
+        "Slower reads",
+        "Slower writes and more storage",
+        "Less consistency",
+        "More cache misses"
+      ],
+      "answer": 1,
+      "explanation": "Every index must be updated on each write.",
+      "tags": [
+        "Indexing",
+        "Databases"
+      ],
+      "source": "system-design-fundamentals"
+    },
+    {
+      "id": 55,
+      "question": "Training-serving skew is best prevented by…",
+      "options": [
+        "A larger model",
+        "A shared feature store",
+        "More GPUs",
+        "A CDN"
+      ],
+      "answer": 1,
+      "explanation": "A feature store computes features the same way for training and live inference.",
+      "tags": [
+        "ML Systems",
+        "AI Systems"
+      ],
+      "source": "ml-system-design"
+    },
+    {
+      "id": 56,
+      "question": "A model is too large to fit on one GPU. You need…",
+      "options": [
+        "Data parallelism",
+        "Model parallelism",
+        "Inference caching",
+        "Vertical scaling of CPU"
+      ],
+      "answer": 1,
+      "explanation": "Model parallelism splits the network across devices; data parallelism splits the data.",
+      "tags": [
+        "ML Systems"
+      ],
+      "source": "ml-system-design"
+    },
+    {
+      "id": 57,
+      "question": "Why checkpoint during model training?",
+      "options": [
+        "To reduce model size",
+        "To resume after a failure instead of restarting",
+        "To speed up inference",
+        "To detect data drift"
+      ],
+      "answer": 1,
+      "explanation": "Training can run for days; checkpoints save progress to persistent storage.",
+      "tags": [
+        "ML Systems",
+        "Reliability"
+      ],
+      "source": "ml-system-design"
+    },
+    {
+      "id": 58,
+      "question": "Concept drift is when…",
+      "options": [
+        "Servers drift out of time sync",
+        "The relationship between inputs and outputs changes",
+        "The cache becomes full",
+        "The model file is corrupted"
+      ],
+      "answer": 1,
+      "explanation": "Models silently degrade even while servers look healthy, so statistical health must be monitored.",
+      "tags": [
+        "ML Systems",
+        "Observability"
+      ],
+      "source": "ml-system-design"
+    },
+    {
+      "id": 59,
+      "question": "Shadow deployment of a new model means…",
+      "options": [
+        "Releasing it to 5% of users",
+        "Running it on real traffic without affecting user results",
+        "Deploying it only at night",
+        "Replacing the old model at once"
+      ],
+      "answer": 1,
+      "explanation": "It allows safe comparison. Canary releases to a small user subset instead.",
+      "tags": [
+        "ML Systems",
+        "AI Systems"
+      ],
+      "source": "ai-system-design"
+    },
+    {
+      "id": 60,
+      "question": "Quantizing a model from FP16 to INT8 mainly…",
+      "options": [
+        "Improves accuracy",
+        "Reduces memory and speeds up inference",
+        "Removes the need for training data",
+        "Prevents prompt injection"
+      ],
+      "answer": 1,
+      "explanation": "Lower precision weights are smaller and faster to run.",
+      "tags": [
+        "ML Systems",
+        "AI Systems"
+      ],
+      "source": "ai-system-design"
+    },
+    {
+      "id": 61,
+      "question": "In a two-stage recommender, what happens after candidate generation?",
+      "options": [
+        "A heavier model ranks the candidates",
+        "All items are scored again",
+        "Data is sharded",
+        "The cache is cleared"
+      ],
+      "answer": 0,
+      "explanation": "Fast vector search (e.g. FAISS) picks hundreds of candidates; a precise ranker orders them.",
+      "tags": [
+        "ML Systems",
+        "Case Studies"
+      ],
+      "source": "ml-system-design"
+    },
+    {
+      "id": 62,
+      "question": "A model registry is mainly used to…",
+      "options": [
+        "Store raw logs",
+        "Version models and roll back bad deployments",
+        "Serve features online",
+        "Balance inference traffic"
+      ],
+      "answer": 1,
+      "explanation": "It tracks versions, lineage and metadata (e.g. MLflow).",
+      "tags": [
+        "ML Systems"
+      ],
+      "source": "ml-system-design"
+    },
+    {
+      "id": 63,
+      "question": "Semantic caching reuses a response when a new query is…",
+      "options": [
+        "Exactly identical",
+        "Semantically similar, found via embeddings",
+        "From the same user",
+        "Shorter than the cached one"
+      ],
+      "answer": 1,
+      "explanation": "E.g. \"shoe store\" and \"footwear shop\" can share a cached answer.",
+      "tags": [
+        "AI Systems",
+        "Caching"
+      ],
+      "source": "ai-system-design"
+    },
+    {
+      "id": 64,
+      "question": "HNSW is an algorithm for…",
+      "options": [
+        "Approximate nearest-neighbour vector search",
+        "Consensus",
+        "Load balancing",
+        "Data encryption"
+      ],
+      "answer": 0,
+      "explanation": "Used in vector DBs (Pinecone, Milvus, FAISS) to balance recall and speed.",
+      "tags": [
+        "AI Systems",
+        "Indexing"
+      ],
+      "source": "ai-system-design"
+    },
+    {
+      "id": 65,
+      "question": "In the orchestrator-worker agent pattern, the orchestrator…",
+      "options": [
+        "Stores embeddings",
+        "Splits tasks, delegates to worker agents and combines results",
+        "Only caches responses",
+        "Trains the workers"
+      ],
+      "answer": 1,
+      "explanation": "Specialised workers (e.g. Coder, Search) focus on their area.",
+      "tags": [
+        "AI Systems"
+      ],
+      "source": "ai-system-design"
+    },
+    {
+      "id": 66,
+      "question": "The ReAct pattern lets an agent…",
+      "options": [
+        "Reason about a step before acting",
+        "React instantly without reasoning",
+        "Render UI components",
+        "Replicate data"
+      ],
+      "answer": 0,
+      "explanation": "ReAct = Reason + Act loops.",
+      "tags": [
+        "AI Systems"
+      ],
+      "source": "ai-system-design"
+    },
+    {
+      "id": 67,
+      "question": "A key mitigation for prompt injection is…",
+      "options": [
+        "Input validation",
+        "Bigger context windows",
+        "More replicas",
+        "Longer TTLs"
+      ],
+      "answer": 0,
+      "explanation": "Check incoming data for malicious patterns before it reaches the model.",
+      "tags": [
+        "AI Systems",
+        "Security"
+      ],
+      "source": "ai-system-design"
+    },
+    {
+      "id": 68,
+      "question": "A URL shortener has a 100:1 read-to-write ratio. Which component matters most?",
+      "options": [
+        "A cache in front of the DB",
+        "A message queue",
+        "A trie index",
+        "Two-phase commit"
+      ],
+      "answer": 0,
+      "explanation": "Read-heavy traffic is served mostly from cache (e.g. Redis); Base62 generates short codes.",
+      "tags": [
+        "Case Studies",
+        "Caching"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 69,
+      "question": "How does a ride-hailing app quickly find nearby drivers?",
+      "options": [
+        "Full table scan",
+        "Spatial index like geohash or quadtree",
+        "Inverted index",
+        "B-tree on driver name"
+      ],
+      "answer": 1,
+      "explanation": "The world is split into grid cells so nearby lookups are fast.",
+      "tags": [
+        "Case Studies",
+        "Indexing"
+      ],
+      "source": "system-design"
+    },
+    {
+      "id": 70,
+      "question": "In a Dropbox-like system, how are file metadata and file content stored?",
+      "options": [
+        "Together in one SQL table",
+        "Metadata in a relational DB; content in object storage",
+        "Both in a cache",
+        "Both on the client only"
+      ],
+      "answer": 1,
+      "explanation": "Metadata needs ACID and fast lookups; content needs cheap, durable, scalable storage.",
+      "tags": [
+        "Case Studies",
+        "Databases"
+      ],
+      "source": "design-dropbox"
+    }
+  ]
+}
