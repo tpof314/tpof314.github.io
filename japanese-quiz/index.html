@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日语选择题练习</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly study buddy, cheerful but tidy
+   IDEA: a stack of rounded flash-cards with sticker buttons
+   PICTURE: an onigiri mascot on the home screen; a score ring on the result
+   COLOUR and TYPE: peach ground, coral lead, sunny yellow and mint accents; M PLUS Rounded
+   LAYOUT: one centred phone-width column, big tap targets, chunky shadows */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff1e4,#2a1f2b);--dot:light-dark(#ffe2c9,#352835);
+  --card:light-dark(#ffffff,#3b2d3c);--ink:light-dark(#4a2e2a,#fbeee6);--soft:light-dark(#94716a,#cdb5ae);
+  --line:light-dark(#f4dccb,#544052);--coral:light-dark(#ff6f5e,#ff8a7c);--coralD:light-dark(#d9503f,#c95a4d);
+  --sun:#ffc93c;--sunD:light-dark(#e0a812,#b98a0c);--mint:light-dark(#2fb98f,#4fd3aa);--mintBg:light-dark(#dcf6ec,#20473b);
+  --red:light-dark(#e8543f,#ff8a7c);--redBg:light-dark(#ffe2dc,#562b2c);--sky:light-dark(#5aa9ff,#7fbcff);--skyBg:light-dark(#e3f0ff,#25344a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 2.5px,transparent 3px) 0 0/26px 26px;color:var(--ink);
+  font:16px/1.6 "M PLUS Rounded 1c","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+#app{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:12px 20px;border-radius:999px;
+  background:var(--coral);color:#fff;font-weight:800;font-size:17px;box-shadow:0 5px 0 var(--coralD);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--coralD)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.y{background:var(--sun);color:#4a2e2a;box-shadow:0 5px 0 var(--sunD)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.card{background:var(--card);border-radius:28px;padding:20px;box-shadow:0 6px 0 var(--line)}
+h1{font-size:30px;line-height:1.15;margin:0;text-wrap:balance;font-weight:800}
+h2{font-size:19px;margin:0 0 12px;font-weight:800}
+.sub{color:var(--soft);font-size:14px;margin:6px 0 0}
+/* home */
+.hero{display:flex;align-items:center;gap:12px;padding:12px 4px 20px}
+.hero svg{flex:none;width:132px;height:132px}
+.hero .bubble{display:inline-block;background:var(--sun);color:#4a2e2a;font-weight:800;border-radius:18px;padding:4px 14px;font-size:15px;margin-bottom:8px}
+.sec{margin-top:18px}
+.lesson{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;border-radius:22px;background:var(--bg);margin-top:10px;transition:transform .1s}
+.lesson:active{transform:scale(.98)}
+.lesson .n{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+.lesson b{display:block;font-size:17px}.lesson small{color:var(--soft);font-size:13px}
+.lesson .go{margin-left:auto;font-size:22px;color:var(--soft)}
+.exam{background:var(--skyBg)}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px;border-radius:22px;text-align:left;background:var(--bg);
+  box-shadow:inset 0 0 0 2.5px var(--line),0 4px 0 var(--line);transition:transform .1s;min-height:88px}
+.chip:active{transform:translateY(2px)}
+.chip .dot{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;margin-bottom:6px}
+.chip b{font-size:16px}.chip small{color:var(--soft);font-size:13px}
+.chip:not(.all):last-child:nth-child(even){grid-column:1/-1}
+.chip.all{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;background:var(--sun);color:#4a2e2a;box-shadow:0 5px 0 var(--sunD)}
+.chip.all small{color:#6b4a3a}.chip.all .dot{margin:0;background:#fff;color:var(--coral)}
+.exam ul{margin:6px 0 16px;padding-left:20px;color:var(--soft);font-size:14px}
+.best{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
+/* quiz */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{min-height:44px;padding:0 14px;border-radius:999px;background:var(--card);font-weight:700;font-size:14px;box-shadow:0 3px 0 var(--line);white-space:nowrap}
+.back.arm{background:var(--redBg);color:var(--red)}
+.top .t{font-weight:800;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .c{font-weight:800;color:var(--coral);white-space:nowrap}
+.bar{height:12px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));border-radius:99px;transition:width .3s}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--bg);color:var(--soft)}
+.tag.t{background:var(--sun);color:#4a2e2a}
+.qtext,.passage{white-space:pre-line;font-size:18px;line-height:1.8;margin:0 0 16px;font-weight:700}
+.passage{font-weight:400;background:var(--bg);border-radius:20px;padding:14px 16px;font-size:17px}
+.hole{display:inline-block;min-width:3.2em;text-align:center;padding:0 8px;margin:0 2px;border-radius:10px;border:2px dashed var(--coral);color:var(--coral);font-weight:800;line-height:1.5}
+.hole.f{border-style:solid;background:var(--skyBg);border-color:var(--sky);color:var(--ink)}
+.hole.ok{background:var(--mintBg);border-color:var(--mint);border-style:solid;color:var(--ink)}
+.hole.ng{background:var(--redBg);border-color:var(--red);border-style:solid;color:var(--ink)}
+.bl{font-weight:800;margin:14px 0 8px;color:var(--coral)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:10px 14px;border-radius:20px;background:var(--card);
+  box-shadow:inset 0 0 0 2.5px var(--line),0 4px 0 var(--line);font-size:16px;line-height:1.45;transition:transform .1s}
+.opt:active{transform:translateY(2px)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg);color:var(--soft)}
+.opt .m{margin-left:auto;font-weight:800;font-size:18px}
+.opt.sel{box-shadow:inset 0 0 0 3px var(--sky),0 4px 0 var(--sky);background:var(--skyBg)}.opt.sel .k{background:var(--sky);color:#fff}
+.opt.ok{box-shadow:inset 0 0 0 3px var(--mint),0 4px 0 var(--mint);background:var(--mintBg)}.opt.ok .k{background:var(--mint);color:#fff}.opt.ok .m{color:var(--mint)}
+.opt.ng{box-shadow:inset 0 0 0 3px var(--red),0 4px 0 var(--red);background:var(--redBg)}.opt.ng .k{background:var(--red);color:#fff}.opt.ng .m{color:var(--red)}
+.opt.dim{opacity:.55}
+.opt.pop{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.opt.pop{animation:none}.bar i{transition:none}}
+.fb{margin-top:16px;border-radius:20px;padding:14px 16px}
+.fb.ok{background:var(--mintBg)}.fb.ng{background:var(--redBg)}
+.fb b{font-size:17px;display:block;margin-bottom:4px}
+.fb.ok b{color:var(--mint)}.fb.ng b{color:var(--red)}
+.fb p{margin:0;font-size:15px}
+.next{margin-top:18px}
+/* result */
+.ring{width:190px;height:190px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center;
+  background:conic-gradient(var(--coral) calc(var(--p)*1%),var(--bg) 0)}
+.ring>div{width:150px;height:150px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.1}
+.ring strong{font-size:52px;font-weight:800;color:var(--coral)}.ring small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.center{text-align:center}
+.cheer{font-size:22px;font-weight:800;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.stats div{background:var(--bg);border-radius:18px;padding:10px 4px;text-align:center}
+.stats b{display:block;font-size:22px}.stats span{font-size:13px;color:var(--soft)}
+.btns{display:grid;gap:14px;margin-top:6px}
+.rv{margin-top:14px;padding:16px;border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line)}
+.rv .qtext,.rv .passage{font-size:16px;margin-bottom:10px}
+.ans{font-size:15px;margin:4px 0}.ans .x{color:var(--red);font-weight:700}.ans .o{color:var(--mint);font-weight:700}
+.rv .ex{font-size:14px;color:var(--soft);margin:8px 0 0;background:var(--bg);border-radius:14px;padding:8px 12px}
+.empty{text-align:center;color:var(--soft);padding:12px}
+@media(max-width:380px){h1{font-size:26px}.hero svg{width:104px;height:104px}.qtext{font-size:17px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script type="application/json" id="data">{
+  "meta": {
+    "course": "第5期朗读训练营",
+    "total": 78,
+    "types": {
+      "reading": "读音/朗读",
+      "meaning": "词义",
+      "grammar": "语法/敬语",
+      "fill": "单句填空",
+      "cloze": "完形填空",
+      "translation": "翻译"
+    }
+  },
+  "questions": [
+    {
+      "id": "L1-Q01",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "「先日」怎么读？",
+      "options": {
+        "A": "せんじつ",
+        "B": "さきじつ",
+        "C": "さきひ",
+        "D": "せんにち"
+      },
+      "answer": "A",
+      "explanation": "「先日」读「せんじつ」，意为“前几天”。"
+    },
+    {
+      "id": "L1-Q02",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "「隣」怎么读？",
+      "options": {
+        "A": "とない",
+        "B": "となり",
+        "C": "となる",
+        "D": "どなり"
+      },
+      "answer": "B",
+      "explanation": "「隣の部屋」＝隔壁的房间。"
+    },
+    {
+      "id": "L1-Q03",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "「引っ越し」怎么读？",
+      "options": {
+        "A": "ひんこし",
+        "B": "ひっこえ",
+        "C": "ひっこし",
+        "D": "ひきこし"
+      },
+      "answer": "C",
+      "explanation": "「引っ越し」含促音「っ」，读作ひっこし。"
+    },
+    {
+      "id": "L1-Q04",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "「気遣い」怎么读？",
+      "options": {
+        "A": "きずかい",
+        "B": "きつかい",
+        "C": "きじかい",
+        "D": "きづかい"
+      },
+      "answer": "D",
+      "explanation": "「づ」读 zu。"
+    },
+    {
+      "id": "L1-Q05",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "「世話」怎么读？",
+      "options": {
+        "A": "せわ",
+        "B": "せいわ",
+        "C": "せはなし",
+        "D": "よわ"
+      },
+      "answer": "A",
+      "explanation": "「お世話になります」中的「世話」读「せわ」。"
+    },
+    {
+      "id": "L1-Q06",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "朗读「引っ越してきた」时，促音「っ」应该怎么处理？",
+      "options": {
+        "A": "读成「つ」",
+        "B": "在「っ」处停顿一拍，不要连成一串",
+        "C": "省略不读",
+        "D": "把前面的音节拉长"
+      },
+      "answer": "B",
+      "explanation": "促音「っ」要断开，不要连成一串。"
+    },
+    {
+      "id": "L1-Q07",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "朗读「お世話になります」时，「せ」应该怎么读？",
+      "options": {
+        "A": "读成浊音「ぜ」",
+        "B": "拖长成「せい」",
+        "C": "干脆读「せ」，不要拖长",
+        "D": "读成「し」"
+      },
+      "answer": "C",
+      "explanation": "「せ」要干脆，不要拖成「せい」。"
+    },
+    {
+      "id": "L1-Q08",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "送礼物时说「つまらないものですが」，意思是？",
+      "options": {
+        "A": "说这是便宜货",
+        "B": "请对方不要收下",
+        "C": "说这个东西不好用",
+        "D": "送礼时的谦虚说法，意为“一点小东西”"
+      },
+      "answer": "D",
+      "explanation": "这是自谦表达，并不是真的说东西无聊。"
+    },
+    {
+      "id": "L1-Q09",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "「引っ越してくる」的意思是？",
+      "options": {
+        "A": "搬过来",
+        "B": "整理房间",
+        "C": "搬回去",
+        "D": "搬出去"
+      },
+      "answer": "A",
+      "explanation": "「〜てくる」表示朝说话人方向过来，所以是“搬过来”。"
+    },
+    {
+      "id": "L1-Q10",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "自我介绍时说「李と申します」，「〜と申します」的意思是？",
+      "options": {
+        "A": "我听说～",
+        "B": "我叫～",
+        "C": "请问您叫～",
+        "D": "他叫～"
+      },
+      "answer": "B",
+      "explanation": "「申す」是「言う」的谦让语，用于自我介绍。"
+    },
+    {
+      "id": "L1-Q11",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "「お世話になります」用在什么场合？",
+      "options": {
+        "A": "向对方道歉",
+        "B": "夸奖对方",
+        "C": "受对方关照、拜托对方时的寒暄，意为“麻烦您了”",
+        "D": "和对方告别"
+      },
+      "answer": "C",
+      "explanation": "搬家问候等场合，表示今后请对方多关照。"
+    },
+    {
+      "id": "L1-Q12",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "「何かあったら」的意思是？",
+      "options": {
+        "A": "无论什么时候",
+        "B": "因为发生了什么",
+        "C": "如果什么都没有的话",
+        "D": "如果有什么事的话"
+      },
+      "answer": "D",
+      "explanation": "「〜たら」表示假设，“如果有什么事的话”。"
+    },
+    {
+      "id": "L1-Q13",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "对方送了礼物，说「そんなお気遣いなく」，意思是？",
+      "options": {
+        "A": "不用这么费心，不用客气",
+        "B": "请多保重",
+        "C": "请随意使用",
+        "D": "请不要生气"
+      },
+      "answer": "A",
+      "explanation": "「お気遣いなく」＝不用客气、不必费心。"
+    },
+    {
+      "id": "L1-Q14",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "grammar",
+      "question": "「いらっしゃる」是哪个词的尊敬语？",
+      "options": {
+        "A": "食べる",
+        "B": "来る・いる",
+        "C": "する",
+        "D": "言う"
+      },
+      "answer": "B",
+      "explanation": "「いらっしゃる」是「来る・いる」的尊敬语，比「来た」客气。"
+    },
+    {
+      "id": "L1-Q15",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "grammar",
+      "question": "「引っ越してきた」中的「〜てきた」表示什么？",
+      "options": {
+        "A": "尝试做某事",
+        "B": "动作很久以前就结束了",
+        "C": "动作朝现在（说话人）的方向过来",
+        "D": "动作马上要开始"
+      },
+      "answer": "C",
+      "explanation": "「〜てきた」表示动作朝现在的方向发生，这里是“搬过来”。"
+    },
+    {
+      "id": "L1-Q16",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "grammar",
+      "question": "「申します」属于哪一类敬语？",
+      "options": {
+        "A": "尊敬语",
+        "B": "普通形（不是敬语）",
+        "C": "命令形",
+        "D": "谦让语"
+      },
+      "answer": "D",
+      "explanation": "「申す」是「言う」的谦让语，抬高对方、放低自己。"
+    },
+    {
+      "id": "L1-Q17",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "grammar",
+      "question": "佐藤说「引っ越していらっしゃったんですね」，用「いらっしゃる」是因为？",
+      "options": {
+        "A": "对对方（李）的动作表示尊敬",
+        "B": "表示动作可能发生",
+        "C": "表示命令对方",
+        "D": "表示自己的动作很谦虚"
+      },
+      "answer": "A",
+      "explanation": "「いらっしゃる」是尊敬语，用在对方的动作上。"
+    },
+    {
+      "id": "L1-Q18",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "fill",
+      "question": "A：これからお世話になります。\nB：（　　）。何かあったら、いつでも言ってくださいね。",
+      "options": {
+        "A": "どういたしまして",
+        "B": "こちらこそ",
+        "C": "お待たせしました",
+        "D": "いただきます"
+      },
+      "answer": "B",
+      "explanation": "对方客气时，用「こちらこそ」把话接回去。"
+    },
+    {
+      "id": "L1-Q19",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "fill",
+      "question": "A：ありがとうございます。どうぞ（　　）お願いします。",
+      "options": {
+        "A": "とても",
+        "B": "もっと",
+        "C": "よろしく",
+        "D": "ぜひ"
+      },
+      "answer": "C",
+      "explanation": "固定表达「どうぞよろしくお願いします」。"
+    },
+    {
+      "id": "L1-Q20",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "fill",
+      "question": "B：何か（　　）、いつでも言ってくださいね。",
+      "options": {
+        "A": "あるけど",
+        "B": "ないので",
+        "C": "あるのに",
+        "D": "あったら"
+      },
+      "answer": "D",
+      "explanation": "「何かあったら」＝如果有什么事的话。"
+    },
+    {
+      "id": "L1-Q21",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "cloze",
+      "passage": "A：こんにちは。先日、隣の部屋に引っ越して（①）李と申します。\nB：あら、どうも。佐藤です。引っ越して（②）んですね。\nA：はい。中国から来ました。これ、つまらない（③）ですが、どうぞ。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "きた",
+            "B": "いった",
+            "C": "みた",
+            "D": "かえった"
+          },
+          "answer": "A"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "いたした",
+            "B": "いらっしゃった",
+            "C": "まいった",
+            "D": "おっしゃった"
+          },
+          "answer": "B"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "こと",
+            "B": "ひと",
+            "C": "もの",
+            "D": "ところ"
+          },
+          "answer": "C"
+        }
+      ],
+      "explanation": "①「引っ越してきた」搬过来；②对方的动作用尊敬语「いらっしゃる」；③「つまらないものですが」是送礼固定说法。"
+    },
+    {
+      "id": "L1-Q22",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "cloze",
+      "passage": "B：まあ、すみません、そんな（①）なく。\nA：いえいえ。これから（②）になります。\nB：（③）。何かあったら、いつでも言ってくださいね。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "お待ち",
+            "B": "お願い",
+            "C": "お世話",
+            "D": "お気遣い"
+          },
+          "answer": "D"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "お世話",
+            "B": "お気遣い",
+            "C": "お待たせ",
+            "D": "お疲れ"
+          },
+          "answer": "A"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "どういたしまして",
+            "B": "こちらこそ",
+            "C": "おかげさまで",
+            "D": "はじめまして"
+          },
+          "answer": "B"
+        }
+      ],
+      "explanation": "「お気遣いなく」「お世話になります」「こちらこそ」都是搬家问候的固定表达。"
+    },
+    {
+      "id": "L1-Q23",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "translation",
+      "question": "「これ、つまらないものですが、どうぞ。」最合适的中文是？",
+      "options": {
+        "A": "这个东西不好，请不要收。",
+        "B": "这个很便宜，请随便拿。",
+        "C": "这是一点小东西，请收下。",
+        "D": "这个没意思，请看看。"
+      },
+      "answer": "C",
+      "explanation": "送礼时的谦虚说法。"
+    },
+    {
+      "id": "L1-Q24",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "translation",
+      "question": "「何かあったら、いつでも言ってくださいね。」最合适的中文是？",
+      "options": {
+        "A": "要是没事，就不要说话。",
+        "B": "有什么好吃的，请告诉我。",
+        "C": "什么时候说都可以，但别说太多。",
+        "D": "有什么事的话，随时跟我说哦。"
+      },
+      "answer": "D",
+      "explanation": "「〜たら」假设，「いつでも」随时。"
+    },
+    {
+      "id": "L1-Q25",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "translation",
+      "question": "「我是前几天搬到隔壁的李。」用日语怎么说？",
+      "options": {
+        "A": "先日、隣の部屋に引っ越してきた李と申します。",
+        "B": "昨日、隣の部屋に引っ越してきた李と言います。",
+        "C": "先日、隣の部屋から引っ越していった李と申します。",
+        "D": "先日、隣の部屋に住んでいる佐藤です。"
+      },
+      "answer": "A",
+      "explanation": "「先日」前几天；「〜てきた」搬过来；「申します」自我介绍。"
+    },
+    {
+      "id": "L2-Q01",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「風邪薬」怎么读？",
+      "options": {
+        "A": "ふうじゃくすり",
+        "B": "かぜぐすり",
+        "C": "かぜくすり",
+        "D": "かぜやく"
+      },
+      "answer": "B",
+      "explanation": "「薬」连在词后变浊音，读「ぐすり」。"
+    },
+    {
+      "id": "L2-Q02",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「一人一箱」怎么读？",
+      "options": {
+        "A": "ひとりいちはこ",
+        "B": "いちにんいちはこ",
+        "C": "ひとりひとはこ",
+        "D": "ひとりひとばこ"
+      },
+      "answer": "C",
+      "explanation": "读作「ひとり ひとはこ」。"
+    },
+    {
+      "id": "L2-Q03",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「免税」怎么读？",
+      "options": {
+        "A": "めんしょう",
+        "B": "めんせい",
+        "C": "べんぜい",
+        "D": "めんぜい"
+      },
+      "answer": "D",
+      "explanation": "「税」在此读「ぜい」。"
+    },
+    {
+      "id": "L2-Q04",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「手続き」怎么读？",
+      "options": {
+        "A": "てつづき",
+        "B": "てつぎ",
+        "C": "てぞくき",
+        "D": "てつずき"
+      },
+      "answer": "A",
+      "explanation": "「続」读「つづ」，「づ」读 zu。"
+    },
+    {
+      "id": "L2-Q05",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「空港」怎么读？",
+      "options": {
+        "A": "そらみなと",
+        "B": "くうこう",
+        "C": "くうごう",
+        "D": "こうくう"
+      },
+      "answer": "B",
+      "explanation": "「空港」读「くうこう」。"
+    },
+    {
+      "id": "L2-Q06",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「預ける」怎么读？",
+      "options": {
+        "A": "あすける",
+        "B": "あずかる",
+        "C": "あずける",
+        "D": "あづける"
+      },
+      "answer": "C",
+      "explanation": "现代假名用法写作「あずける」。"
+    },
+    {
+      "id": "L2-Q07",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "meaning",
+      "question": "「免税」的意思是？",
+      "options": {
+        "A": "免费赠送",
+        "B": "增加税金",
+        "C": "打折优惠",
+        "D": "免除税金"
+      },
+      "answer": "D",
+      "explanation": "购物时免除消费税。"
+    },
+    {
+      "id": "L2-Q08",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "meaning",
+      "question": "「払い戻し」的意思是？",
+      "options": {
+        "A": "退款",
+        "B": "预付款",
+        "C": "找零",
+        "D": "付款"
+      },
+      "answer": "A",
+      "explanation": "「払い戻し」＝退款、退还。"
+    },
+    {
+      "id": "L2-Q09",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "meaning",
+      "question": "「出国」的意思是？",
+      "options": {
+        "A": "入境",
+        "B": "出境",
+        "C": "回国",
+        "D": "留学"
+      },
+      "answer": "B",
+      "explanation": "「出国」＝出境，「出国のとき」＝出境的时候。"
+    },
+    {
+      "id": "L2-Q10",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "meaning",
+      "question": "「消費税」的意思是？",
+      "options": {
+        "A": "关税",
+        "B": "所得税",
+        "C": "消费税（购物时缴纳的税）",
+        "D": "手续费"
+      },
+      "answer": "C",
+      "explanation": "日本购物时需要缴纳的税。"
+    },
+    {
+      "id": "L2-Q11",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "meaning",
+      "question": "「これは一人一箱しか買えない」的意思是？",
+      "options": {
+        "A": "一个人可以买很多箱",
+        "B": "一个人至少要买一箱",
+        "C": "一箱要两个人一起买",
+        "D": "一个人最多只能买一箱"
+      },
+      "answer": "D",
+      "explanation": "「一人一箱」＝每人一箱，「しか〜ない」＝只能。"
+    },
+    {
+      "id": "L2-Q12",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "grammar",
+      "question": "「一人一箱しか買えない」中的「しか」是什么用法？",
+      "options": {
+        "A": "后面接否定，表示“只有…”",
+        "B": "后面接肯定，表示“也”",
+        "C": "表示“大约”",
+        "D": "表示“或者”"
+      },
+      "answer": "A",
+      "explanation": "「しか」必须搭配否定形式。"
+    },
+    {
+      "id": "L2-Q13",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "grammar",
+      "question": "「買える」是「買う」的什么形？",
+      "options": {
+        "A": "意志形",
+        "B": "可能形（能买）",
+        "C": "使役形",
+        "D": "被动形"
+      },
+      "answer": "B",
+      "explanation": "「買えない」＝不能买。"
+    },
+    {
+      "id": "L2-Q14",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "grammar",
+      "question": "「買えないことになってます」中的「ことになっている」表示什么？",
+      "options": {
+        "A": "过去的经历",
+        "B": "自己的打算",
+        "C": "规定、已经决定好的事",
+        "D": "希望做某事"
+      },
+      "answer": "C",
+      "explanation": "「ことになっている」表示规定、惯例。"
+    },
+    {
+      "id": "L2-Q15",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "grammar",
+      "question": "「この風邪薬でしたら、こちらにありますね」中「でしたら」的意思是？",
+      "options": {
+        "A": "虽然是感冒药",
+        "B": "难道是感冒药",
+        "C": "因为是感冒药",
+        "D": "如果是这个感冒药的话"
+      },
+      "answer": "D",
+      "explanation": "「でしたら」＝「ならば」，表示“如果是…的话”。"
+    },
+    {
+      "id": "L2-Q16",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "grammar",
+      "question": "「空港での払い戻しになる」中的「〜になる」表示什么？",
+      "options": {
+        "A": "变成／变为（结果为…）",
+        "B": "想要做…",
+        "C": "打算做…",
+        "D": "必须做…"
+      },
+      "answer": "A",
+      "explanation": "表示制度变化后的结果。"
+    },
+    {
+      "id": "L2-Q17",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "fill",
+      "question": "A：すみません、この風邪薬は（　　）ですか。",
+      "options": {
+        "A": "いつ",
+        "B": "どこ",
+        "C": "だれ",
+        "D": "なに"
+      },
+      "answer": "B",
+      "explanation": "问地点用「どこ」。"
+    },
+    {
+      "id": "L2-Q18",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "fill",
+      "question": "B：はい、免税の（　　）ですよ。",
+      "options": {
+        "A": "荷物",
+        "B": "制度",
+        "C": "対象",
+        "D": "手続き"
+      },
+      "answer": "C",
+      "explanation": "「免税の対象」＝免税对象。"
+    },
+    {
+      "id": "L2-Q19",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "fill",
+      "question": "荷物を預ける（　　）に手続きをしてください。",
+      "options": {
+        "A": "後",
+        "B": "間",
+        "C": "中",
+        "D": "前"
+      },
+      "answer": "D",
+      "explanation": "「預ける前に」＝在托运之前。"
+    },
+    {
+      "id": "L2-Q20",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "cloze",
+      "passage": "A：免税はできますか。\nB：はい、免税の対象ですよ。でも、11月から（①）が変わったんです。店内では免税できなくて、空港での（②）になるんです。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "制度",
+            "B": "風邪薬",
+            "C": "大盛り",
+            "D": "荷物"
+          },
+          "answer": "A"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "パスポート",
+            "B": "払い戻し",
+            "C": "出国",
+            "D": "預ける"
+          },
+          "answer": "B"
+        }
+      ],
+      "explanation": "11月起制度变了：店内不能免税，改为在机场退款（払い戻し）。"
+    },
+    {
+      "id": "L2-Q21",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "cloze",
+      "passage": "B：あ、お客様、これは一人一箱（①）買えないことになってますよ。\nA：そうですか。分かりました。じゃ、一つ（②）で。免税はできますか。\nB：はい、免税の（③）ですよ。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "だけ",
+            "B": "でも",
+            "C": "しか",
+            "D": "まで"
+          },
+          "answer": "C"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "まで",
+            "B": "しか",
+            "C": "から",
+            "D": "だけ"
+          },
+          "answer": "D"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "対象",
+            "B": "荷物",
+            "C": "空港",
+            "D": "風邪薬"
+          },
+          "answer": "A"
+        }
+      ],
+      "explanation": "①「しか〜ない」；②「一つだけで」＝就要一个；③「免税の対象」。"
+    },
+    {
+      "id": "L2-Q22",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "cloze",
+      "passage": "B：はい、出国の（①）に、パスポートを持って、荷物を（②）前に手続きをしてください。\nA：分かりました。気を（③）ます。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "はず",
+            "B": "とき",
+            "C": "ところ",
+            "D": "ほう"
+          },
+          "answer": "B"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "預けた",
+            "B": "預けない",
+            "C": "預ける",
+            "D": "預けて"
+          },
+          "answer": "C"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "つけて",
+            "B": "つく",
+            "C": "つき",
+            "D": "つけ"
+          },
+          "answer": "D"
+        }
+      ],
+      "explanation": "①「出国のとき」；②「〜前に」前接动词原形；③「気をつけます」。"
+    },
+    {
+      "id": "L2-Q23",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "translation",
+      "question": "「これは一人一箱しか買えないことになってますよ。」最合适的中文是？",
+      "options": {
+        "A": "按规定，这个一个人只能买一箱哦。",
+        "B": "这个一个人可以买一箱以上。",
+        "C": "这个一箱要两个人一起买。",
+        "D": "这个每买一箱就送一个人。"
+      },
+      "answer": "A",
+      "explanation": "「しか〜ない」只能；「ことになっている」按规定。"
+    },
+    {
+      "id": "L2-Q24",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "translation",
+      "question": "「店内では免税できなくて、空港での払い戻しになるんです。」最合适的中文是？",
+      "options": {
+        "A": "机场不能免税，要在店里退税。",
+        "B": "店里不能免税，改为在机场退税。",
+        "C": "店里和机场都不能免税。",
+        "D": "店里可以免税，机场也可以退税。"
+      },
+      "answer": "B",
+      "explanation": "店内免税→机场退款。"
+    },
+    {
+      "id": "L2-Q25",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "translation",
+      "question": "「请在托运行李之前办手续。」用日语怎么说？",
+      "options": {
+        "A": "荷物を預けた後で手続きをしてください。",
+        "B": "荷物を預ける前に免税をしてください。",
+        "C": "荷物を預ける前に手続きをしてください。",
+        "D": "荷物を持つ前に手続きをしてください。"
+      },
+      "answer": "C",
+      "explanation": "「預ける前に」＝在托运之前。"
+    },
+    {
+      "id": "L2-Q26",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "translation",
+      "question": "「我会注意的。」用日语怎么说？",
+      "options": {
+        "A": "気がつきません。",
+        "B": "気に入ります。",
+        "C": "気になります。",
+        "D": "気をつけます。"
+      },
+      "answer": "D",
+      "explanation": "「気をつける」＝注意、小心。"
+    },
+    {
+      "id": "L3-Q01",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「券売機」怎么读？",
+      "options": {
+        "A": "けんばいき",
+        "B": "けんばいぎ",
+        "C": "けんまいき",
+        "D": "けんうりき"
+      },
+      "answer": "A",
+      "explanation": "「券売機」读「けんばいき」，是买餐券的机器。"
+    },
+    {
+      "id": "L3-Q02",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「現金」怎么读？",
+      "options": {
+        "A": "げんかね",
+        "B": "げんきん",
+        "C": "けんきん",
+        "D": "げんぎん"
+      },
+      "answer": "B",
+      "explanation": "「現金」读「げんきん」。"
+    },
+    {
+      "id": "L3-Q03",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「千円」怎么读？",
+      "options": {
+        "A": "せんまる",
+        "B": "ちえん",
+        "C": "せんえん",
+        "D": "せんいん"
+      },
+      "answer": "C",
+      "explanation": "「千円」读「せんえん」。"
+    },
+    {
+      "id": "L3-Q04",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「大盛り」怎么读？",
+      "options": {
+        "A": "たいもり",
+        "B": "だいせい",
+        "C": "おおざかり",
+        "D": "おおもり"
+      },
+      "answer": "D",
+      "explanation": "「大盛り」读「おおもり」。"
+    },
+    {
+      "id": "L3-Q05",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「別」怎么读？",
+      "options": {
+        "A": "べつ",
+        "B": "へつ",
+        "C": "べち",
+        "D": "わかれ"
+      },
+      "answer": "A",
+      "explanation": "「ボタンが別」＝按钮是另一个。"
+    },
+    {
+      "id": "L3-Q06",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「追加」怎么读？",
+      "options": {
+        "A": "ついが",
+        "B": "ついか",
+        "C": "つうか",
+        "D": "おいか"
+      },
+      "answer": "B",
+      "explanation": "「追加」读「ついか」。"
+    },
+    {
+      "id": "L3-Q07",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "meaning",
+      "question": "「券売機」是什么？",
+      "options": {
+        "A": "自动取款机",
+        "B": "收银台",
+        "C": "买餐券的机器（点餐机）",
+        "D": "菜单"
+      },
+      "answer": "C",
+      "explanation": "定食屋常见的先买券再点餐的机器。"
+    },
+    {
+      "id": "L3-Q08",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "meaning",
+      "question": "「大盛り」的意思是？",
+      "options": {
+        "A": "小份",
+        "B": "套餐",
+        "C": "加汤",
+        "D": "大份"
+      },
+      "answer": "D",
+      "explanation": "「ご飯を大盛りにする」＝米饭加量。"
+    },
+    {
+      "id": "L3-Q09",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "meaning",
+      "question": "「追加」的意思是？",
+      "options": {
+        "A": "追加、补充",
+        "B": "找零",
+        "C": "退还",
+        "D": "取消"
+      },
+      "answer": "A",
+      "explanation": "「追加で入れる」＝追加投入（钱）。"
+    },
+    {
+      "id": "L3-Q10",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "meaning",
+      "question": "「現金」的意思是？",
+      "options": {
+        "A": "信用卡",
+        "B": "现金",
+        "C": "电子支付",
+        "D": "优惠券"
+      },
+      "answer": "B",
+      "explanation": "「現金だけ」＝只收现金。"
+    },
+    {
+      "id": "L3-Q11",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "meaning",
+      "question": "店员说「どうぞごゆっくり」，意思是？",
+      "options": {
+        "A": "请快一点",
+        "B": "请慢走",
+        "C": "请慢慢享用、请慢慢来",
+        "D": "请再来"
+      },
+      "answer": "C",
+      "explanation": "店员对客人的客气说法。"
+    },
+    {
+      "id": "L3-Q12",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "grammar",
+      "question": "「入れちゃった」相当于什么？",
+      "options": {
+        "A": "入れておいた",
+        "B": "入れてあげた",
+        "C": "入れてみた",
+        "D": "入れてしまった"
+      },
+      "answer": "D",
+      "explanation": "「〜ちゃった」是「〜てしまった」的口语缩略。"
+    },
+    {
+      "id": "L3-Q13",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "grammar",
+      "question": "「ボタンを押せばいいんです」的意思是？",
+      "options": {
+        "A": "按（它）就可以了",
+        "B": "禁止按",
+        "C": "不按也可以",
+        "D": "必须按两次"
+      },
+      "answer": "A",
+      "explanation": "「〜ばいい」＝只要…就可以。"
+    },
+    {
+      "id": "L3-Q14",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "grammar",
+      "question": "「先に押さないと…」后面省略的意思是？",
+      "options": {
+        "A": "先按了的话",
+        "B": "不先按的话（就不行）",
+        "C": "因为不先按",
+        "D": "虽然不先按"
+      },
+      "answer": "B",
+      "explanation": "「〜ないと」后面省略了「いけない」。"
+    },
+    {
+      "id": "L3-Q15",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "grammar",
+      "question": "「カードは使えないんですか」中的「使える」是「使う」的什么形？",
+      "options": {
+        "A": "命令形",
+        "B": "使役形",
+        "C": "可能形",
+        "D": "被动形"
+      },
+      "answer": "C",
+      "explanation": "「使える」＝能用。"
+    },
+    {
+      "id": "L3-Q16",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "grammar",
+      "question": "「追加で入れてもらって」中的「〜てもらう」表示什么？",
+      "options": {
+        "A": "别人禁止自己做某事",
+        "B": "自己为别人做某事",
+        "C": "别人替自己拒绝",
+        "D": "请别人为自己做某事"
+      },
+      "answer": "D",
+      "explanation": "「〜てもらう」表示得到别人的帮助。"
+    },
+    {
+      "id": "L3-Q17",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "fill",
+      "question": "じゃ、千円（　　）…あのう、ご飯って大盛りにできますか。",
+      "options": {
+        "A": "入れて",
+        "B": "使って",
+        "C": "押して",
+        "D": "出して"
+      },
+      "answer": "A",
+      "explanation": "「お金を入れる」＝投钱。"
+    },
+    {
+      "id": "L3-Q18",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "fill",
+      "question": "B：大丈夫ですよ。（　　）で入れてもらって、そのボタンを押せばいいんです。",
+      "options": {
+        "A": "現金",
+        "B": "追加",
+        "C": "大盛り",
+        "D": "券売機"
+      },
+      "answer": "B",
+      "explanation": "「追加で入れる」＝再补投。"
+    },
+    {
+      "id": "L3-Q19",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "fill",
+      "question": "B：できますよ。でも、大盛りはボタンが（　　）なんです。",
+      "options": {
+        "A": "全部",
+        "B": "同じ",
+        "C": "別",
+        "D": "一つ"
+      },
+      "answer": "C",
+      "explanation": "「ボタンが別」＝大份有单独的按钮。"
+    },
+    {
+      "id": "L3-Q20",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "cloze",
+      "passage": "A：すみません、この（①）、どうやって買うんですか。\nB：先にお金を入れて、それから、（②）を押してください。\nA：あのう、カードは使え（③）んですか。\nB：あ、すみません。うちは現金（④）なんですよ。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "大盛り",
+            "B": "追加",
+            "C": "千円",
+            "D": "券売機"
+          },
+          "answer": "D"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "ボタン",
+            "B": "カード",
+            "C": "ご飯",
+            "D": "現金"
+          },
+          "answer": "A"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "た",
+            "B": "ない",
+            "C": "て",
+            "D": "ます"
+          },
+          "answer": "B"
+        },
+        {
+          "no": 4,
+          "options": {
+            "A": "から",
+            "B": "まで",
+            "C": "だけ",
+            "D": "しか"
+          },
+          "answer": "C"
+        }
+      ],
+      "explanation": "「現金だけ」＝只收现金；「使えないんですか」＝不能用吗？"
+    },
+    {
+      "id": "L3-Q21",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "cloze",
+      "passage": "A：え？どうしよう…もうお金、入れ（①）んですけど…\nB：大丈夫ですよ。（②）で入れてもらって、そのボタンを押せば（③）んです。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "ちゃう",
+            "B": "そうな",
+            "C": "ている",
+            "D": "ちゃった"
+          },
+          "answer": "D"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "追加",
+            "B": "千円",
+            "C": "大盛り",
+            "D": "現金"
+          },
+          "answer": "A"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "だめ",
+            "B": "いい",
+            "C": "わるい",
+            "D": "ない"
+          },
+          "answer": "B"
+        }
+      ],
+      "explanation": "①「入れちゃった」；②「追加で」；③「押せばいい」。"
+    },
+    {
+      "id": "L3-Q22",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "cloze",
+      "passage": "A：そうですか。じゃ、これで（①）ですね。\nB：はい、これでオッケーです。\nA：ありがとうございました。\nB：どうぞ（②）。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "大盛り",
+            "B": "現金",
+            "C": "大丈夫",
+            "D": "追加"
+          },
+          "answer": "C"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "ごめんなさい",
+            "B": "お先に",
+            "C": "お大事に",
+            "D": "ごゆっくり"
+          },
+          "answer": "D"
+        }
+      ],
+      "explanation": "①「これで大丈夫ですね」；②店员说「どうぞごゆっくり」。"
+    },
+    {
+      "id": "L3-Q23",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "translation",
+      "question": "「先にお金を入れて、それから、ボタンを押してください。」最合适的中文是？",
+      "options": {
+        "A": "请先投钱，然后按按钮。",
+        "B": "请先按按钮，然后拿钱。",
+        "C": "请先投钱，然后拿票。",
+        "D": "请先按按钮，然后投钱。"
+      },
+      "answer": "A",
+      "explanation": "「先に」先；「それから」然后。"
+    },
+    {
+      "id": "L3-Q24",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "translation",
+      "question": "「うちは現金だけなんですよ。」最合适的中文是？",
+      "options": {
+        "A": "我们现金和卡都收。",
+        "B": "我们只收现金。",
+        "C": "我们不收现金。",
+        "D": "我们只收卡。"
+      },
+      "answer": "B",
+      "explanation": "「だけ」＝只。"
+    },
+    {
+      "id": "L3-Q25",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "translation",
+      "question": "「追加で入れてもらって、そのボタンを押せばいいんです。」最合适的中文是？",
+      "options": {
+        "A": "把钱退掉，重新买一次。",
+        "B": "先按按钮，再把钱退出来。",
+        "C": "再补投钱，按那个按钮就可以了。",
+        "D": "不用投钱，直接按按钮就行。"
+      },
+      "answer": "C",
+      "explanation": "「追加で入れてもらう」＝补投；「押せばいい」＝按就行。"
+    },
+    {
+      "id": "L3-Q26",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "translation",
+      "question": "「饭能加大份吗？」用日语怎么说？",
+      "options": {
+        "A": "ご飯は小盛りにできますか。",
+        "B": "ご飯は大盛りですか。",
+        "C": "ご飯は大盛りにしましたか。",
+        "D": "ご飯は大盛りにできますか。"
+      },
+      "answer": "D",
+      "explanation": "「大盛りにできますか」＝能加大份吗。"
+    },
+    {
+      "id": "L3-Q27",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "translation",
+      "question": "「我已经把钱投进去了。」用日语怎么说？",
+      "options": {
+        "A": "もうお金、入れちゃったんです。",
+        "B": "お金を入れないといけません。",
+        "C": "お金を入れておきます。",
+        "D": "まだお金を入れていません。"
+      },
+      "answer": "A",
+      "explanation": "「もう〜ちゃった」＝已经…了。"
+    }
+  ]
+}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const Q=D.questions,TYPES=D.meta.types,NUM='①②③④⑤⑥';
+const TITLES={};Q.forEach(q=>TITLES[q.lesson]=q.lesson_title);
+const LCOL={1:'#ff6f5e',2:'#5aa9ff',3:'#2fb98f'};
+const CATS=[
+  {id:'reading',name:'读音/朗读',types:['reading'],col:'#ff6f5e',icon:'音'},
+  {id:'meaning',name:'词义',types:['meaning'],col:'#ff9f43',icon:'义'},
+  {id:'grammar',name:'语法/敬语',types:['grammar'],col:'#5aa9ff',icon:'法'},
+  {id:'blank',name:'填空',types:['fill','cloze'],col:'#2fb98f',icon:'填',note:'单句+完形'},
+  {id:'translation',name:'翻译',types:['translation'],col:'#ff7eb6',icon:'译'}];
+const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const inCat=(q,id)=>!id||CAT[id].types.includes(q.type);
+const EXAM_N=20,BEST='jpquiz-best';
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const getBest=()=>{try{return localStorage.getItem(BEST)}catch(e){return null}};
+const setBest=v=>{try{const b=parseFloat(getBest());if(isNaN(b)||v>b)localStorage.setItem(BEST,v)}catch(e){}};
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+let S=null,popKey=null,menuL=null;
+
+function mk(q){
+  const parts=q.blanks?q.blanks:[{no:1,options:q.options,answer:q.answer}];
+  return{q,parts:parts.map(p=>({options:p.options,answer:p.answer,order:shuffle(Object.keys(p.options))})),picks:parts.map(()=>null)};
+}
+const right=it=>it.parts.every((p,i)=>it.picks[i]===p.answer);
+const partScore=it=>it.parts.filter((p,i)=>it.picks[i]===p.answer).length/it.parts.length;
+const allPicked=it=>it.picks.every(x=>x!==null);
+
+const MASCOT=`<svg viewBox="0 0 140 140" aria-hidden="true">
+ <ellipse cx="70" cy="128" rx="44" ry="7" fill="#000" opacity=".08"/>
+ <path d="M70 14c10 0 17 6 23 16l28 52c8 16 1 38-22 40H41c-23-2-30-24-22-40l28-52c6-10 13-16 23-16z" fill="#fff" stroke="#f1d8c6" stroke-width="3"/>
+ <path d="M30 60c6-10 10-16 14-22" stroke="#f6ebe2" stroke-width="7" stroke-linecap="round" fill="none"/>
+ <rect x="42" y="88" width="56" height="34" rx="8" fill="#2f4a3a"/>
+ <rect x="48" y="92" width="10" height="26" rx="4" fill="#3d5e4a"/>
+ <circle cx="55" cy="66" r="5" fill="#4a2e2a"/><circle cx="85" cy="66" r="5" fill="#4a2e2a"/>
+ <circle cx="56.5" cy="64.5" r="1.6" fill="#fff"/><circle cx="86.5" cy="64.5" r="1.6" fill="#fff"/>
+ <ellipse cx="45" cy="77" rx="7" ry="4.5" fill="#ffb3a6"/><ellipse cx="95" cy="77" rx="7" ry="4.5" fill="#ffb3a6"/>
+ <path d="M64 75q6 6 12 0" stroke="#4a2e2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M112 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffc93c"/><circle cx="26" cy="36" r="4" fill="#ffc93c"/>
+</svg>`;
+
+function home(){
+  const best=getBest();
+  const lessons=[1,2,3].map(l=>{
+    const n=Q.filter(q=>q.lesson===l).length;
+    return `<button class="lesson" data-act="menu" data-l="${l}">
+      <span class="n" style="background:${LCOL[l]}">${l}</span>
+      <span><b>${esc(TITLES[l])}</b><small>第 ${l} 篇 · ${n} 题</small></span><span class="go">›</span></button>`}).join('');
+  app.innerHTML=`
+  <div class="hero">${MASCOT}<div><span class="bubble">がんばって！</span><h1>日语选择题</h1><p class="sub">第 5 期朗读训练营 · 共 ${Q.length} 题</p></div></div>
+  <section class="card"><h2>练习模式</h2><p class="sub" style="margin:-6px 0 2px">先选课文，再选想练的题型，每答一题马上看答案和解析</p>${lessons}</section>
+  <section class="card exam sec"><h2>考试模式</h2>
+    <ul><li>从三篇课文里随机抽 ${EXAM_N} 题</li><li>每题 5 分，满分 100 分（完形填空按空给分）</li><li>答完最后一题再公布总分和错题</li></ul>
+    <button class="btn" data-act="exam">开始考试</button>
+    ${best!==null?`<p class="best">最高分：${esc(best)} 分</p>`:''}</section>`;
+}
+
+function menu(){
+  const l=menuL,pool=Q.filter(q=>q.lesson===l);
+  const chips=CATS.map(c=>{const n=pool.filter(q=>inCat(q,c.id)).length;if(!n)return'';
+    return `<button class="chip" data-act="practice" data-l="${l}" data-t="${c.id}"><span class="dot" style="background:${c.col}">${c.icon}</span><b>${esc(c.name)}</b><small>${n} 题${c.note?' · '+c.note:''}</small></button>`}).join('');
+  app.innerHTML=`
+  <div class="top"><button class="back" data-act="home">‹ 首页</button><span class="t">第 ${l} 篇</span></div>
+  <section class="card"><h1 style="font-size:26px">${esc(TITLES[l])}</h1><p class="sub">选择想练习的题型</p>
+    <div class="chips"><button class="chip all" data-act="practice" data-l="${l}" data-t=""><span class="dot">全</span><span><b>全部题目</b><br><small>按顺序练完这一篇 · ${pool.length} 题</small></span></button>${chips}</div></section>`;
+}
+
+function start(mode,l,t){
+  const pool=mode==='practice'?Q.filter(q=>q.lesson===l&&inCat(q,t)):shuffle(Q).slice(0,EXAM_N);
+  S={mode,lesson:l,qtype:t||'',items:pool.map(mk),idx:0,done:false,arm:false};
+  render();window.scrollTo(0,0);
+}
+
+function holeHTML(it,i,reveal){
+  const k=it.picks[i],p=it.parts[i];
+  if(k===null)return `<span class="hole">${NUM[i]}</span>`;
+  const cls=reveal?(k===p.answer?'ok':'ng'):'f';
+  return `<span class="hole ${cls}">${NUM[i]} ${esc(p.options[k])}</span>`;
+}
+function passageHTML(it,reveal){
+  return it.q.passage.split(/（([①-⑥])）/).map((s,j)=>j%2?holeHTML(it,NUM.indexOf(s),reveal):esc(s)).join('');
+}
+function optsHTML(it,i,practice){
+  const p=it.parts[i],pick=it.picks[i],done=practice&&pick!==null;
+  return `<div class="opts">${p.order.map((k,n)=>{
+    let c='',m='';
+    if(done){if(k===p.answer){c='ok';m='✓'}else if(k===pick){c='ng';m='✗'}else c='dim'}
+    else if(k===pick)c='sel';
+    if(popKey===i+':'+k&&c)c+=' pop';
+    return `<button class="opt ${c}" data-act="pick" data-p="${i}" data-k="${k}"${done?' aria-disabled="true"':''}>
+      <span class="k">${'ABCD'[n]}</span><span>${esc(p.options[k])}</span><span class="m">${m}</span></button>`}).join('')}</div>`;
+}
+
+function quiz(){
+  const it=S.items[S.idx],q=it.q,practice=S.mode==='practice',n=S.items.length,last=S.idx===n-1;
+  const title=practice?`第 ${S.lesson} 篇 · ${S.qtype?CAT[S.qtype].name:'全部题目'}`:'考试模式';
+  const multi=it.parts.length>1;
+  let body=q.type==='cloze'
+    ?`<p class="passage">${passageHTML(it,practice)}</p><p class="sub" style="margin:-4px 0 4px">请选出每个空最合适的选项</p>`
+    :`<p class="qtext">${esc(q.question)}</p>`;
+  body+=it.parts.map((_,i)=>(multi?`<div class="bl">第 ${NUM[i]} 空</div>`:'')+optsHTML(it,i,practice)).join('');
+  let foot='';
+  if(practice&&allPicked(it)){
+    const ok=right(it);
+    foot=`<div class="fb ${ok?'ok':'ng'}"><b>${ok?'正解！答对了 🎉':'残念…再看看解析'}</b><p>${esc(q.explanation)}</p></div>
+      <button class="btn y next" data-act="next">${last?'查看结果':'下一题 ›'}</button>`;
+  }else if(!practice){
+    foot=`<button class="btn next" data-act="next"${allPicked(it)?'':' disabled'}>${last?'交卷':'下一题 ›'}</button>`;
+  }
+  app.innerHTML=`
+  <div class="top"><button class="back${S.arm?' arm':''}" data-act="back">${S.arm?'再点一次退出':'‹ 返回'}</button>
+    <span class="t">${esc(title)}</span><span class="c">${S.idx+1} / ${n}</span></div>
+  <div class="bar"><i style="width:${(S.idx+(practice&&allPicked(it)?1:0))/n*100}%"></i></div>
+  <section class="card">
+    <div class="tags"><span class="tag t">${esc(TYPES[q.type]||q.type)}</span><span class="tag">第 ${q.lesson} 篇</span></div>
+    ${body}${foot}</section>`;
+  popKey=null;
+}
+
+function review(items){
+  const wrong=items.filter(it=>!right(it));
+  if(!wrong.length)return `<p class="empty">全部答对，没有错题！</p>`;
+  return wrong.map(it=>{
+    const q=it.q;
+    const head=q.type==='cloze'?`<p class="passage">${passageHTML(it,true)}</p>`:`<p class="qtext">${esc(q.question)}</p>`;
+    const rows=it.parts.map((p,i)=>it.picks[i]===p.answer?'':
+      `<p class="ans">${it.parts.length>1?NUM[i]+' ':''}你的答案：<span class="x">${esc(p.options[it.picks[i]]??'未作答')}</span>　正确答案：<span class="o">${esc(p.options[p.answer])}</span></p>`).join('');
+    return `<div class="rv"><div class="tags"><span class="tag t">${esc(TYPES[q.type]||q.type)}</span><span class="tag">第 ${q.lesson} 篇</span></div>${head}${rows}<p class="ex">${esc(q.explanation)}</p></div>`;
+  }).join('');
+}
+
+function cheer(p){return p>=90?'すごい！太棒了':p>=70?'よくできました！':p>=50?'もう少し！再加油':'がんばろう！多练几次'}
+
+function result(){
+  const items=S.items,n=items.length,ok=items.filter(right).length;
+  const exam=S.mode==='exam';
+  const score=exam?Math.round(items.reduce((s,it)=>s+5*partScore(it),0)*10)/10:null;
+  const pct=exam?score:Math.round(ok/n*100);
+  if(exam)setBest(score);
+  app.innerHTML=`
+  <div class="top"><button class="back" data-act="home">‹ 首页</button><span class="t">${exam?'考试结果':`第 ${S.lesson} 篇 · ${S.qtype?esc(CAT[S.qtype].name):'全部题目'}`}</span></div>
+  <section class="card center">
+    <div class="ring" style="--p:${pct}"><div><div><strong>${exam?fmt(score):ok}</strong><small>${exam?'/ 100 分':`/ ${n} 题`}</small></div></div></div>
+    <p class="cheer">${cheer(pct)}</p>
+    <div class="stats"><div><b>${ok}</b><span>全对</span></div><div><b>${n-ok}</b><span>有错</span></div><div><b>${pct}%</b><span>${exam?'得分率':'正确率'}</span></div></div>
+    <div class="btns"><button class="btn" data-act="${exam?'exam':'practice'}" data-l="${S.lesson||''}" data-t="${S.qtype||''}">${exam?'再考一次':'再练一次'}</button>
+      ${exam?'':`<button class="btn y" data-act="menu" data-l="${S.lesson}">换一类题型</button>`}
+      <button class="btn ghost" data-act="home">回首页</button></div></section>
+  <h2 class="sec" style="margin-top:26px">错题回顾</h2>${review(items)}`;
+}
+
+function render(){if(!S)menuL?menu():home();else if(S.done)result();else quiz()}
+
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const a=b.dataset.act;
+  if(a==='menu'){S=null;menuL=+b.dataset.l;render();window.scrollTo(0,0)}
+  else if(a==='practice')start('practice',+b.dataset.l,b.dataset.t);
+  else if(a==='exam'){menuL=null;start('exam')}
+  else if(a==='home'){S=null;menuL=null;render();window.scrollTo(0,0)}
+  else if(a==='back'){
+    const touched=S.items.some(it=>it.picks.some(x=>x!==null));
+    if(S.arm||!touched){if(S.mode==='exam')menuL=null;S=null;render();window.scrollTo(0,0)}else{S.arm=true;render()}
+  }
+  else if(a==='pick'){
+    const it=S.items[S.idx],i=+b.dataset.p;
+    if(S.mode==='practice'&&it.picks[i]!==null)return;
+    it.picks[i]=b.dataset.k;S.arm=false;popKey=i+':'+b.dataset.k;render();
+    if(S.mode==='practice'&&allPicked(it)){const f=app.querySelector('.fb');f&&f.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  }
+  else if(a==='next'){
+    S.arm=false;
+    if(S.idx<S.items.length-1)S.idx++;else S.done=true;
+    render();window.scrollTo(0,0);
+  }
+});
+render();
+}
+</script>
+</body>
+</html>
