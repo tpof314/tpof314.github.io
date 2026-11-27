@@ -13,20 +13,16 @@
    PICTURE: an onigiri mascot on the home screen; a score ring on the result
    COLOUR and TYPE: peach ground, coral lead, sunny yellow and mint accents; M PLUS Rounded
    LAYOUT: one centred phone-width column, big tap targets, chunky shadows */
-:root{color-scheme:light dark;
-  --bg:light-dark(#fff1e4,#2a1f2b);--dot:light-dark(#ffe2c9,#352835);
-  --card:light-dark(#ffffff,#3b2d3c);--ink:light-dark(#4a2e2a,#fbeee6);--soft:light-dark(#94716a,#cdb5ae);
-  --line:light-dark(#f4dccb,#544052);--coral:light-dark(#ff6f5e,#ff8a7c);--coralD:light-dark(#d9503f,#c95a4d);
-  --sun:#ffc93c;--sunD:light-dark(#e0a812,#b98a0c);--mint:light-dark(#2fb98f,#4fd3aa);--mintBg:light-dark(#dcf6ec,#20473b);
-  --red:light-dark(#e8543f,#ff8a7c);--redBg:light-dark(#ffe2dc,#562b2c);--sky:light-dark(#5aa9ff,#7fbcff);--skyBg:light-dark(#e3f0ff,#25344a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff1e4;--dot:#ffe2c9;--card:#ffffff;--ink:#4a2e2a;--soft:#94716a;--line:#f4dccb;--coral:#ff6f5e;--coralD:#d9503f;--sun:#ffc93c;--sunD:#e0a812;--mint:#2fb98f;--mintBg:#dcf6ec;--red:#e8543f;--redBg:#ffe2dc;--sky:#5aa9ff;--skyBg:#e3f0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a1f2b;--dot:#352835;--card:#3b2d3c;--ink:#fbeee6;--soft:#cdb5ae;--line:#544052;--coral:#ff8a7c;--coralD:#c95a4d;--sunD:#b98a0c;--mint:#4fd3aa;--mintBg:#20473b;--red:#ff8a7c;--redBg:#562b2c;--sky:#7fbcff;--skyBg:#25344a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#2a1f2b;--dot:#352835;--card:#3b2d3c;--ink:#fbeee6;--soft:#cdb5ae;--line:#544052;--coral:#ff8a7c;--coralD:#c95a4d;--sunD:#b98a0c;--mint:#4fd3aa;--mintBg:#20473b;--red:#ff8a7c;--redBg:#562b2c;--sky:#7fbcff;--skyBg:#25344a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg) radial-gradient(var(--dot) 2.5px,transparent 3px) 0 0/26px 26px;color:var(--ink);
-  font:16px/1.6 "M PLUS Rounded 1c","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip;min-height:100vh}
+  font:16px/1.6 "M PLUS Rounded 1c","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:hidden;overflow-x:clip;min-height:100vh}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+button:focus{outline:none}button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 #app{max-width:560px;margin:0 auto;padding:16px 16px 48px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:12px 20px;border-radius:999px;
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 20px;border-radius:999px;
   background:var(--coral);color:#fff;font-weight:800;font-size:17px;box-shadow:0 5px 0 var(--coralD);transition:transform .1s,box-shadow .1s}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--coralD)}
 .btn:disabled{opacity:.45;cursor:default}
@@ -37,36 +33,37 @@ h1{font-size:30px;line-height:1.15;margin:0;text-wrap:balance;font-weight:800}
 h2{font-size:19px;margin:0 0 12px;font-weight:800}
 .sub{color:var(--soft);font-size:14px;margin:6px 0 0}
 /* home */
-.hero{display:flex;align-items:center;gap:12px;padding:12px 4px 20px}
-.hero svg{flex:none;width:132px;height:132px}
+.hero{display:flex;align-items:center;padding:12px 4px 20px}
+.hero svg{flex:none;margin-right:12px;width:132px;height:132px}
 .hero .bubble{display:inline-block;background:var(--sun);color:#4a2e2a;font-weight:800;border-radius:18px;padding:4px 14px;font-size:15px;margin-bottom:8px}
 .sec{margin-top:18px}
-.lesson{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;border-radius:22px;background:var(--bg);margin-top:10px;transition:transform .1s}
+.lesson{display:flex;align-items:center;width:100%;text-align:left;padding:14px;border-radius:22px;background:var(--bg);margin-top:10px;transition:transform .1s}
 .lesson:active{transform:scale(.98)}
-.lesson .n{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+.lesson .n{flex:none;margin-right:14px;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
 .lesson b{display:block;font-size:17px}.lesson small{color:var(--soft);font-size:13px}
 .lesson .go{margin-left:auto;font-size:22px;color:var(--soft)}
 .exam{background:var(--skyBg)}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.chip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px;border-radius:22px;text-align:left;background:var(--bg);
+.chip{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border-radius:22px;text-align:left;background:var(--bg);
   box-shadow:inset 0 0 0 2.5px var(--line),0 4px 0 var(--line);transition:transform .1s;min-height:88px}
 .chip:active{transform:translateY(2px)}
 .chip .dot{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;margin-bottom:6px}
 .chip b{font-size:16px}.chip small{color:var(--soft);font-size:13px}
 .chip:not(.all):last-child:nth-child(even){grid-column:1/-1}
-.chip.all{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;background:var(--sun);color:#4a2e2a;box-shadow:0 5px 0 var(--sunD)}
-.chip.all small{color:#6b4a3a}.chip.all .dot{margin:0;background:#fff;color:var(--coral)}
+.chip.all{grid-column:1/-1;flex-direction:row;align-items:center;background:var(--sun);color:#4a2e2a;box-shadow:0 5px 0 var(--sunD)}
+.chip.all .dot{margin-right:14px!important}.chip.all small{color:#6b4a3a}.chip.all .dot{margin:0;background:#fff;color:var(--coral)}
 .exam ul{margin:6px 0 16px;padding-left:20px;color:var(--soft);font-size:14px}
 .best{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
 /* quiz */
-.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top>*+*{margin-left:10px}
+.top{display:flex;align-items:center;margin-bottom:12px}
 .back{min-height:44px;padding:0 14px;border-radius:999px;background:var(--card);font-weight:700;font-size:14px;box-shadow:0 3px 0 var(--line);white-space:nowrap}
 .back.arm{background:var(--redBg);color:var(--red)}
 .top .t{font-weight:800;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top .c{font-weight:800;color:var(--coral);white-space:nowrap}
 .bar{height:12px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);overflow:hidden;margin-bottom:16px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));border-radius:99px;transition:width .3s}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;margin-bottom:6px}.tags>*{margin:0 6px 6px 0}
 .tag{font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--bg);color:var(--soft)}
 .tag.t{background:var(--sun);color:#4a2e2a}
 .qtext,.passage{white-space:pre-line;font-size:18px;line-height:1.8;margin:0 0 16px;font-weight:700}
@@ -77,11 +74,11 @@ h2{font-size:19px;margin:0 0 12px;font-weight:800}
 .hole.ng{background:var(--redBg);border-color:var(--red);border-style:solid;color:var(--ink)}
 .bl{font-weight:800;margin:14px 0 8px;color:var(--coral)}
 .opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:10px 14px;border-radius:20px;background:var(--card);
+.opt{display:flex;align-items:center;width:100%;text-align:left;min-height:56px;padding:10px 14px;border-radius:20px;background:var(--card);
   box-shadow:inset 0 0 0 2.5px var(--line),0 4px 0 var(--line);font-size:16px;line-height:1.45;transition:transform .1s}
 .opt:active{transform:translateY(2px)}
-.opt .k{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg);color:var(--soft)}
-.opt .m{margin-left:auto;font-weight:800;font-size:18px}
+.opt .k{flex:none;margin-right:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg);color:var(--soft)}
+.opt .m{margin-left:auto;padding-left:8px;font-weight:800;font-size:18px}
 .opt.sel{box-shadow:inset 0 0 0 3px var(--sky),0 4px 0 var(--sky);background:var(--skyBg)}.opt.sel .k{background:var(--sky);color:#fff}
 .opt.ok{box-shadow:inset 0 0 0 3px var(--mint),0 4px 0 var(--mint);background:var(--mintBg)}.opt.ok .k{background:var(--mint);color:#fff}.opt.ok .m{color:var(--mint)}
 .opt.ng{box-shadow:inset 0 0 0 3px var(--red),0 4px 0 var(--red);background:var(--redBg)}.opt.ng .k{background:var(--red);color:#fff}.opt.ng .m{color:var(--red)}
@@ -115,7 +112,7 @@ h2{font-size:19px;margin:0 0 12px;font-weight:800}
 </style>
 </head>
 <body>
-<main id="app"></main>
+<main id="app"><div class="card" style="margin-top:40px;text-align:center"><h2>页面加载失败</h2><p>你的浏览器版本太旧，无法运行本练习。<br>请使用新版 Chrome、Edge、Firefox 或 Safari 打开。</p></div></main>
 <script type="application/json" id="data">__DATA__</script>
 <script>
 {
@@ -129,7 +126,7 @@ const CATS=[
   {id:'grammar',name:'语法/敬语',types:['grammar'],col:'#5aa9ff',icon:'法'},
   {id:'blank',name:'填空',types:['fill','cloze'],col:'#2fb98f',icon:'填',note:'单句+完形'},
   {id:'translation',name:'翻译',types:['translation'],col:'#ff7eb6',icon:'译'}];
-const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const CAT={};CATS.forEach(c=>{CAT[c.id]=c});
 const inCat=(q,id)=>!id||CAT[id].types.includes(q.type);
 const EXAM_N=20,BEST='jpquiz-best';
 const app=document.getElementById('app');
@@ -246,7 +243,7 @@ function review(items){
     const q=it.q;
     const head=q.type==='cloze'?`<p class="passage">${passageHTML(it,true)}</p>`:`<p class="qtext">${esc(q.question)}</p>`;
     const rows=it.parts.map((p,i)=>it.picks[i]===p.answer?'':
-      `<p class="ans">${it.parts.length>1?NUM[i]+' ':''}你的答案：<span class="x">${esc(p.options[it.picks[i]]??'未作答')}</span>　正确答案：<span class="o">${esc(p.options[p.answer])}</span></p>`).join('');
+      `<p class="ans">${it.parts.length>1?NUM[i]+' ':''}你的答案：<span class="x">${esc(it.picks[i]!==null?p.options[it.picks[i]]:'未作答')}</span>　正确答案：<span class="o">${esc(p.options[p.answer])}</span></p>`).join('');
     return `<div class="rv"><div class="tags"><span class="tag t">${esc(TYPES[q.type]||q.type)}</span><span class="tag">第 ${q.lesson} 篇</span></div>${head}${rows}<p class="ex">${esc(q.explanation)}</p></div>`;
   }).join('');
 }
