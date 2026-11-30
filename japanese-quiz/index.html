@@ -3,116 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>日语选择题练习</title>
+<title>日语练习</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Ma+Shan+Zheng&family=Shippori+Mincho:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: friendly study buddy, cheerful but tidy
-   IDEA: a stack of rounded flash-cards with sticker buttons
-   PICTURE: an onigiri mascot on the home screen; a score ring on the result
-   COLOUR and TYPE: peach ground, coral lead, sunny yellow and mint accents; M PLUS Rounded
-   LAYOUT: one centred phone-width column, big tap targets, chunky shadows */
-:root{color-scheme:light;--bg:#fff1e4;--dot:#ffe2c9;--card:#ffffff;--ink:#4a2e2a;--soft:#94716a;--line:#f4dccb;--coral:#ff6f5e;--coralD:#d9503f;--sun:#ffc93c;--sunD:#e0a812;--mint:#2fb98f;--mintBg:#dcf6ec;--red:#e8543f;--redBg:#ffe2dc;--sky:#5aa9ff;--skyBg:#e3f0ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#2a1f2b;--dot:#352835;--card:#3b2d3c;--ink:#fbeee6;--soft:#cdb5ae;--line:#544052;--coral:#ff8a7c;--coralD:#c95a4d;--sunD:#b98a0c;--mint:#4fd3aa;--mintBg:#20473b;--red:#ff8a7c;--redBg:#562b2c;--sky:#7fbcff;--skyBg:#25344a}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#2a1f2b;--dot:#352835;--card:#3b2d3c;--ink:#fbeee6;--soft:#cdb5ae;--line:#544052;--coral:#ff8a7c;--coralD:#c95a4d;--sunD:#b98a0c;--mint:#4fd3aa;--mintBg:#20473b;--red:#ff8a7c;--redBg:#562b2c;--sky:#7fbcff;--skyBg:#25344a}
+/* VOICE: an ink-wash summer night that lights up like a festival
+   IDEA: the quiz is a scroll hung at a night matsuri; answers are lanterns, lessons are ema plaques
+   PICTURE: WebGL night (moon, mountains, torii, lantern garland, fireflies); onigiri on home; noren / page-flip / torii transitions
+   COLOUR and TYPE: sumi black, washi cream, lantern gold, vermilion seal, indigo noren; Ma Shan Zheng + Yuji Syuku + Shippori Mincho
+   LAYOUT: one centred column; canvas behind, HTML text on top, FX canvas above */
+:root{--ink:#0b0a0c;--cream:#eee3cf;--soft:#a99a8a;--gold:#f2b13c;--ver:#c8392a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) radial-gradient(var(--dot) 2.5px,transparent 3px) 0 0/26px 26px;color:var(--ink);
-  font:16px/1.6 "M PLUS Rounded 1c","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:hidden;overflow-x:clip;min-height:100vh}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus{outline:none}button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-#app{max-width:560px;margin:0 auto;padding:16px 16px 48px}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 20px;border-radius:999px;
-  background:var(--coral);color:#fff;font-weight:800;font-size:17px;box-shadow:0 5px 0 var(--coralD);transition:transform .1s,box-shadow .1s}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--coralD)}
-.btn:disabled{opacity:.45;cursor:default}
-.btn.y{background:var(--sun);color:#4a2e2a;box-shadow:0 5px 0 var(--sunD)}
-.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line)}
-.card{background:var(--card);border-radius:28px;padding:20px;box-shadow:0 6px 0 var(--line)}
-h1{font-size:30px;line-height:1.15;margin:0;text-wrap:balance;font-weight:800}
-h2{font-size:19px;margin:0 0 12px;font-weight:800}
-.sub{color:var(--soft);font-size:14px;margin:6px 0 0}
-/* home */
-.hero{display:flex;align-items:center;padding:12px 4px 20px}
-.hero svg{flex:none;margin-right:12px;width:132px;height:132px}
-.hero .bubble{display:inline-block;background:var(--sun);color:#4a2e2a;font-weight:800;border-radius:18px;padding:4px 14px;font-size:15px;margin-bottom:8px}
-.sec{margin-top:18px}
-.lesson{display:flex;align-items:center;width:100%;text-align:left;padding:14px;border-radius:22px;background:var(--bg);margin-top:10px;transition:transform .1s}
-.lesson:active{transform:scale(.98)}
-.lesson .n{flex:none;margin-right:14px;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
-.lesson b{display:block;font-size:17px}.lesson small{color:var(--soft);font-size:13px}
-.lesson .go{margin-left:auto;font-size:22px;color:var(--soft)}
-.exam{background:var(--skyBg)}
-.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.chip{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border-radius:22px;text-align:left;background:var(--bg);
-  box-shadow:inset 0 0 0 2.5px var(--line),0 4px 0 var(--line);transition:transform .1s;min-height:88px}
-.chip:active{transform:translateY(2px)}
-.chip .dot{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;margin-bottom:6px}
-.chip b{font-size:16px}.chip small{color:var(--soft);font-size:13px}
-.chip:not(.all):last-child:nth-child(even){grid-column:1/-1}
-.chip.all{grid-column:1/-1;flex-direction:row;align-items:center;background:var(--sun);color:#4a2e2a;box-shadow:0 5px 0 var(--sunD)}
-.chip.all .dot{margin-right:14px!important}.chip.all small{color:#6b4a3a}.chip.all .dot{margin:0;background:#fff;color:var(--coral)}
-.exam ul{margin:6px 0 16px;padding-left:20px;color:var(--soft);font-size:14px}
-.best{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
-/* quiz */
-.top>*+*{margin-left:10px}
-.top{display:flex;align-items:center;margin-bottom:12px}
-.back{min-height:44px;padding:0 14px;border-radius:999px;background:var(--card);font-weight:700;font-size:14px;box-shadow:0 3px 0 var(--line);white-space:nowrap}
-.back.arm{background:var(--redBg);color:var(--red)}
-.top .t{font-weight:800;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.top .c{font-weight:800;color:var(--coral);white-space:nowrap}
-.bar{height:12px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);overflow:hidden;margin-bottom:16px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--coral));border-radius:99px;transition:width .3s}
-.tags{display:flex;flex-wrap:wrap;margin-bottom:6px}.tags>*{margin:0 6px 6px 0}
-.tag{font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;background:var(--bg);color:var(--soft)}
-.tag.t{background:var(--sun);color:#4a2e2a}
-.qtext,.passage{white-space:pre-line;font-size:18px;line-height:1.8;margin:0 0 16px;font-weight:700}
-.passage{font-weight:400;background:var(--bg);border-radius:20px;padding:14px 16px;font-size:17px}
-.hole{display:inline-block;min-width:3.2em;text-align:center;padding:0 8px;margin:0 2px;border-radius:10px;border:2px dashed var(--coral);color:var(--coral);font-weight:800;line-height:1.5}
-.hole.f{border-style:solid;background:var(--skyBg);border-color:var(--sky);color:var(--ink)}
-.hole.ok{background:var(--mintBg);border-color:var(--mint);border-style:solid;color:var(--ink)}
-.hole.ng{background:var(--redBg);border-color:var(--red);border-style:solid;color:var(--ink)}
-.bl{font-weight:800;margin:14px 0 8px;color:var(--coral)}
-.opts{display:grid;gap:10px}
-.opt{display:flex;align-items:center;width:100%;text-align:left;min-height:56px;padding:10px 14px;border-radius:20px;background:var(--card);
-  box-shadow:inset 0 0 0 2.5px var(--line),0 4px 0 var(--line);font-size:16px;line-height:1.45;transition:transform .1s}
-.opt:active{transform:translateY(2px)}
-.opt .k{flex:none;margin-right:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg);color:var(--soft)}
-.opt .m{margin-left:auto;padding-left:8px;font-weight:800;font-size:18px}
-.opt.sel{box-shadow:inset 0 0 0 3px var(--sky),0 4px 0 var(--sky);background:var(--skyBg)}.opt.sel .k{background:var(--sky);color:#fff}
-.opt.ok{box-shadow:inset 0 0 0 3px var(--mint),0 4px 0 var(--mint);background:var(--mintBg)}.opt.ok .k{background:var(--mint);color:#fff}.opt.ok .m{color:var(--mint)}
-.opt.ng{box-shadow:inset 0 0 0 3px var(--red),0 4px 0 var(--red);background:var(--redBg)}.opt.ng .k{background:var(--red);color:#fff}.opt.ng .m{color:var(--red)}
-.opt.dim{opacity:.55}
-.opt.pop{animation:pop .35s}
-@keyframes pop{40%{transform:scale(1.04)}}
-@media(prefers-reduced-motion:reduce){.opt.pop{animation:none}.bar i{transition:none}}
-.fb{margin-top:16px;border-radius:20px;padding:14px 16px}
-.fb.ok{background:var(--mintBg)}.fb.ng{background:var(--redBg)}
-.fb b{font-size:17px;display:block;margin-bottom:4px}
-.fb.ok b{color:var(--mint)}.fb.ng b{color:var(--red)}
-.fb p{margin:0;font-size:15px}
-.next{margin-top:18px}
-/* result */
-.ring{width:190px;height:190px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center;
-  background:conic-gradient(var(--coral) calc(var(--p)*1%),var(--bg) 0)}
-.ring>div{width:150px;height:150px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;line-height:1.1}
-.ring strong{font-size:52px;font-weight:800;color:var(--coral)}.ring small{display:block;color:var(--soft);font-size:14px;margin-top:4px}
-.center{text-align:center}
-.cheer{font-size:22px;font-weight:800;margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
-.stats div{background:var(--bg);border-radius:18px;padding:10px 4px;text-align:center}
-.stats b{display:block;font-size:22px}.stats span{font-size:13px;color:var(--soft)}
-.btns{display:grid;gap:14px;margin-top:6px}
-.rv{margin-top:14px;padding:16px;border-radius:22px;background:var(--card);box-shadow:0 5px 0 var(--line)}
-.rv .qtext,.rv .passage{font-size:16px;margin-bottom:10px}
-.ans{font-size:15px;margin:4px 0}.ans .x{color:var(--red);font-weight:700}.ans .o{color:var(--mint);font-weight:700}
-.rv .ex{font-size:14px;color:var(--soft);margin:8px 0 0;background:var(--bg);border-radius:14px;padding:8px 12px}
-.empty{text-align:center;color:var(--soft);padding:12px}
-@media(max-width:380px){h1{font-size:26px}.hero svg{width:104px;height:104px}.qtext{font-size:17px}}
+html,body{margin:0;background:var(--ink);color:var(--cream);overflow-x:hidden}
+body{font:16px/1.6 "Noto Serif SC","Songti SC",serif;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus{outline:none}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{cursor:default}
+#bg,#fx{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
+#bg{z-index:0}#fx{z-index:5;pointer-events:none}
+.nogl body{background:radial-gradient(ellipse at 72% 14%,#2b2325 0,#0b0a0c 55%) fixed,linear-gradient(to top,#2a140c,#0b0a0c 45%) fixed}
+#app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 18px 56px;transition:opacity .2s}
+.brush{font-family:"Ma Shan Zheng","Yuji Syuku",serif;font-weight:400}
+.jp{font-family:"Yuji Syuku",serif;font-weight:400}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- home ---------- */
+.head{display:flex;justify-content:space-between;align-items:center;padding-top:58px}
+.ttl{display:flex;align-items:center}
+.vt{font:400 50px/1.1 "Ma Shan Zheng","Yuji Syuku",serif;letter-spacing:.02em;margin:0;white-space:nowrap;color:#f1e6d1;text-shadow:0 0 22px rgba(255,170,80,.22)}
+.vt span{display:inline-block;animation:brush 1.2s cubic-bezier(.2,.7,.2,1) both}
+.vt span:nth-child(2){animation-delay:.16s}.vt span:nth-child(3){animation-delay:.32s}.vt span:nth-child(4){animation-delay:.48s}
+@keyframes brush{from{opacity:0;filter:blur(12px);transform:scale(1.3)}to{opacity:1;filter:blur(0);transform:none}}
+.seal{margin-left:10px;padding:5px 4px;background:var(--ver);color:#f8ead6;font:15px/1.15 "Yuji Syuku",serif;border-radius:3px;filter:url(#rough2);animation:fadein .6s .9s both}
+.oni{flex:none;width:104px;margin-left:8px;animation:bob 3.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 22px rgba(255,170,80,.35))}
+.oni svg{display:block;width:100%;height:auto}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.tagline{margin:14px 0 0;color:var(--soft);font-size:14px;letter-spacing:.12em;animation:fadein .8s .7s both}
+.lans{display:flex;justify-content:center;margin-top:30px}
+.lanb{width:132px;margin:0 14px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lg{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+.lanb:nth-child(2) .lg{animation-delay:-2.6s}
+.str{width:2px;height:24px;background:linear-gradient(rgba(107,74,46,0),#6b4a2e)}
+.cap{width:58px;height:11px;border-radius:3px;background:linear-gradient(#2c221c,#120e0c);border:1px solid #4a3528}
+.lan{position:relative;width:122px;height:150px;border-radius:48%/42%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 45%,#ffd585 0,#f39234 36%,#bb431d 74%,#6a1e10 100%);
+  box-shadow:0 0 38px rgba(255,140,50,.55),0 0 110px rgba(255,120,40,.22),inset 0 0 22px rgba(80,10,0,.6);transition:filter .25s,box-shadow .25s}
+.lan::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;background:repeating-linear-gradient(0deg,rgba(90,20,5,.32) 0 1.5px,transparent 1.5px 13px)}
+.lan b{position:relative;font:400 62px/1 "Yuji Syuku",serif;color:rgba(55,10,3,.84)}
+.tas{width:3px;height:22px;border-radius:2px;background:var(--ver)}
+.lanb:hover .lan,.lanb:focus-visible .lan{filter:brightness(1.15);box-shadow:0 0 52px rgba(255,150,60,.75),0 0 140px rgba(255,120,40,.3),inset 0 0 22px rgba(80,10,0,.6)}
+.lanb:active .lan{filter:brightness(1.3)}
+.lbl{display:block;margin-top:12px;font:700 17px/1.4 "Noto Serif SC",serif;color:#f1e6d1}
+.lbl small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+.foot{margin:26px 0 0;text-align:center;color:#7a6d62;font-size:13px}
+
+/* ---------- shared bar ---------- */
+.bar{display:flex;align-items:center;padding-top:22px}
+.tagb{min-height:40px;padding:0 14px;border-radius:6px;background:linear-gradient(#3b2a1e,#22170f);border:1px solid #5a4230;color:#e8c98a;font-size:14px;font-weight:700;white-space:nowrap}
+.tagb.arm{background:linear-gradient(#7a2416,#4a140b);color:#ffd9c9;border-color:#a8402c}
+.qt{flex:1;margin:0 10px;text-align:center;font:400 24px/1.1 "Ma Shan Zheng","Yuji Syuku",serif;color:#f1e6d1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnt{min-width:64px;text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+.h2{margin:26px 0 4px;font:400 30px/1.2 "Shippori Mincho","Noto Serif SC",serif;font-weight:700;color:#f1e6d1}
+.sub{margin:0;color:var(--soft);font-size:14px}
+
+/* ---------- lessons (ema) ---------- */
+.emas{margin-top:18px}
+.ema{display:block;width:100%;margin-top:22px;text-align:left}
+.ema .sw{display:block;position:relative;transform-origin:50% 0;animation:sway 6s ease-in-out infinite alternate}
+.ema:nth-child(2) .sw{animation-delay:-2s}.ema:nth-child(3) .sw{animation-delay:-4s}
+.ema .rope{position:absolute;left:50%;top:-20px;width:2px;height:26px;margin-left:-1px;background:var(--ver);z-index:1}
+.ema .wood{display:flex;align-items:center;padding:30px 18px 16px;min-height:110px;color:#2a1a10;
+  clip-path:polygon(50% 0,100% 26%,100% 100%,0 100%,0 26%);
+  background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(0,0,0,.08)),repeating-linear-gradient(92deg,rgba(120,70,30,.18) 0 2px,transparent 2px 9px),linear-gradient(#e2bf88,#c9995c);
+  transition:filter .2s}
+.ema:hover .wood,.ema:focus-visible .wood{filter:brightness(1.1)}
+.ema .no{flex:none;width:52px;height:52px;margin-right:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ver);color:#f8ead6;font:400 30px/1 "Ma Shan Zheng",serif;filter:url(#rough2)}
+.ema b{display:block;font:700 19px/1.35 "Shippori Mincho","Noto Serif SC",serif}
+.ema small{display:block;font-size:13px;color:#6a4a30;margin-top:2px}
+
+/* ---------- categories (noren stalls) ---------- */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.cat{display:block;text-align:center;transition:transform .15s}
+.cat:active{transform:translateY(2px)}
+.cat .rodc{display:block;height:8px;border-radius:4px;background:linear-gradient(#6a4a2e,#2a1a10)}
+.cat .cloth{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;padding:10px 6px 12px;color:#f6ecdc;
+  border-radius:0 0 6px 6px;box-shadow:inset 0 -10px 18px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.35);
+  background-image:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.05) 20%,rgba(0,0,0,.15) 40%,rgba(255,255,255,.05) 60%,rgba(0,0,0,.18) 80%,rgba(255,255,255,.04))}
+.cat .cloth::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(0,0,0,.35)}
+.cat .ic{font:400 34px/1 "Ma Shan Zheng",serif;margin-bottom:6px}
+.cat b{font-size:16px}.cat small{display:block;font-size:12px;opacity:.8}
+.cat:hover .cloth,.cat:focus-visible .cloth{filter:brightness(1.12)}
+.cat.all{grid-column:1/-1}
+.cat.all .cloth{min-height:84px;flex-direction:row}
+.cat.all .ic{margin:0 14px 0 0}
+.cat.all span{text-align:left}
+.cats .cat:last-child:nth-child(even){grid-column:1/-1}
+
+/* ---------- quiz ---------- */
+.prog{display:flex;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.pl{width:16px;height:22px;margin:0 7px 8px;border-radius:45%/40%;background:#352c27;border-top:3px solid #120e0c;border-bottom:3px solid #120e0c;transition:background .4s,box-shadow .4s}
+.prog.many .pl{width:11px;height:15px;margin:0 4px 7px;border-width:2px}
+.pl.cur{box-shadow:0 0 0 2px rgba(242,177,60,.5)}
+.pl.on{background:radial-gradient(#ffd27a,#ef8a2c 55%,#a3391a);box-shadow:0 0 12px rgba(255,150,50,.7)}
+.pl.miss{background:radial-gradient(#7d8490,#3f444e)}
+.scroll{margin:12px 0 18px}
+.rod{display:block;position:relative;height:12px;margin:0 -6px;border-radius:6px;background:linear-gradient(#5f3f28,#2a1a10 60%,#160d08);box-shadow:0 3px 6px rgba(0,0,0,.5);z-index:1}
+.rod::before,.rod::after{content:"";position:absolute;top:-3px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3d590,#9a7428)}
+.rod::before{left:-8px}.rod::after{right:-8px}
+.paper{position:relative;isolation:isolate;padding:18px 18px 22px;color:#1d1814}
+.paper::before{content:"";position:absolute;left:2px;right:2px;top:-2px;bottom:-2px;z-index:-1;filter:url(#rough);
+  background-color:#e8ddc8;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .25 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .32 0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  box-shadow:inset 0 0 34px rgba(110,70,30,.35)}
+.tags{display:flex;flex-wrap:wrap;margin-bottom:8px}
+.tg{margin:0 6px 6px 0;padding:1px 9px;border-radius:3px;background:var(--ver);color:#f8ead6;font-size:12px;font-weight:700}
+.tg.o{background:transparent;color:#7a5a44;box-shadow:inset 0 0 0 1px #b39a80}
+.qq{margin:0;white-space:pre-line;font:600 19px/1.8 "Shippori Mincho","Noto Serif SC",serif}
+.qq.psg{font-weight:500;font-size:17px;line-height:1.95}
+.hint{margin:8px 0 0;color:#6a5444;font-size:13px}
+.hole{display:inline-block;min-width:3em;margin:0 2px;padding:0 7px;border-radius:5px;border:1.5px dashed var(--ver);color:var(--ver);text-align:center;font-weight:700;line-height:1.55}
+.hole.f{border-style:solid;border-color:#7a6a58;background:rgba(122,106,88,.14);color:#2a1d14}
+.hole.ok{border-style:solid;border-color:#b98314;background:rgba(242,177,60,.32);color:#2a1d14}
+.hole.ng{border-style:solid;border-color:#3a3330;background:rgba(30,26,24,.18);color:#5a4a40;text-decoration:line-through;text-decoration-color:var(--ver)}
+.bl{margin:16px 0 8px;font:400 20px/1 "Ma Shan Zheng",serif;color:var(--gold)}
+.opt{position:relative;display:flex;align-items:center;width:100%;min-height:58px;margin-bottom:12px;padding:10px 16px 10px 12px;border-radius:14px;text-align:left;
+  font:500 17px/1.45 "Shippori Mincho","Noto Serif SC",serif;color:var(--cream);
+  background:linear-gradient(180deg,rgba(255,236,200,.08),rgba(255,236,200,.03));border:1px solid rgba(239,224,196,.2);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:border-color .25s,box-shadow .35s,background .35s,color .35s,opacity .35s}
+.opt .k{flex:none;width:30px;height:30px;margin-right:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#e9dcc4;background:#1a1412;border:1px solid rgba(239,224,196,.3);transition:background .35s,color .35s}
+.live .opt:hover{border-color:rgba(242,177,60,.65);box-shadow:inset 0 0 24px rgba(255,160,60,.16)}
+.opt.sel{border-color:rgba(242,177,60,.85);background:linear-gradient(180deg,rgba(255,200,110,.2),rgba(255,170,80,.08));box-shadow:0 0 18px rgba(255,150,50,.25)}
+.opt.sel .k{background:#6b4a1c;color:#ffe6b0;border-color:var(--gold)}
+.opt.lit{color:#fff4dc;border-color:var(--gold);background:radial-gradient(ellipse at 30% 50%,rgba(255,196,96,.5),rgba(240,120,40,.2) 60%,rgba(40,24,14,.55));box-shadow:0 0 28px rgba(255,150,50,.45),inset 0 0 30px rgba(255,180,80,.3)}
+.opt.lit .k{background:var(--gold);color:#2a1406;border-color:var(--gold)}
+.opt.inked{color:rgba(238,227,207,.7);text-decoration:line-through;text-decoration-color:rgba(214,70,50,.9);text-decoration-thickness:2px}
+.opt.dim{opacity:.42}
+.stamp{position:absolute;right:12px;top:50%;width:50px;height:50px;margin-top:-25px;display:flex;align-items:center;justify-content:center;
+  border:3px solid var(--ver);border-radius:7px;color:var(--ver);background:rgba(255,240,220,.12);font:400 34px/1 "Yuji Syuku",serif;filter:url(#rough2);
+  animation:stamp .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes stamp{0%{opacity:0;transform:scale(2.6) rotate(-24deg)}60%{opacity:1;transform:scale(.9) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-10deg)}}
+.kin{position:absolute;left:10px;right:10px;bottom:5px;width:calc(100% - 20px);height:12px;overflow:visible}
+.kin path{fill:none;stroke:url(#gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s .15s ease-out forwards;filter:drop-shadow(0 0 3px rgba(255,200,90,.8))}
+@keyframes draw{to{stroke-dashoffset:0}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translate(2px,1px)}50%{transform:translate(-2px,-1px)}75%{transform:translate(1px,-1px)}}
+.fbk{margin-top:6px}
+.fbk.show{animation:up .5s .15s both}
+.ex{display:flex;align-items:flex-start;padding:14px;border-radius:12px;background:rgba(20,16,14,.78);border:1px solid rgba(239,224,196,.14)}
+.sl{flex:none;width:30px;height:30px;margin-right:12px;display:flex;align-items:center;justify-content:center;background:var(--ver);color:#f8ead6;border-radius:3px;font:400 19px/1 "Yuji Syuku",serif;filter:url(#rough2)}
+.ex p{margin:0;font-size:15px;color:#ddd0bb}
+.ex b{display:block;font-size:17px;margin-bottom:2px}
+.ex b.ok{color:var(--gold)}.ex b.ng{color:#e9846f}
+.next{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:14px;border-radius:12px;
+  background:linear-gradient(#cc3c2c,#9b2618);color:#fbeedd;font-size:17px;font-weight:700;letter-spacing:.08em;box-shadow:0 4px 0 #5e140b,0 0 26px rgba(200,57,42,.35);transition:transform .1s,box-shadow .1s,opacity .2s}
+.next small{margin-left:8px;font:400 15px/1 "Yuji Syuku",serif;opacity:.8}
+.next:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #5e140b,0 0 26px rgba(200,57,42,.35)}
+.next:disabled{opacity:.35}
+.next.ghost{background:rgba(20,16,14,.7);color:var(--cream);box-shadow:0 4px 0 #000,inset 0 0 0 1px rgba(239,224,196,.2)}
+.next.indigo{background:linear-gradient(#24477a,#162d52);box-shadow:0 4px 0 #0b1a33,0 0 22px rgba(40,80,150,.3)}
+.leaf{position:fixed;z-index:3;margin:0;pointer-events:none;transform-origin:0 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  background:linear-gradient(90deg,rgba(10,8,8,.97),rgba(22,17,15,.96) 6%,rgba(18,14,13,.96));border-radius:4px 10px 10px 4px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+
+/* ---------- result ---------- */
+.done{text-align:center;padding-top:84px}
+.bigs{width:190px;height:190px;margin:0 auto 18px;border-radius:50%;border:5px solid var(--ver);color:var(--ver);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(rgba(200,57,42,.16),rgba(200,57,42,0) 70%);filter:url(#rough2);animation:stamp2 .7s cubic-bezier(.3,1.6,.5,1) .35s both}
+@keyframes stamp2{0%{opacity:0;transform:scale(2.2) rotate(-20deg)}100%{opacity:1;transform:rotate(-6deg)}}
+.bigs .v{font:400 54px/1.05 "Yuji Syuku",serif}.bigs .sc{font-size:24px;font-weight:700;margin-top:6px}.bigs .sc small{font-size:14px}
+.msg{margin:0 0 6px;color:#ddd0bb}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.stats div{padding:10px 4px;border-radius:12px;background:rgba(20,16,14,.7);border:1px solid rgba(239,224,196,.12)}
+.stats b{display:block;font-size:22px;color:#f1e6d1}.stats span{font-size:13px;color:var(--soft)}
+.rvh{margin:34px 0 4px;text-align:left;font:400 28px/1.2 "Ma Shan Zheng",serif;color:#f1e6d1}
+.rv{margin-top:14px;text-align:left}
+.rv .paper{padding:16px}
+.rv .qq{font-size:16px}
+.ans{margin:8px 0 0;font-size:15px;line-height:1.6;color:#2a1d14}
+.ans .x{color:#8a2a1c;font-weight:700;text-decoration:line-through}.ans .o{color:#7a5400;font-weight:700}
+.rv .why{margin:10px 0 0;padding:8px 10px;border-radius:6px;background:rgba(120,90,60,.12);font-size:14px;color:#4a3a2e}
+.empty{color:var(--soft);text-align:center;padding:10px}
+@media(max-width:380px){.vt{font-size:42px}.oni{width:86px}.lanb{width:118px;margin:0 8px}.lan{width:110px;height:136px}.lan b{font-size:54px}.h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
-<main id="app"><div class="card" style="margin-top:40px;text-align:center"><h2>页面加载失败</h2><p>你的浏览器版本太旧，无法运行本练习。<br>请使用新版 Chrome、Edge、Firefox 或 Safari 打开。</p></div></main>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main id="app"><div style="margin-top:80px;text-align:center"><h2>页面加载失败</h2><p>你的浏览器版本太旧，无法运行本练习。<br>请使用新版 Chrome、Edge、Firefox 或 Safari 打开。</p></div></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9a7428"/><stop offset=".45" stop-color="#ffe29a"/><stop offset="1" stop-color="#c79a3a"/></linearGradient>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+    <filter id="rough2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="8" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.6" result="d"/><feComponentTransfer in="t" result="m"><feFuncA type="discrete" tableValues="1 1 1 1 0.55 1 1"/></feComponentTransfer><feComposite in="d" in2="m" operator="in"/></filter>
+  </defs>
+</svg>
 <script type="application/json" id="data">{
   "meta": {
     "course": "第5期朗读训练营",
@@ -1491,184 +1578,459 @@ h2{font-size:19px;margin:0 0 12px;font-weight:800}
 }</script>
 <script>
 {
+/* ================= data ================= */
 const D=JSON.parse(document.getElementById('data').textContent);
-const Q=D.questions,TYPES=D.meta.types,NUM='①②③④⑤⑥';
-const TITLES={};Q.forEach(q=>TITLES[q.lesson]=q.lesson_title);
-const LCOL={1:'#ff6f5e',2:'#5aa9ff',3:'#2fb98f'};
+const Q=D.questions,TYPES=D.meta.types,NUM='①②③④⑤⑥',EXAM_N=20,BEST='jpquiz-night-best';
+const TITLES={};Q.forEach(q=>{TITLES[q.lesson]=q.lesson_title});
 const CATS=[
-  {id:'reading',name:'读音/朗读',types:['reading'],col:'#ff6f5e',icon:'音'},
-  {id:'meaning',name:'词义',types:['meaning'],col:'#ff9f43',icon:'义'},
-  {id:'grammar',name:'语法/敬语',types:['grammar'],col:'#5aa9ff',icon:'法'},
-  {id:'blank',name:'填空',types:['fill','cloze'],col:'#2fb98f',icon:'填',note:'单句+完形'},
-  {id:'translation',name:'翻译',types:['translation'],col:'#ff7eb6',icon:'译'}];
+  {id:'reading',name:'读音/朗读',types:['reading'],col:'#9b2a1e',icon:'音'},
+  {id:'meaning',name:'词义',types:['meaning'],col:'#8a5a16',icon:'义'},
+  {id:'grammar',name:'语法/敬语',types:['grammar'],col:'#1f3f72',icon:'法'},
+  {id:'blank',name:'填空',types:['fill','cloze'],col:'#1f5a44',icon:'填',note:'单句+完形'},
+  {id:'translation',name:'翻译',types:['translation'],col:'#5e2a52',icon:'译'}];
 const CAT={};CATS.forEach(c=>{CAT[c.id]=c});
-const inCat=(q,id)=>!id||CAT[id].types.includes(q.type);
-const EXAM_N=20,BEST='jpquiz-best';
-const app=document.getElementById('app');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const getBest=()=>{try{return localStorage.getItem(BEST)}catch(e){return null}};
-const setBest=v=>{try{const b=parseFloat(getBest());if(isNaN(b)||v>b)localStorage.setItem(BEST,v)}catch(e){}};
-const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
-let S=null,popKey=null,menuL=null;
-
-function mk(q){
-  const parts=q.blanks?q.blanks:[{no:1,options:q.options,answer:q.answer}];
-  return{q,parts:parts.map(p=>({options:p.options,answer:p.answer,order:shuffle(Object.keys(p.options))})),picks:parts.map(()=>null)};
-}
-const right=it=>it.parts.every((p,i)=>it.picks[i]===p.answer);
-const partScore=it=>it.parts.filter((p,i)=>it.picks[i]===p.answer).length/it.parts.length;
-const allPicked=it=>it.picks.every(x=>x!==null);
-
-const MASCOT=`<svg viewBox="0 0 140 140" aria-hidden="true">
- <ellipse cx="70" cy="128" rx="44" ry="7" fill="#000" opacity=".08"/>
- <path d="M70 14c10 0 17 6 23 16l28 52c8 16 1 38-22 40H41c-23-2-30-24-22-40l28-52c6-10 13-16 23-16z" fill="#fff" stroke="#f1d8c6" stroke-width="3"/>
- <path d="M30 60c6-10 10-16 14-22" stroke="#f6ebe2" stroke-width="7" stroke-linecap="round" fill="none"/>
- <rect x="42" y="88" width="56" height="34" rx="8" fill="#2f4a3a"/>
- <rect x="48" y="92" width="10" height="26" rx="4" fill="#3d5e4a"/>
+const inCat=(q,id)=>!id||CAT[id].types.indexOf(q.type)>=0;
+const ONI=`<svg viewBox="0 0 140 140" aria-label="饭团">
+ <ellipse cx="70" cy="130" rx="44" ry="6" fill="#000" opacity=".35"/>
+ <path d="M70 14c10 0 17 6 23 16l28 52c8 16 1 38-22 40H41c-23-2-30-24-22-40l28-52c6-10 13-16 23-16z" fill="#fbf7f0" stroke="#e3d3c1" stroke-width="3"/>
+ <path d="M30 60c6-10 10-16 14-22" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"/>
+ <rect x="42" y="88" width="56" height="34" rx="8" fill="#2f4a3a"/><rect x="48" y="92" width="10" height="26" rx="4" fill="#3d5e4a"/>
  <circle cx="55" cy="66" r="5" fill="#4a2e2a"/><circle cx="85" cy="66" r="5" fill="#4a2e2a"/>
  <circle cx="56.5" cy="64.5" r="1.6" fill="#fff"/><circle cx="86.5" cy="64.5" r="1.6" fill="#fff"/>
  <ellipse cx="45" cy="77" rx="7" ry="4.5" fill="#ffb3a6"/><ellipse cx="95" cy="77" rx="7" ry="4.5" fill="#ffb3a6"/>
  <path d="M64 75q6 6 12 0" stroke="#4a2e2a" stroke-width="3" fill="none" stroke-linecap="round"/>
- <path d="M112 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffc93c"/><circle cx="26" cy="36" r="4" fill="#ffc93c"/>
+ <path d="M114 28l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f2b13c"/><circle cx="24" cy="36" r="4" fill="#f2b13c"/>
 </svg>`;
 
+/* ================= helpers ================= */
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const tween=(ms,f)=>new Promise(r=>{const s=performance.now();const step=n=>{const k=Math.min(1,Math.max(0,(n-s)/ms));f(k);if(k<1)requestAnimationFrame(step);else r()};requestAnimationFrame(step)});
+const easeIO=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,easeO=k=>1-Math.pow(1-k,3),easeI=k=>k*k*k;
+const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const T0=performance.now(),now=()=>(performance.now()-T0)/1000;
+const getBest=()=>{try{return localStorage.getItem(BEST)}catch(e){return null}};
+const setBest=v=>{try{const b=parseFloat(getBest());if(isNaN(b)||v>b)localStorage.setItem(BEST,String(v))}catch(e){}};
+const fmt=n=>Math.round(n)===n?String(n):n.toFixed(1);
+
+/* ================= WebGL ================= */
+const COMMON=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+float ss(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
+float h1(float n){return fract(sin(n)*43758.5453);}
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float box(vec2 q,vec2 c,vec2 h){vec2 a=abs(q-c)-h;return max(a.x,a.y);}
+`;
+const BG_FS=COMMON+`
+uniform vec2 uRes;uniform float uTime;uniform vec2 uPtr;uniform float uGar;
+float torii(vec2 q){
+ float d=box(q,vec2(-.028,.035),vec2(.0045,.037));
+ d=min(d,box(q,vec2(.028,.035),vec2(.0045,.037)));
+ d=min(d,box(q,vec2(0.,.058),vec2(.043,.003)));
+ d=min(d,box(q,vec2(0.,.07),vec2(.048,.003)));
+ float cx=q.x/.06;d=min(d,box(q,vec2(0.,.078+.007*cx*cx),vec2(.06,.0045)));
+ return d;}
+vec3 mtn(vec3 col,float h,float py,vec3 ridge,vec3 mist,vec2 p){
+ float inside=ss(h+.003,h-.003,py);
+ vec3 mc=mix(ridge,mist,ss(0.,.13,h-py));
+ mc*=.88+.24*noise(p*vec2(46.,7.));
+ return mix(col,mc,inside);}
+void main(){
+ vec2 uv=gl_FragCoord.xy/uRes;float asp=uRes.x/uRes.y;
+ vec2 p=vec2((uv.x-.5)*asp,uv.y);float t=uTime;
+ vec3 col=mix(vec3(.12,.075,.065),vec3(.028,.026,.038),ss(0.,.85,uv.y));
+ float c=fbm(vec2(p.x*1.4+t*.012,p.y*2.6-t*.004)+3.);
+ float cl=ss(.48,.82,c)*ss(.35,.95,uv.y);
+ vec2 mp=vec2(asp*.27,.79);float md=length(p-mp);
+ col+=vec3(.93,.86,.72)*ss(.068,.062,md)*(1.-cl*.8)*.9;
+ col+=vec3(.85,.62,.38)*exp(-md*10.)*.15;
+ col=mix(col,vec3(.17,.15,.16),cl*.5);
+ col+=vec3(.55,.2,.06)*exp(-uv.y*5.5)*.38;
+ if(uGar>.001){for(int i=0;i<9;i++){float fi=float(i);float x=(fi+.5)/9.*asp-asp*.5;float s=x/(asp*.5);
+  vec2 lp=vec2(x,.982-.04*(1.-s*s)+.003*sin(t*1.3+fi));float d=length((p-lp)*vec2(1.,.8));
+  float fl=.82+.18*sin(t*4.+fi*2.1)*sin(t*2.3+fi);
+  col+=vec3(1.,.5,.18)*(ss(.0095,.0065,d)*.85+exp(-d*38.)*.22)*fl*uGar;}}
+ float par=uPtr.x*.012;
+ float hF=.42+.35*(fbm(vec2((p.x+par)*1.1,1.3))-.5);
+ col=mtn(col,hF,p.y,vec3(.075,.062,.066),vec3(.12,.085,.072),p);
+ float hM=.33+.3*(fbm(vec2((p.x+par*2.)*1.8,11.))-.5);
+ col=mtn(col,hM,p.y,vec3(.042,.036,.04),vec3(.09,.06,.05),p);
+ float hN=.2+.24*(fbm(vec2((p.x+par*3.)*2.6,23.))-.5);
+ col=mtn(col,hN,p.y,vec3(.018,.016,.02),vec3(.05,.035,.03),p);
+ float tx=-asp*.3;float th=.2+.24*(fbm(vec2((tx+par*3.)*2.6,23.))-.5);
+ col+=vec3(.5,.12,.05)*exp(-length(p-vec2(tx,th+.04))*16.)*.14;
+ float td=torii(p-vec2(tx,th-.006));
+ col=mix(col,vec3(.46,.1,.06),ss(.0015,-.0005,td));
+ for(int i=0;i<14;i++){float fi=float(i);
+  vec2 b=vec2((h1(fi*3.1)-.5)*asp*.95,.12+.42*h1(fi*7.7));
+  vec2 fp=b+vec2(.05*sin(t*.35+fi*1.7)+.03*sin(t*.9+fi),.04*cos(t*.3+fi*2.3));
+  vec2 tp=uPtr-fp;fp+=tp*.14*exp(-length(tp)*4.);
+  float pu=pow(.5+.5*sin(t*1.6+fi*2.7),3.);float d=length(p-fp);
+  col+=vec3(.78,1.,.5)*pu*(ss(.006,.0015,d)*.9+exp(-d*55.)*.35);}
+ col+=(hash(gl_FragCoord.xy)-.5)*.025;
+ col+=(noise(vec2(p.x*90.,p.y*7.))-.5)*.012;
+ col*=1.-.38*pow(length(uv-.5)*1.25,2.);
+ gl_FragColor=vec4(col,1.);
+}`;
+const FX_FS=COMMON+`
+uniform vec2 uRes;uniform float uTime;uniform float uWipe;uniform float uTor;
+uniform vec3 uF0;uniform vec3 uF1;uniform vec3 uF2;
+uniform vec4 uB0;uniform vec4 uB1;uniform vec4 uB2;uniform vec4 uB3;
+vec3 fw(vec2 q,vec3 F){
+ float t=uTime-F.z;if(t<0.||t>2.)return vec3(0.);
+ float s=uRes.y;if(length(q-F.xy)>.2*s+.035*s*t*t)return vec3(0.);
+ vec3 c=mix(vec3(1.,.8,.4),vec3(1.,.34,.2),ss(.4,1.5,t));
+ vec3 acc=vec3(0.);float r=.0036*s;
+ for(int i=0;i<36;i++){float fi=float(i);float a=fi/36.*6.2832+h1(fi+F.z)*.2;vec2 dir=vec2(cos(a),sin(a));
+  float sp=(.1+.05*h1(fi*1.3+F.z))*s;
+  for(int k=0;k<4;k++){float fk=float(k);float tk=max(t-fk*.035,0.);
+   vec2 pos=F.xy+dir*sp*(1.-exp(-3.2*tk))-vec2(0.,.025*s*tk*tk);float d=length(q-pos);
+   acc+=c*(1.-fk*.22)*exp(-d*d/(r*r));}}
+ acc*=ss(2.,.6,t)*(.75+.25*sin(t*25.));
+ acc+=vec3(1.,.85,.55)*exp(-length(q-F.xy)/(.04*s))*exp(-t*7.)*1.2;
+ return acc;}
+vec2 blot(vec2 q,vec4 B){
+ if(B.z<0.)return vec2(0.);vec2 v=q-B.xy;if(length(v)>B.w*2.)return vec2(0.);
+ float t=uTime-B.z;float R=B.w*(.25+.75*(1.-exp(-t*5.)));
+ float n=fbm(v/B.w*2.2+B.z);float d=length(v)/R+(n-.5)*.7;
+ float a=ss(1.,.8,d);float e=ss(.62,.92,d)*a;
+ for(int j=0;j<7;j++){float fj=float(j);float an=h1(fj*2.7+B.z)*6.2832;float rr=R*(1.15+.45*h1(fj*5.1+B.z));
+  vec2 dp=B.xy+vec2(cos(an),sin(an))*rr;float sz=R*(.05+.07*h1(fj*9.3+B.z));
+  a=max(a,ss(sz,sz*.6,length(q-dp))*ss(.05,.25,t));}
+ return vec2(a*mix(.92,.72,ss(.9,2.2,t)),e);}
+float crest(vec2 c,float R){
+ float a=atan(c.y,c.x)-1.5708;float r=length(c);
+ float petal=r-R*(.5+.5*pow(abs(cos(2.5*a)),.7));
+ float ring=abs(r-R*1.32)-R*.07;float dt=R*.16-r;
+ return ss(1.5/uRes.y,-1.5/uRes.y,min(max(petal,dt),ring));}
+vec4 noren(vec2 q){
+ if(uWipe<0.)return vec4(0.);
+ vec2 uv=q/uRes;float asp=uRes.x/uRes.y;float t=uTime;
+ float k=min(uWipe,1.),o=max(uWipe-1.,0.);
+ float bottom=1.-k*1.12+.02*sin(uv.x*13.+t*7.)*(1.-o);
+ float push=o*(.64+.42*(1.-uv.y));float wav=.014*sin(uv.y*16.+t*8.)*o;
+ float eL=.5-push+wav,eR=.5+push-wav;bool left=uv.x<.5;
+ float px=1.2/uRes.y,pxx=1.2/uRes.x,sl=.9/uRes.x;
+ float aB=ss(bottom-px,bottom+px,uv.y);
+ float aX=left?ss(eL-sl+pxx,eL-sl-pxx,uv.x):ss(eR+sl-pxx,eR+sl+pxx,uv.x);
+ float A=aB*aX;if(A<=0.)return vec4(0.);
+ float lx=left?uv.x-(eL-.5):uv.x-(eR-.5);float ly=uv.y;
+ vec3 c=vec3(.09,.17,.34);
+ c*=.8+.14*sin(lx*asp*24.+sin(ly*4.+t*2.)*1.3+o*9.);
+ c*=.92+.08*noise(q*.9)+.04*sin(q.x*2.3)*sin(q.y*2.3);
+ vec3 white=vec3(.9,.88,.82)*(.9+.1*noise(q*1.7));
+ float cr=crest(vec2((lx-.5)*asp,ly-.6),min(.11,asp*.2));
+ float hem=0.;
+ for(int i=0;i<3;i++){float fi=float(i);float y=.06+fi*.045+.012*sin(lx*asp*28.+fi*1.7);hem=max(hem,ss(.0045,.0015,abs(ly-y)));}
+ hem=max(hem,ss(.003,.001,abs(ly-.2)));
+ c=mix(c,white,max(cr,hem*.85));
+ float de=left?eL-uv.x:uv.x-eR;
+ c*=.62+.38*ss(0.,.035,de);
+ c*=.72+.28*ss(0.,.05,uv.y-bottom);
+ c+=vec3(.3,.14,.05)*ss(.35,1.,uv.y)*.3;
+ if(uv.y>.968){float w=(uv.y-.968)/.032;c=mix(vec3(.36,.22,.12),vec3(.16,.09,.05),w)*(.85+.15*noise(vec2(q.x*.08,q.y*2.)));}
+ return vec4(c,A);}
+float toriiL(vec2 l){
+ float d=box(l,vec2(-.38,0.),vec2(.055,.55));
+ d=min(d,box(l,vec2(.38,0.),vec2(.055,.55)));
+ d=min(d,box(l,vec2(0.,.3),vec2(.5,.035)));
+ d=min(d,box(l,vec2(0.,.43),vec2(.56,.03)));
+ d=min(d,box(l,vec2(0.,.37),vec2(.04,.06)));
+ float cx=l.x/.66;d=min(d,box(l,vec2(0.,.52+.07*cx*cx),vec2(.68,.045)));
+ return d;}
+vec4 tunnel(vec2 q){
+ if(uTor<0.)return vec4(0.);
+ vec2 uv=(q-uRes*.5)/uRes.y;
+ float pz=uTor*3.2;
+ float dark=uTor<1.?ss(.5,1.,uTor):1.-ss(1.,1.75,uTor);
+ float tv=uTor<1.?ss(0.,.2,uTor):1.-ss(1.25,1.9,uTor);
+ vec3 rgb=vec3(.02,.016,.02)*dark;float a=dark;
+ for(int j=0;j<7;j++){float i=float(6-j);float z=i+1.2-pz;
+  if(z>.1){float sc=.42/z;vec2 l=(uv-vec2(0.,-.03))/sc;float pxl=1.5/(uRes.y*sc);
+   float m=ss(pxl,-pxl,toriiL(l))*tv*ss(.1,.35,z);
+   float fog=exp(-z*.32);
+   vec3 tc=vec3(.66,.13,.07)*(.3+.7*fog)+vec3(.25,.08,.02)*ss(.2,.55,l.y)*fog;
+   tc+=vec3(1.,.6,.25)*exp(-abs(l.x)*2.)*.05*fog;
+   rgb=tc*m+rgb*(1.-m);a=m+a*(1.-m);}}
+ return vec4(rgb,a);}
+void main(){
+ vec2 q=gl_FragCoord.xy;
+ vec3 f=min(fw(q,uF0)+fw(q,uF1)+fw(q,uF2),vec3(1.));
+ float fa=max(max(f.r,f.g),f.b);
+ vec2 b=blot(q,uB0);vec2 bb=blot(q,uB1);if(bb.x>b.x)b=bb;bb=blot(q,uB2);if(bb.x>b.x)b=bb;bb=blot(q,uB3);if(bb.x>b.x)b=bb;
+ vec3 ink=mix(vec3(.02,.016,.018),vec3(.42,.3,.22),b.y*.8);
+ vec3 rgb=ink*b.x+f*(1.-b.x);float al=b.x+fa*(1.-b.x);
+ vec4 tn=tunnel(q);rgb=tn.rgb+rgb*(1.-tn.a);al=tn.a+al*(1.-tn.a);
+ vec4 nr=noren(q);rgb=nr.rgb*nr.a+rgb*(1.-nr.a);al=nr.a+al*(1.-nr.a);
+ gl_FragColor=vec4(rgb,al);
+}`;
+function setupGL(canvas,fs,opts){
+  let gl=null;
+  try{gl=canvas.getContext('webgl',opts)||canvas.getContext('experimental-webgl',opts)}catch(e){gl=null}
+  if(!gl)return null;
+  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}return s};
+  const v=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),f=sh(gl.FRAGMENT_SHADER,fs);
+  if(!v||!f)return null;
+  const p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))return null;
+  gl.useProgram(p);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U={};return{gl:gl,canvas:canvas,u:n=>(n in U)?U[n]:(U[n]=gl.getUniformLocation(p,n))};
+}
+const bgC=document.getElementById('bg'),fxC=document.getElementById('fx');
+const BG=setupGL(bgC,BG_FS,{alpha:false,antialias:false});
+const FX=BG&&setupGL(fxC,FX_FS,{alpha:true,premultipliedAlpha:true,antialias:false});
+const GL=!!(BG&&FX);
+if(!GL){document.documentElement.classList.add('nogl');bgC.style.display='none';fxC.style.display='none'}
+const dpr=Math.min(window.devicePixelRatio||1,1.5);
+const small=Math.min(innerWidth,innerHeight)<600;
+const bgS=dpr*(small?.5:.6),fxS=dpr*(small?.65:.8);
+const ptr=[0,.3];let gar=1,garT=1;
+const wipe={p:-1},tor={p:-1},fws=[[0,0,-99],[0,0,-99],[0,0,-99]];
+let blots=[],fwi=0,fxWas=false;
+function fit(o,s){const w=Math.max(1,Math.round(innerWidth*s)),h=Math.max(1,Math.round(innerHeight*s));
+  if(o.canvas.width!==w||o.canvas.height!==h){o.canvas.width=w;o.canvas.height=h}o.gl.viewport(0,0,w,h);return[w,h]}
+window.addEventListener('pointermove',e=>{const a=innerWidth/innerHeight;ptr[0]=(e.clientX/innerWidth-.5)*a;ptr[1]=1-e.clientY/innerHeight},{passive:true});
+function frame(){
+  if(!document.hidden){
+    const t=now();
+    const wh=fit(BG,bgS),g=BG.gl;
+    gar+=(garT-gar)*.06;
+    g.uniform2f(BG.u('uRes'),wh[0],wh[1]);g.uniform1f(BG.u('uTime'),t);g.uniform2f(BG.u('uPtr'),ptr[0],ptr[1]);g.uniform1f(BG.u('uGar'),gar);
+    g.drawArrays(g.TRIANGLE_STRIP,0,4);
+    blots=blots.filter(b=>document.body.contains(b.el));
+    const active=wipe.p>=0||tor.p>=0||fws.some(f=>t-f[2]<2.1)||blots.length>0;
+    const WH=fit(FX,fxS),G=FX.gl;
+    if(active){
+      G.uniform2f(FX.u('uRes'),WH[0],WH[1]);G.uniform1f(FX.u('uTime'),t);G.uniform1f(FX.u('uWipe'),wipe.p);G.uniform1f(FX.u('uTor'),tor.p);
+      for(let i=0;i<3;i++){const f=fws[i];G.uniform3f(FX.u('uF'+i),f[0]*WH[0],(1-f[1])*WH[1],f[2])}
+      for(let i=0;i<4;i++){const b=blots[i];
+        if(b){const r=b.el.getBoundingClientRect();G.uniform4f(FX.u('uB'+i),(r.left+r.width*.3)*fxS,(innerHeight-r.top-r.height/2)*fxS,b.t,r.height*.95*fxS)}
+        else G.uniform4f(FX.u('uB'+i),0,0,-1,1)}
+      G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);G.drawArrays(G.TRIANGLE_STRIP,0,4);fxWas=true;
+    }else if(fxWas){G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);fxWas=false}
+  }
+  requestAnimationFrame(frame);
+}
+if(GL)requestAnimationFrame(frame);
+function firework(x,y,delay){if(!GL||reduce)return;fws[fwi]=[x,y,now()+(delay||0)];fwi=(fwi+1)%3}
+
+/* ================= transitions ================= */
+let busy=false;
+async function plain(fn){app.style.opacity=0;await wait(200);blots=[];fn();window.scrollTo(0,0);app.style.opacity=1}
+async function noren(fn){
+  if(busy)return;busy=true;
+  if(GL&&!reduce){
+    await tween(600,k=>{wipe.p=easeIO(k)});
+    blots=[];fn();window.scrollTo(0,0);await wait(140);
+    await tween(820,k=>{wipe.p=1+easeIO(k)});wipe.p=-1;
+  }else await plain(fn);
+  busy=false;
+}
+async function toriiGate(fn){
+  if(busy)return;busy=true;
+  if(GL&&!reduce){
+    await tween(950,k=>{tor.p=easeI(k)*.55+k*.45});
+    blots=[];fn();window.scrollTo(0,0);await wait(60);
+    await tween(900,k=>{tor.p=1+easeO(k)});tor.p=-1;
+  }else await plain(fn);
+  busy=false;
+}
+async function flip(fn){
+  if(busy)return;busy=true;blots=[];
+  if(reduce||!app.animate){fn();window.scrollTo(0,0);busy=false;return}
+  const r=app.getBoundingClientRect(),leaf=app.cloneNode(true);
+  leaf.removeAttribute('id');leaf.className='leaf';
+  leaf.style.left=r.left+'px';leaf.style.top=r.top+'px';leaf.style.width=r.width+'px';leaf.style.height=r.height+'px';
+  const fb=leaf.querySelectorAll('.fbk');for(let i=0;i<fb.length;i++)fb[i].classList.remove('show');
+  document.body.appendChild(leaf);
+  fn();window.scrollTo(0,0);
+  app.animate([{opacity:.35,transform:'translateX(10px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
+  const an=leaf.animate([{transform:'perspective(1600px) rotateY(0deg)',filter:'brightness(1)'},{transform:'perspective(1600px) rotateY(-100deg)',filter:'brightness(.35)'}],
+    {duration:440,easing:'cubic-bezier(.55,0,.45,1)',fill:'forwards'});
+  await (an.finished?an.finished.catch(()=>{}):wait(450));
+  leaf.remove();busy=false;
+}
+
+/* ================= session ================= */
+let S=null;
+function mk(q){
+  const parts=q.blanks?q.blanks:[{options:q.options,answer:q.answer}];
+  return{q:q,parts:parts.map(p=>({options:p.options,answer:p.answer,order:shuffle(Object.keys(p.options))})),picks:parts.map(()=>null)};
+}
+const right=it=>it.parts.every((p,i)=>it.picks[i]===p.answer);
+const partScore=it=>it.parts.filter((p,i)=>it.picks[i]===p.answer).length/it.parts.length;
+const allPicked=it=>it.picks.every(x=>x!==null);
+function startPractice(l,c){S={mode:'practice',lesson:l,cat:c||'',items:Q.filter(q=>q.lesson===l&&inCat(q,c)).map(mk),idx:0,arm:false}}
+function startExam(){S={mode:'exam',items:shuffle(Q).slice(0,EXAM_N).map(mk),idx:0,arm:false}}
+
+/* ================= screens ================= */
 function home(){
+  garT=1;S=null;
   const best=getBest();
-  const lessons=[1,2,3].map(l=>{
-    const n=Q.filter(q=>q.lesson===l).length;
-    return `<button class="lesson" data-act="menu" data-l="${l}">
-      <span class="n" style="background:${LCOL[l]}">${l}</span>
-      <span><b>${esc(TITLES[l])}</b><small>第 ${l} 篇 · ${n} 题</small></span><span class="go">›</span></button>`}).join('');
   app.innerHTML=`
-  <div class="hero">${MASCOT}<div><span class="bubble">がんばって！</span><h1>日语选择题</h1><p class="sub">第 5 期朗读训练营 · 共 ${Q.length} 题</p></div></div>
-  <section class="card"><h2>练习模式</h2><p class="sub" style="margin:-6px 0 2px">先选课文，再选想练的题型，每答一题马上看答案和解析</p>${lessons}</section>
-  <section class="card exam sec"><h2>考试模式</h2>
-    <ul><li>从三篇课文里随机抽 ${EXAM_N} 题</li><li>每题 5 分，满分 100 分（完形填空按空给分）</li><li>答完最后一题再公布总分和错题</li></ul>
-    <button class="btn" data-act="exam">开始考试</button>
-    ${best!==null?`<p class="best">最高分：${esc(best)} 分</p>`:''}</section>`;
+  <div class="head">
+    <div class="ttl"><h1 class="vt" aria-label="日语练习"><span>日</span><span>语</span><span>练</span><span>习</span></h1><div class="seal">五<br>期</div></div>
+    <div class="oni">${ONI}</div>
+  </div>
+  <p class="tagline">日语选择题 · 第 5 期朗读训练营 · 共 ${Q.length} 题</p>
+  <div class="lans">
+    <button class="lanb" data-act="lessons"><span class="lg"><span class="str"></span><span class="cap"></span><span class="lan"><b>練</b></span><span class="cap"></span><span class="tas"></span></span><span class="lbl">练习模式<small>按课文与题型</small></span></button>
+    <button class="lanb" data-act="exam"><span class="lg"><span class="str"></span><span class="cap"></span><span class="lan"><b>試</b></span><span class="cap"></span><span class="tas"></span></span><span class="lbl">考试模式<small>随机 ${EXAM_N} 题${best!==null?' · 最高 '+esc(best)+' 分':''}</small></span></button>
+  </div>
+  <p class="foot">考试每题 5 分，满分 100 分；完形填空按空给分</p>`;
 }
-
-function menu(){
-  const l=menuL,pool=Q.filter(q=>q.lesson===l);
-  const chips=CATS.map(c=>{const n=pool.filter(q=>inCat(q,c.id)).length;if(!n)return'';
-    return `<button class="chip" data-act="practice" data-l="${l}" data-t="${c.id}"><span class="dot" style="background:${c.col}">${c.icon}</span><b>${esc(c.name)}</b><small>${n} 题${c.note?' · '+c.note:''}</small></button>`}).join('');
+function lessons(){
+  garT=0;
   app.innerHTML=`
-  <div class="top"><button class="back" data-act="home">‹ 首页</button><span class="t">第 ${l} 篇</span></div>
-  <section class="card"><h1 style="font-size:26px">${esc(TITLES[l])}</h1><p class="sub">选择想练习的题型</p>
-    <div class="chips"><button class="chip all" data-act="practice" data-l="${l}" data-t=""><span class="dot">全</span><span><b>全部题目</b><br><small>按顺序练完这一篇 · ${pool.length} 题</small></span></button>${chips}</div></section>`;
+  <div class="bar"><button class="tagb" data-act="home">‹ 首页</button><span class="qt">练习模式</span><span class="cnt"></span></div>
+  <h2 class="h2">选择课文</h2><p class="sub">先选一篇课文，再选想练的题型</p>
+  <div class="emas">${[1,2,3].map(l=>`<button class="ema" data-act="cats" data-l="${l}"><span class="sw"><span class="rope"></span><span class="wood"><span class="no">${l}</span><span><b>${esc(TITLES[l])}</b><small>第 ${l} 篇 · ${Q.filter(q=>q.lesson===l).length} 题</small></span></span></span></button>`).join('')}</div>`;
 }
-
-function start(mode,l,t){
-  const pool=mode==='practice'?Q.filter(q=>q.lesson===l&&inCat(q,t)):shuffle(Q).slice(0,EXAM_N);
-  S={mode,lesson:l,qtype:t||'',items:pool.map(mk),idx:0,done:false,arm:false};
-  render();window.scrollTo(0,0);
+function cats(l){
+  garT=0;
+  const pool=Q.filter(q=>q.lesson===l);
+  const tiles=CATS.map(c=>{const n=pool.filter(q=>inCat(q,c.id)).length;if(!n)return'';
+    return `<button class="cat" data-act="practice" data-l="${l}" data-c="${c.id}"><span class="rodc"></span><span class="cloth" style="background-color:${c.col}"><span class="ic">${c.icon}</span><b>${esc(c.name)}</b><small>${n} 题${c.note?' · '+c.note:''}</small></span></button>`}).join('');
+  app.innerHTML=`
+  <div class="bar"><button class="tagb" data-act="lessons">‹ 课文</button><span class="qt">第 ${l} 篇</span><span class="cnt"></span></div>
+  <h2 class="h2">${esc(TITLES[l])}</h2><p class="sub">选择想练习的题型</p>
+  <div class="cats">
+    <button class="cat all" data-act="practice" data-l="${l}" data-c=""><span class="rodc"></span><span class="cloth" style="background-color:#2a2320"><span class="ic">全</span><span><b>全部题目</b><small>按顺序练完这一篇 · ${pool.length} 题</small></span></span></button>
+    ${tiles}
+  </div>`;
 }
-
 function holeHTML(it,i,reveal){
   const k=it.picks[i],p=it.parts[i];
-  if(k===null)return `<span class="hole">${NUM[i]}</span>`;
+  if(k===null)return `<span class="hole" data-h="${i}">${NUM[i]}</span>`;
   const cls=reveal?(k===p.answer?'ok':'ng'):'f';
-  return `<span class="hole ${cls}">${NUM[i]} ${esc(p.options[k])}</span>`;
+  return `<span class="hole ${cls}" data-h="${i}">${NUM[i]} ${esc(p.options[k])}</span>`;
 }
-function passageHTML(it,reveal){
-  return it.q.passage.split(/（([①-⑥])）/).map((s,j)=>j%2?holeHTML(it,NUM.indexOf(s),reveal):esc(s)).join('');
+const passageHTML=(it,reveal)=>it.q.passage.split(/（([①-⑥])）/).map((s,j)=>j%2?holeHTML(it,NUM.indexOf(s),reveal):esc(s)).join('');
+function progHTML(){
+  return `<div class="prog${S.items.length>12?' many':''}">${S.items.map((it,i)=>{
+    let c='';if(S.mode==='practice'&&allPicked(it))c=right(it)?' on':' miss';else if(S.mode==='exam'&&allPicked(it))c=' on';
+    return `<i class="pl${c}${i===S.idx?' cur':''}"></i>`}).join('')}</div>`;
 }
-function optsHTML(it,i,practice){
-  const p=it.parts[i],pick=it.picks[i],done=practice&&pick!==null;
-  return `<div class="opts">${p.order.map((k,n)=>{
-    let c='',m='';
-    if(done){if(k===p.answer){c='ok';m='✓'}else if(k===pick){c='ng';m='✗'}else c='dim'}
-    else if(k===pick)c='sel';
-    if(popKey===i+':'+k&&c)c+=' pop';
-    return `<button class="opt ${c}" data-act="pick" data-p="${i}" data-k="${k}"${done?' aria-disabled="true"':''}>
-      <span class="k">${'ABCD'[n]}</span><span>${esc(p.options[k])}</span><span class="m">${m}</span></button>`}).join('')}</div>`;
+function optsHTML(it,i){
+  const p=it.parts[i];
+  return `<div class="opts live" data-p="${i}">${p.order.map((k,n)=>{
+    const sel=S.mode==='exam'&&it.picks[i]===k?' sel':'';
+    return `<button class="opt${sel}" data-act="pick" data-p="${i}" data-k="${esc(k)}"><span class="k">${'ABCD'[n]}</span><span>${esc(p.options[k])}</span></button>`}).join('')}</div>`;
 }
-
 function quiz(){
-  const it=S.items[S.idx],q=it.q,practice=S.mode==='practice',n=S.items.length,last=S.idx===n-1;
-  const title=practice?`第 ${S.lesson} 篇 · ${S.qtype?CAT[S.qtype].name:'全部题目'}`:'考试模式';
+  garT=0;
+  const it=S.items[S.idx],q=it.q,n=S.items.length,last=S.idx===n-1,practice=S.mode==='practice';
+  const title=practice?`第 ${S.lesson} 篇 · ${S.cat?CAT[S.cat].name:'全部'}`:'考试';
   const multi=it.parts.length>1;
-  let body=q.type==='cloze'
-    ?`<p class="passage">${passageHTML(it,practice)}</p><p class="sub" style="margin:-4px 0 4px">请选出每个空最合适的选项</p>`
-    :`<p class="qtext">${esc(q.question)}</p>`;
-  body+=it.parts.map((_,i)=>(multi?`<div class="bl">第 ${NUM[i]} 空</div>`:'')+optsHTML(it,i,practice)).join('');
-  let foot='';
-  if(practice&&allPicked(it)){
-    const ok=right(it);
-    foot=`<div class="fb ${ok?'ok':'ng'}"><b>${ok?'正解！答对了 🎉':'残念…再看看解析'}</b><p>${esc(q.explanation)}</p></div>
-      <button class="btn y next" data-act="next">${last?'查看结果':'下一题 ›'}</button>`;
-  }else if(!practice){
-    foot=`<button class="btn next" data-act="next"${allPicked(it)?'':' disabled'}>${last?'交卷':'下一题 ›'}</button>`;
-  }
+  const body=q.type==='cloze'?`<p class="qq psg">${passageHTML(it,practice)}</p><p class="hint">请选出每个空最合适的选项</p>`:`<p class="qq">${esc(q.question)}</p>`;
   app.innerHTML=`
-  <div class="top"><button class="back${S.arm?' arm':''}" data-act="back">${S.arm?'再点一次退出':'‹ 返回'}</button>
-    <span class="t">${esc(title)}</span><span class="c">${S.idx+1} / ${n}</span></div>
-  <div class="bar"><i style="width:${(S.idx+(practice&&allPicked(it)?1:0))/n*100}%"></i></div>
-  <section class="card">
-    <div class="tags"><span class="tag t">${esc(TYPES[q.type]||q.type)}</span><span class="tag">第 ${q.lesson} 篇</span></div>
-    ${body}${foot}</section>`;
-  popKey=null;
+  <div class="bar"><button class="tagb" data-act="back">‹ ${practice?'题型':'退出'}</button><span class="qt">${esc(title)}</span><span class="cnt">${S.idx+1} / ${n}</span></div>
+  ${progHTML()}
+  <div class="scroll"><i class="rod"></i><div class="paper"><div class="tags"><span class="tg">${esc(TYPES[q.type]||q.type)}</span><span class="tg o">第 ${q.lesson} 篇</span></div>${body}</div><i class="rod"></i></div>
+  ${it.parts.map((_,i)=>(multi?`<div class="bl">第 ${NUM[i]} 空</div>`:'')+optsHTML(it,i)).join('')}
+  <div class="fbk" id="fb">${practice?'':`<button class="next" data-act="next"${allPicked(it)?'':' disabled'}>${last?'交卷':'下一题'}<small>${last?'提出':'次へ'}</small></button>`}</div>`;
 }
-
-function review(items){
-  const wrong=items.filter(it=>!right(it));
+function setHole(it,i,reveal){const h=app.querySelector(`.hole[data-h="${i}"]`);if(h)h.outerHTML=holeHTML(it,i,reveal)}
+function pick(btn){
+  const it=S.items[S.idx],i=+btn.dataset.p,k=btn.dataset.k,p=it.parts[i];
+  const box=app.querySelector(`.opts[data-p="${i}"]`);
+  S.arm=false;const back=app.querySelector('[data-act="back"]');if(back){back.classList.remove('arm');back.textContent=S.mode==='practice'?'‹ 题型':'‹ 退出'}
+  if(S.mode==='exam'){
+    it.picks[i]=k;
+    const bs=box.querySelectorAll('.opt');for(let j=0;j<bs.length;j++)bs[j].classList.toggle('sel',bs[j]===btn);
+    setHole(it,i,false);
+    const nx=app.querySelector('[data-act="next"]');if(nx)nx.disabled=!allPicked(it);
+    if(allPicked(it)){const pl=app.querySelectorAll('.pl')[S.idx];if(pl)pl.classList.add('on')}
+    return;
+  }
+  if(it.picks[i]!==null)return;
+  it.picks[i]=k;box.classList.remove('live');
+  const ok=k===p.answer,rightBtn=box.querySelector(`[data-k="${p.answer}"]`);
+  const bs=box.querySelectorAll('.opt');for(let j=0;j<bs.length;j++)if(bs[j]!==rightBtn&&bs[j]!==btn)bs[j].classList.add('dim');
+  setHole(it,i,true);
+  if(ok){rightBtn.classList.add('lit');rightBtn.insertAdjacentHTML('beforeend','<span class="stamp">正</span>')}
+  else{
+    btn.classList.add('inked');
+    if(GL)blots.push({el:btn,t:now()});else btn.style.background='radial-gradient(ellipse at 30% 50%,rgba(5,4,4,.85),rgba(5,4,4,.4) 60%,rgba(0,0,0,0))';
+    setTimeout(()=>{rightBtn.classList.add('lit');
+      rightBtn.insertAdjacentHTML('beforeend','<svg class="kin" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M0 6L9 4L15 7L26 3L33 6L44 5L50 8L61 4L70 6L79 3L86 7L100 4"/></svg>')},420);
+  }
+  if(!allPicked(it))return;
+  const all=right(it),last=S.idx===S.items.length-1;
+  const pl=app.querySelectorAll('.pl')[S.idx];if(pl)pl.classList.add(all?'on':'miss');
+  if(all){setTimeout(()=>{const sc=app.querySelector('.scroll');if(sc)sc.classList.add('shake')},180);
+    firework(.16+Math.random()*.1,.09+Math.random()*.04,.1);firework(.74+Math.random()*.1,.07+Math.random()*.05,.4)}
+  const fb=document.getElementById('fb');
+  fb.innerHTML=`<div class="ex"><span class="sl">解</span><p><b class="${all?'ok':'ng'}">${all?'正解！答对了':'残念…再看看解析'}</b>${esc(it.q.explanation)}</p></div>
+    <button class="next" data-act="next">${last?'查看结果':'下一题'}<small>${last?'結果':'次へ'}</small></button>`;
+  fb.classList.add('show');
+  setTimeout(()=>{fb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})},350);
+}
+function verdict(p){return p>=90?['見事','太棒了，继续保持！']:p>=70?['良し','很不错，再巩固一下错题！']:p>=50?['惜し','差一点，多看看解析！']:['精進','多练几次，一定会进步！']}
+function reviewHTML(){
+  const wrong=S.items.filter(it=>!right(it));
   if(!wrong.length)return `<p class="empty">全部答对，没有错题！</p>`;
   return wrong.map(it=>{
     const q=it.q;
-    const head=q.type==='cloze'?`<p class="passage">${passageHTML(it,true)}</p>`:`<p class="qtext">${esc(q.question)}</p>`;
+    const head=q.type==='cloze'?`<p class="qq psg">${passageHTML(it,true)}</p>`:`<p class="qq">${esc(q.question)}</p>`;
     const rows=it.parts.map((p,i)=>it.picks[i]===p.answer?'':
-      `<p class="ans">${it.parts.length>1?NUM[i]+' ':''}你的答案：<span class="x">${esc(it.picks[i]!==null?p.options[it.picks[i]]:'未作答')}</span>　正确答案：<span class="o">${esc(p.options[p.answer])}</span></p>`).join('');
-    return `<div class="rv"><div class="tags"><span class="tag t">${esc(TYPES[q.type]||q.type)}</span><span class="tag">第 ${q.lesson} 篇</span></div>${head}${rows}<p class="ex">${esc(q.explanation)}</p></div>`;
+      `<p class="ans">${it.parts.length>1?NUM[i]+' ':''}你的答案：<span class="x">${esc(it.picks[i]!==null?p.options[it.picks[i]]:'未作答')}</span>　正确：<span class="o">${esc(p.options[p.answer])}</span></p>`).join('');
+    return `<div class="rv scroll"><i class="rod"></i><div class="paper"><div class="tags"><span class="tg">${esc(TYPES[q.type]||q.type)}</span><span class="tg o">第 ${q.lesson} 篇</span></div>${head}${rows}<p class="why">${esc(q.explanation)}</p></div><i class="rod"></i></div>`;
   }).join('');
 }
-
-function cheer(p){return p>=90?'すごい！太棒了':p>=70?'よくできました！':p>=50?'もう少し！再加油':'がんばろう！多练几次'}
-
 function result(){
-  const items=S.items,n=items.length,ok=items.filter(right).length;
-  const exam=S.mode==='exam';
-  const score=exam?Math.round(items.reduce((s,it)=>s+5*partScore(it),0)*10)/10:null;
+  garT=1;
+  const items=S.items,n=items.length,ok=items.filter(right).length,exam=S.mode==='exam';
+  const score=exam?Math.round(items.reduce((s,it)=>s+5*partScore(it),0)*10)/10:0;
   const pct=exam?score:Math.round(ok/n*100);
   if(exam)setBest(score);
-  app.innerHTML=`
-  <div class="top"><button class="back" data-act="home">‹ 首页</button><span class="t">${exam?'考试结果':`第 ${S.lesson} 篇 · ${S.qtype?esc(CAT[S.qtype].name):'全部题目'}`}</span></div>
-  <section class="card center">
-    <div class="ring" style="--p:${pct}"><div><div><strong>${exam?fmt(score):ok}</strong><small>${exam?'/ 100 分':`/ ${n} 题`}</small></div></div></div>
-    <p class="cheer">${cheer(pct)}</p>
+  const v=verdict(pct);
+  app.innerHTML=`<div class="done">
+    <div class="bigs"><span class="v">${v[0]}</span><span class="sc">${exam?fmt(score)+' <small>分</small>':ok+' / '+n}</span></div>
+    <p class="msg">${exam?'考试结束 · ':''}${v[1]}</p>
     <div class="stats"><div><b>${ok}</b><span>全对</span></div><div><b>${n-ok}</b><span>有错</span></div><div><b>${pct}%</b><span>${exam?'得分率':'正确率'}</span></div></div>
-    <div class="btns"><button class="btn" data-act="${exam?'exam':'practice'}" data-l="${S.lesson||''}" data-t="${S.qtype||''}">${exam?'再考一次':'再练一次'}</button>
-      ${exam?'':`<button class="btn y" data-act="menu" data-l="${S.lesson}">换一类题型</button>`}
-      <button class="btn ghost" data-act="home">回首页</button></div></section>
-  <h2 class="sec" style="margin-top:26px">错题回顾</h2>${review(items)}`;
+    ${exam?`<button class="next" data-act="exam">再考一次<small>もう一度</small></button>`:
+      `<button class="next" data-act="practice" data-l="${S.lesson}" data-c="${S.cat}">再练一次<small>もう一度</small></button>
+       <button class="next indigo" data-act="cats" data-l="${S.lesson}">换一类题型<small>他の問題</small></button>`}
+    <button class="next ghost" data-act="home">回首页<small>戻る</small></button>
+    <h2 class="rvh">错题回顾</h2>${reviewHTML()}</div>`;
+  if(pct>0){firework(.2,.1,.9);firework(.8,.08,1.2);if(pct>=90)firework(.5,.05,1.5)}
 }
 
-function render(){if(!S)menuL?menu():home();else if(S.done)result();else quiz()}
-
+/* ================= events ================= */
 app.addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const b=e.target.closest('[data-act]');if(!b||b.disabled||busy)return;
   const a=b.dataset.act;
-  if(a==='menu'){S=null;menuL=+b.dataset.l;render();window.scrollTo(0,0)}
-  else if(a==='practice')start('practice',+b.dataset.l,b.dataset.t);
-  else if(a==='exam'){menuL=null;start('exam')}
-  else if(a==='home'){S=null;menuL=null;render();window.scrollTo(0,0)}
+  if(a==='home')flip(home);
+  else if(a==='lessons')flip(lessons);
+  else if(a==='cats')flip(()=>cats(+b.dataset.l));
+  else if(a==='practice')noren(()=>{startPractice(+b.dataset.l,b.dataset.c);quiz()});
+  else if(a==='exam')toriiGate(()=>{startExam();quiz()});
+  else if(a==='pick')pick(b);
+  else if(a==='next'){
+    if(S.idx<S.items.length-1)flip(()=>{S.idx++;quiz()});
+    else noren(result);
+  }
   else if(a==='back'){
     const touched=S.items.some(it=>it.picks.some(x=>x!==null));
-    if(S.arm||!touched){if(S.mode==='exam')menuL=null;S=null;render();window.scrollTo(0,0)}else{S.arm=true;render()}
-  }
-  else if(a==='pick'){
-    const it=S.items[S.idx],i=+b.dataset.p;
-    if(S.mode==='practice'&&it.picks[i]!==null)return;
-    it.picks[i]=b.dataset.k;S.arm=false;popKey=i+':'+b.dataset.k;render();
-    if(S.mode==='practice'&&allPicked(it)){const f=app.querySelector('.fb');f&&f.scrollIntoView({behavior:'smooth',block:'nearest'})}
-  }
-  else if(a==='next'){
-    S.arm=false;
-    if(S.idx<S.items.length-1)S.idx++;else S.done=true;
-    render();window.scrollTo(0,0);
+    if(S.mode==='practice'||!touched||S.arm){const l=S.lesson,pr=S.mode==='practice';flip(()=>{if(pr)cats(l);else home()});}
+    else{S.arm=true;b.classList.add('arm');b.textContent='再点一次退出'}
   }
 });
-render();
+home();
 }
 </script>
 </body>

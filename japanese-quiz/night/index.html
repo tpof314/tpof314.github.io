@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日语练习</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Ma+Shan+Zheng&family=Shippori+Mincho:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an ink-wash summer night that lights up like a festival
+   IDEA: the quiz is a scroll hung at a night matsuri; answers are lanterns, lessons are ema plaques
+   PICTURE: WebGL night (moon, mountains, torii, lantern garland, fireflies); onigiri on home; noren / page-flip / torii transitions
+   COLOUR and TYPE: sumi black, washi cream, lantern gold, vermilion seal, indigo noren; Ma Shan Zheng + Yuji Syuku + Shippori Mincho
+   LAYOUT: one centred column; canvas behind, HTML text on top, FX canvas above */
+:root{--ink:#0b0a0c;--cream:#eee3cf;--soft:#a99a8a;--gold:#f2b13c;--ver:#c8392a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ink);color:var(--cream);overflow-x:hidden}
+body{font:16px/1.6 "Noto Serif SC","Songti SC",serif;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus{outline:none}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{cursor:default}
+#bg,#fx{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
+#bg{z-index:0}#fx{z-index:5;pointer-events:none}
+.nogl body{background:radial-gradient(ellipse at 72% 14%,#2b2325 0,#0b0a0c 55%) fixed,linear-gradient(to top,#2a140c,#0b0a0c 45%) fixed}
+#app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 18px 56px;transition:opacity .2s}
+.brush{font-family:"Ma Shan Zheng","Yuji Syuku",serif;font-weight:400}
+.jp{font-family:"Yuji Syuku",serif;font-weight:400}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- home ---------- */
+.head{display:flex;justify-content:space-between;align-items:center;padding-top:58px}
+.ttl{display:flex;align-items:center}
+.vt{font:400 50px/1.1 "Ma Shan Zheng","Yuji Syuku",serif;letter-spacing:.02em;margin:0;white-space:nowrap;color:#f1e6d1;text-shadow:0 0 22px rgba(255,170,80,.22)}
+.vt span{display:inline-block;animation:brush 1.2s cubic-bezier(.2,.7,.2,1) both}
+.vt span:nth-child(2){animation-delay:.16s}.vt span:nth-child(3){animation-delay:.32s}.vt span:nth-child(4){animation-delay:.48s}
+@keyframes brush{from{opacity:0;filter:blur(12px);transform:scale(1.3)}to{opacity:1;filter:blur(0);transform:none}}
+.seal{margin-left:10px;padding:5px 4px;background:var(--ver);color:#f8ead6;font:15px/1.15 "Yuji Syuku",serif;border-radius:3px;filter:url(#rough2);animation:fadein .6s .9s both}
+.oni{flex:none;width:104px;margin-left:8px;animation:bob 3.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 22px rgba(255,170,80,.35))}
+.oni svg{display:block;width:100%;height:auto}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.tagline{margin:14px 0 0;color:var(--soft);font-size:14px;letter-spacing:.12em;animation:fadein .8s .7s both}
+.lans{display:flex;justify-content:center;margin-top:30px}
+.lanb{width:132px;margin:0 14px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lg{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+.lanb:nth-child(2) .lg{animation-delay:-2.6s}
+.str{width:2px;height:24px;background:linear-gradient(rgba(107,74,46,0),#6b4a2e)}
+.cap{width:58px;height:11px;border-radius:3px;background:linear-gradient(#2c221c,#120e0c);border:1px solid #4a3528}
+.lan{position:relative;width:122px;height:150px;border-radius:48%/42%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 45%,#ffd585 0,#f39234 36%,#bb431d 74%,#6a1e10 100%);
+  box-shadow:0 0 38px rgba(255,140,50,.55),0 0 110px rgba(255,120,40,.22),inset 0 0 22px rgba(80,10,0,.6);transition:filter .25s,box-shadow .25s}
+.lan::before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;background:repeating-linear-gradient(0deg,rgba(90,20,5,.32) 0 1.5px,transparent 1.5px 13px)}
+.lan b{position:relative;font:400 62px/1 "Yuji Syuku",serif;color:rgba(55,10,3,.84)}
+.tas{width:3px;height:22px;border-radius:2px;background:var(--ver)}
+.lanb:hover .lan,.lanb:focus-visible .lan{filter:brightness(1.15);box-shadow:0 0 52px rgba(255,150,60,.75),0 0 140px rgba(255,120,40,.3),inset 0 0 22px rgba(80,10,0,.6)}
+.lanb:active .lan{filter:brightness(1.3)}
+.lbl{display:block;margin-top:12px;font:700 17px/1.4 "Noto Serif SC",serif;color:#f1e6d1}
+.lbl small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+.foot{margin:26px 0 0;text-align:center;color:#7a6d62;font-size:13px}
+
+/* ---------- shared bar ---------- */
+.bar{display:flex;align-items:center;padding-top:22px}
+.tagb{min-height:40px;padding:0 14px;border-radius:6px;background:linear-gradient(#3b2a1e,#22170f);border:1px solid #5a4230;color:#e8c98a;font-size:14px;font-weight:700;white-space:nowrap}
+.tagb.arm{background:linear-gradient(#7a2416,#4a140b);color:#ffd9c9;border-color:#a8402c}
+.qt{flex:1;margin:0 10px;text-align:center;font:400 24px/1.1 "Ma Shan Zheng","Yuji Syuku",serif;color:#f1e6d1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cnt{min-width:64px;text-align:right;color:var(--gold);font-weight:700;white-space:nowrap}
+.h2{margin:26px 0 4px;font:400 30px/1.2 "Shippori Mincho","Noto Serif SC",serif;font-weight:700;color:#f1e6d1}
+.sub{margin:0;color:var(--soft);font-size:14px}
+
+/* ---------- lessons (ema) ---------- */
+.emas{margin-top:18px}
+.ema{display:block;width:100%;margin-top:22px;text-align:left}
+.ema .sw{display:block;position:relative;transform-origin:50% 0;animation:sway 6s ease-in-out infinite alternate}
+.ema:nth-child(2) .sw{animation-delay:-2s}.ema:nth-child(3) .sw{animation-delay:-4s}
+.ema .rope{position:absolute;left:50%;top:-20px;width:2px;height:26px;margin-left:-1px;background:var(--ver);z-index:1}
+.ema .wood{display:flex;align-items:center;padding:30px 18px 16px;min-height:110px;color:#2a1a10;
+  clip-path:polygon(50% 0,100% 26%,100% 100%,0 100%,0 26%);
+  background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(0,0,0,.08)),repeating-linear-gradient(92deg,rgba(120,70,30,.18) 0 2px,transparent 2px 9px),linear-gradient(#e2bf88,#c9995c);
+  transition:filter .2s}
+.ema:hover .wood,.ema:focus-visible .wood{filter:brightness(1.1)}
+.ema .no{flex:none;width:52px;height:52px;margin-right:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--ver);color:#f8ead6;font:400 30px/1 "Ma Shan Zheng",serif;filter:url(#rough2)}
+.ema b{display:block;font:700 19px/1.35 "Shippori Mincho","Noto Serif SC",serif}
+.ema small{display:block;font-size:13px;color:#6a4a30;margin-top:2px}
+
+/* ---------- categories (noren stalls) ---------- */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.cat{display:block;text-align:center;transition:transform .15s}
+.cat:active{transform:translateY(2px)}
+.cat .rodc{display:block;height:8px;border-radius:4px;background:linear-gradient(#6a4a2e,#2a1a10)}
+.cat .cloth{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;padding:10px 6px 12px;color:#f6ecdc;
+  border-radius:0 0 6px 6px;box-shadow:inset 0 -10px 18px rgba(0,0,0,.25),0 8px 20px rgba(0,0,0,.35);
+  background-image:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.05) 20%,rgba(0,0,0,.15) 40%,rgba(255,255,255,.05) 60%,rgba(0,0,0,.18) 80%,rgba(255,255,255,.04))}
+.cat .cloth::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(0,0,0,.35)}
+.cat .ic{font:400 34px/1 "Ma Shan Zheng",serif;margin-bottom:6px}
+.cat b{font-size:16px}.cat small{display:block;font-size:12px;opacity:.8}
+.cat:hover .cloth,.cat:focus-visible .cloth{filter:brightness(1.12)}
+.cat.all{grid-column:1/-1}
+.cat.all .cloth{min-height:84px;flex-direction:row}
+.cat.all .ic{margin:0 14px 0 0}
+.cat.all span{text-align:left}
+.cats .cat:last-child:nth-child(even){grid-column:1/-1}
+
+/* ---------- quiz ---------- */
+.prog{display:flex;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.pl{width:16px;height:22px;margin:0 7px 8px;border-radius:45%/40%;background:#352c27;border-top:3px solid #120e0c;border-bottom:3px solid #120e0c;transition:background .4s,box-shadow .4s}
+.prog.many .pl{width:11px;height:15px;margin:0 4px 7px;border-width:2px}
+.pl.cur{box-shadow:0 0 0 2px rgba(242,177,60,.5)}
+.pl.on{background:radial-gradient(#ffd27a,#ef8a2c 55%,#a3391a);box-shadow:0 0 12px rgba(255,150,50,.7)}
+.pl.miss{background:radial-gradient(#7d8490,#3f444e)}
+.scroll{margin:12px 0 18px}
+.rod{display:block;position:relative;height:12px;margin:0 -6px;border-radius:6px;background:linear-gradient(#5f3f28,#2a1a10 60%,#160d08);box-shadow:0 3px 6px rgba(0,0,0,.5);z-index:1}
+.rod::before,.rod::after{content:"";position:absolute;top:-3px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3d590,#9a7428)}
+.rod::before{left:-8px}.rod::after{right:-8px}
+.paper{position:relative;isolation:isolate;padding:18px 18px 22px;color:#1d1814}
+.paper::before{content:"";position:absolute;left:2px;right:2px;top:-2px;bottom:-2px;z-index:-1;filter:url(#rough);
+  background-color:#e8ddc8;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .25 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .32 0 0 0 .35 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  box-shadow:inset 0 0 34px rgba(110,70,30,.35)}
+.tags{display:flex;flex-wrap:wrap;margin-bottom:8px}
+.tg{margin:0 6px 6px 0;padding:1px 9px;border-radius:3px;background:var(--ver);color:#f8ead6;font-size:12px;font-weight:700}
+.tg.o{background:transparent;color:#7a5a44;box-shadow:inset 0 0 0 1px #b39a80}
+.qq{margin:0;white-space:pre-line;font:600 19px/1.8 "Shippori Mincho","Noto Serif SC",serif}
+.qq.psg{font-weight:500;font-size:17px;line-height:1.95}
+.hint{margin:8px 0 0;color:#6a5444;font-size:13px}
+.hole{display:inline-block;min-width:3em;margin:0 2px;padding:0 7px;border-radius:5px;border:1.5px dashed var(--ver);color:var(--ver);text-align:center;font-weight:700;line-height:1.55}
+.hole.f{border-style:solid;border-color:#7a6a58;background:rgba(122,106,88,.14);color:#2a1d14}
+.hole.ok{border-style:solid;border-color:#b98314;background:rgba(242,177,60,.32);color:#2a1d14}
+.hole.ng{border-style:solid;border-color:#3a3330;background:rgba(30,26,24,.18);color:#5a4a40;text-decoration:line-through;text-decoration-color:var(--ver)}
+.bl{margin:16px 0 8px;font:400 20px/1 "Ma Shan Zheng",serif;color:var(--gold)}
+.opt{position:relative;display:flex;align-items:center;width:100%;min-height:58px;margin-bottom:12px;padding:10px 16px 10px 12px;border-radius:14px;text-align:left;
+  font:500 17px/1.45 "Shippori Mincho","Noto Serif SC",serif;color:var(--cream);
+  background:linear-gradient(180deg,rgba(255,236,200,.08),rgba(255,236,200,.03));border:1px solid rgba(239,224,196,.2);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:border-color .25s,box-shadow .35s,background .35s,color .35s,opacity .35s}
+.opt .k{flex:none;width:30px;height:30px;margin-right:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#e9dcc4;background:#1a1412;border:1px solid rgba(239,224,196,.3);transition:background .35s,color .35s}
+.live .opt:hover{border-color:rgba(242,177,60,.65);box-shadow:inset 0 0 24px rgba(255,160,60,.16)}
+.opt.sel{border-color:rgba(242,177,60,.85);background:linear-gradient(180deg,rgba(255,200,110,.2),rgba(255,170,80,.08));box-shadow:0 0 18px rgba(255,150,50,.25)}
+.opt.sel .k{background:#6b4a1c;color:#ffe6b0;border-color:var(--gold)}
+.opt.lit{color:#fff4dc;border-color:var(--gold);background:radial-gradient(ellipse at 30% 50%,rgba(255,196,96,.5),rgba(240,120,40,.2) 60%,rgba(40,24,14,.55));box-shadow:0 0 28px rgba(255,150,50,.45),inset 0 0 30px rgba(255,180,80,.3)}
+.opt.lit .k{background:var(--gold);color:#2a1406;border-color:var(--gold)}
+.opt.inked{color:rgba(238,227,207,.7);text-decoration:line-through;text-decoration-color:rgba(214,70,50,.9);text-decoration-thickness:2px}
+.opt.dim{opacity:.42}
+.stamp{position:absolute;right:12px;top:50%;width:50px;height:50px;margin-top:-25px;display:flex;align-items:center;justify-content:center;
+  border:3px solid var(--ver);border-radius:7px;color:var(--ver);background:rgba(255,240,220,.12);font:400 34px/1 "Yuji Syuku",serif;filter:url(#rough2);
+  animation:stamp .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes stamp{0%{opacity:0;transform:scale(2.6) rotate(-24deg)}60%{opacity:1;transform:scale(.9) rotate(-9deg)}100%{opacity:1;transform:scale(1) rotate(-10deg)}}
+.kin{position:absolute;left:10px;right:10px;bottom:5px;width:calc(100% - 20px);height:12px;overflow:visible}
+.kin path{fill:none;stroke:url(#gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s .15s ease-out forwards;filter:drop-shadow(0 0 3px rgba(255,200,90,.8))}
+@keyframes draw{to{stroke-dashoffset:0}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translate(2px,1px)}50%{transform:translate(-2px,-1px)}75%{transform:translate(1px,-1px)}}
+.fbk{margin-top:6px}
+.fbk.show{animation:up .5s .15s both}
+.ex{display:flex;align-items:flex-start;padding:14px;border-radius:12px;background:rgba(20,16,14,.78);border:1px solid rgba(239,224,196,.14)}
+.sl{flex:none;width:30px;height:30px;margin-right:12px;display:flex;align-items:center;justify-content:center;background:var(--ver);color:#f8ead6;border-radius:3px;font:400 19px/1 "Yuji Syuku",serif;filter:url(#rough2)}
+.ex p{margin:0;font-size:15px;color:#ddd0bb}
+.ex b{display:block;font-size:17px;margin-bottom:2px}
+.ex b.ok{color:var(--gold)}.ex b.ng{color:#e9846f}
+.next{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:14px;border-radius:12px;
+  background:linear-gradient(#cc3c2c,#9b2618);color:#fbeedd;font-size:17px;font-weight:700;letter-spacing:.08em;box-shadow:0 4px 0 #5e140b,0 0 26px rgba(200,57,42,.35);transition:transform .1s,box-shadow .1s,opacity .2s}
+.next small{margin-left:8px;font:400 15px/1 "Yuji Syuku",serif;opacity:.8}
+.next:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #5e140b,0 0 26px rgba(200,57,42,.35)}
+.next:disabled{opacity:.35}
+.next.ghost{background:rgba(20,16,14,.7);color:var(--cream);box-shadow:0 4px 0 #000,inset 0 0 0 1px rgba(239,224,196,.2)}
+.next.indigo{background:linear-gradient(#24477a,#162d52);box-shadow:0 4px 0 #0b1a33,0 0 22px rgba(40,80,150,.3)}
+.leaf{position:fixed;z-index:3;margin:0;pointer-events:none;transform-origin:0 50%;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  background:linear-gradient(90deg,rgba(10,8,8,.97),rgba(22,17,15,.96) 6%,rgba(18,14,13,.96));border-radius:4px 10px 10px 4px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+
+/* ---------- result ---------- */
+.done{text-align:center;padding-top:84px}
+.bigs{width:190px;height:190px;margin:0 auto 18px;border-radius:50%;border:5px solid var(--ver);color:var(--ver);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(rgba(200,57,42,.16),rgba(200,57,42,0) 70%);filter:url(#rough2);animation:stamp2 .7s cubic-bezier(.3,1.6,.5,1) .35s both}
+@keyframes stamp2{0%{opacity:0;transform:scale(2.2) rotate(-20deg)}100%{opacity:1;transform:rotate(-6deg)}}
+.bigs .v{font:400 54px/1.05 "Yuji Syuku",serif}.bigs .sc{font-size:24px;font-weight:700;margin-top:6px}.bigs .sc small{font-size:14px}
+.msg{margin:0 0 6px;color:#ddd0bb}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.stats div{padding:10px 4px;border-radius:12px;background:rgba(20,16,14,.7);border:1px solid rgba(239,224,196,.12)}
+.stats b{display:block;font-size:22px;color:#f1e6d1}.stats span{font-size:13px;color:var(--soft)}
+.rvh{margin:34px 0 4px;text-align:left;font:400 28px/1.2 "Ma Shan Zheng",serif;color:#f1e6d1}
+.rv{margin-top:14px;text-align:left}
+.rv .paper{padding:16px}
+.rv .qq{font-size:16px}
+.ans{margin:8px 0 0;font-size:15px;line-height:1.6;color:#2a1d14}
+.ans .x{color:#8a2a1c;font-weight:700;text-decoration:line-through}.ans .o{color:#7a5400;font-weight:700}
+.rv .why{margin:10px 0 0;padding:8px 10px;border-radius:6px;background:rgba(120,90,60,.12);font-size:14px;color:#4a3a2e}
+.empty{color:var(--soft);text-align:center;padding:10px}
+@media(max-width:380px){.vt{font-size:42px}.oni{width:86px}.lanb{width:118px;margin:0 8px}.lan{width:110px;height:136px}.lan b{font-size:54px}.h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main id="app"><div style="margin-top:80px;text-align:center"><h2>页面加载失败</h2><p>你的浏览器版本太旧，无法运行本练习。<br>请使用新版 Chrome、Edge、Firefox 或 Safari 打开。</p></div></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#9a7428"/><stop offset=".45" stop-color="#ffe29a"/><stop offset="1" stop-color="#c79a3a"/></linearGradient>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+    <filter id="rough2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="8" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.6" result="d"/><feComponentTransfer in="t" result="m"><feFuncA type="discrete" tableValues="1 1 1 1 0.55 1 1"/></feComponentTransfer><feComposite in="d" in2="m" operator="in"/></filter>
+  </defs>
+</svg>
+<script type="application/json" id="data">{
+  "meta": {
+    "course": "第5期朗读训练营",
+    "total": 78,
+    "types": {
+      "reading": "读音/朗读",
+      "meaning": "词义",
+      "grammar": "语法/敬语",
+      "fill": "单句填空",
+      "cloze": "完形填空",
+      "translation": "翻译"
+    }
+  },
+  "questions": [
+    {
+      "id": "L1-Q01",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "「先日」怎么读？",
+      "options": {
+        "A": "せんじつ",
+        "B": "さきじつ",
+        "C": "さきひ",
+        "D": "せんにち"
+      },
+      "answer": "A",
+      "explanation": "「先日」读「せんじつ」，意为“前几天”。"
+    },
+    {
+      "id": "L1-Q02",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "「隣」怎么读？",
+      "options": {
+        "A": "とない",
+        "B": "となり",
+        "C": "となる",
+        "D": "どなり"
+      },
+      "answer": "B",
+      "explanation": "「隣の部屋」＝隔壁的房间。"
+    },
+    {
+      "id": "L1-Q03",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "「引っ越し」怎么读？",
+      "options": {
+        "A": "ひんこし",
+        "B": "ひっこえ",
+        "C": "ひっこし",
+        "D": "ひきこし"
+      },
+      "answer": "C",
+      "explanation": "「引っ越し」含促音「っ」，读作ひっこし。"
+    },
+    {
+      "id": "L1-Q04",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "「気遣い」怎么读？",
+      "options": {
+        "A": "きずかい",
+        "B": "きつかい",
+        "C": "きじかい",
+        "D": "きづかい"
+      },
+      "answer": "D",
+      "explanation": "「づ」读 zu。"
+    },
+    {
+      "id": "L1-Q05",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "「世話」怎么读？",
+      "options": {
+        "A": "せわ",
+        "B": "せいわ",
+        "C": "せはなし",
+        "D": "よわ"
+      },
+      "answer": "A",
+      "explanation": "「お世話になります」中的「世話」读「せわ」。"
+    },
+    {
+      "id": "L1-Q06",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "朗读「引っ越してきた」时，促音「っ」应该怎么处理？",
+      "options": {
+        "A": "读成「つ」",
+        "B": "在「っ」处停顿一拍，不要连成一串",
+        "C": "省略不读",
+        "D": "把前面的音节拉长"
+      },
+      "answer": "B",
+      "explanation": "促音「っ」要断开，不要连成一串。"
+    },
+    {
+      "id": "L1-Q07",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "reading",
+      "question": "朗读「お世話になります」时，「せ」应该怎么读？",
+      "options": {
+        "A": "读成浊音「ぜ」",
+        "B": "拖长成「せい」",
+        "C": "干脆读「せ」，不要拖长",
+        "D": "读成「し」"
+      },
+      "answer": "C",
+      "explanation": "「せ」要干脆，不要拖成「せい」。"
+    },
+    {
+      "id": "L1-Q08",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "送礼物时说「つまらないものですが」，意思是？",
+      "options": {
+        "A": "说这是便宜货",
+        "B": "请对方不要收下",
+        "C": "说这个东西不好用",
+        "D": "送礼时的谦虚说法，意为“一点小东西”"
+      },
+      "answer": "D",
+      "explanation": "这是自谦表达，并不是真的说东西无聊。"
+    },
+    {
+      "id": "L1-Q09",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "「引っ越してくる」的意思是？",
+      "options": {
+        "A": "搬过来",
+        "B": "整理房间",
+        "C": "搬回去",
+        "D": "搬出去"
+      },
+      "answer": "A",
+      "explanation": "「〜てくる」表示朝说话人方向过来，所以是“搬过来”。"
+    },
+    {
+      "id": "L1-Q10",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "自我介绍时说「李と申します」，「〜と申します」的意思是？",
+      "options": {
+        "A": "我听说～",
+        "B": "我叫～",
+        "C": "请问您叫～",
+        "D": "他叫～"
+      },
+      "answer": "B",
+      "explanation": "「申す」是「言う」的谦让语，用于自我介绍。"
+    },
+    {
+      "id": "L1-Q11",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "「お世話になります」用在什么场合？",
+      "options": {
+        "A": "向对方道歉",
+        "B": "夸奖对方",
+        "C": "受对方关照、拜托对方时的寒暄，意为“麻烦您了”",
+        "D": "和对方告别"
+      },
+      "answer": "C",
+      "explanation": "搬家问候等场合，表示今后请对方多关照。"
+    },
+    {
+      "id": "L1-Q12",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "「何かあったら」的意思是？",
+      "options": {
+        "A": "无论什么时候",
+        "B": "因为发生了什么",
+        "C": "如果什么都没有的话",
+        "D": "如果有什么事的话"
+      },
+      "answer": "D",
+      "explanation": "「〜たら」表示假设，“如果有什么事的话”。"
+    },
+    {
+      "id": "L1-Q13",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "meaning",
+      "question": "对方送了礼物，说「そんなお気遣いなく」，意思是？",
+      "options": {
+        "A": "不用这么费心，不用客气",
+        "B": "请多保重",
+        "C": "请随意使用",
+        "D": "请不要生气"
+      },
+      "answer": "A",
+      "explanation": "「お気遣いなく」＝不用客气、不必费心。"
+    },
+    {
+      "id": "L1-Q14",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "grammar",
+      "question": "「いらっしゃる」是哪个词的尊敬语？",
+      "options": {
+        "A": "食べる",
+        "B": "来る・いる",
+        "C": "する",
+        "D": "言う"
+      },
+      "answer": "B",
+      "explanation": "「いらっしゃる」是「来る・いる」的尊敬语，比「来た」客气。"
+    },
+    {
+      "id": "L1-Q15",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "grammar",
+      "question": "「引っ越してきた」中的「〜てきた」表示什么？",
+      "options": {
+        "A": "尝试做某事",
+        "B": "动作很久以前就结束了",
+        "C": "动作朝现在（说话人）的方向过来",
+        "D": "动作马上要开始"
+      },
+      "answer": "C",
+      "explanation": "「〜てきた」表示动作朝现在的方向发生，这里是“搬过来”。"
+    },
+    {
+      "id": "L1-Q16",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "grammar",
+      "question": "「申します」属于哪一类敬语？",
+      "options": {
+        "A": "尊敬语",
+        "B": "普通形（不是敬语）",
+        "C": "命令形",
+        "D": "谦让语"
+      },
+      "answer": "D",
+      "explanation": "「申す」是「言う」的谦让语，抬高对方、放低自己。"
+    },
+    {
+      "id": "L1-Q17",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "grammar",
+      "question": "佐藤说「引っ越していらっしゃったんですね」，用「いらっしゃる」是因为？",
+      "options": {
+        "A": "对对方（李）的动作表示尊敬",
+        "B": "表示动作可能发生",
+        "C": "表示命令对方",
+        "D": "表示自己的动作很谦虚"
+      },
+      "answer": "A",
+      "explanation": "「いらっしゃる」是尊敬语，用在对方的动作上。"
+    },
+    {
+      "id": "L1-Q18",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "fill",
+      "question": "A：これからお世話になります。\nB：（　　）。何かあったら、いつでも言ってくださいね。",
+      "options": {
+        "A": "どういたしまして",
+        "B": "こちらこそ",
+        "C": "お待たせしました",
+        "D": "いただきます"
+      },
+      "answer": "B",
+      "explanation": "对方客气时，用「こちらこそ」把话接回去。"
+    },
+    {
+      "id": "L1-Q19",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "fill",
+      "question": "A：ありがとうございます。どうぞ（　　）お願いします。",
+      "options": {
+        "A": "とても",
+        "B": "もっと",
+        "C": "よろしく",
+        "D": "ぜひ"
+      },
+      "answer": "C",
+      "explanation": "固定表达「どうぞよろしくお願いします」。"
+    },
+    {
+      "id": "L1-Q20",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "fill",
+      "question": "B：何か（　　）、いつでも言ってくださいね。",
+      "options": {
+        "A": "あるけど",
+        "B": "ないので",
+        "C": "あるのに",
+        "D": "あったら"
+      },
+      "answer": "D",
+      "explanation": "「何かあったら」＝如果有什么事的话。"
+    },
+    {
+      "id": "L1-Q21",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "cloze",
+      "passage": "A：こんにちは。先日、隣の部屋に引っ越して（①）李と申します。\nB：あら、どうも。佐藤です。引っ越して（②）んですね。\nA：はい。中国から来ました。これ、つまらない（③）ですが、どうぞ。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "きた",
+            "B": "いった",
+            "C": "みた",
+            "D": "かえった"
+          },
+          "answer": "A"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "いたした",
+            "B": "いらっしゃった",
+            "C": "まいった",
+            "D": "おっしゃった"
+          },
+          "answer": "B"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "こと",
+            "B": "ひと",
+            "C": "もの",
+            "D": "ところ"
+          },
+          "answer": "C"
+        }
+      ],
+      "explanation": "①「引っ越してきた」搬过来；②对方的动作用尊敬语「いらっしゃる」；③「つまらないものですが」是送礼固定说法。"
+    },
+    {
+      "id": "L1-Q22",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "cloze",
+      "passage": "B：まあ、すみません、そんな（①）なく。\nA：いえいえ。これから（②）になります。\nB：（③）。何かあったら、いつでも言ってくださいね。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "お待ち",
+            "B": "お願い",
+            "C": "お世話",
+            "D": "お気遣い"
+          },
+          "answer": "D"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "お世話",
+            "B": "お気遣い",
+            "C": "お待たせ",
+            "D": "お疲れ"
+          },
+          "answer": "A"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "どういたしまして",
+            "B": "こちらこそ",
+            "C": "おかげさまで",
+            "D": "はじめまして"
+          },
+          "answer": "B"
+        }
+      ],
+      "explanation": "「お気遣いなく」「お世話になります」「こちらこそ」都是搬家问候的固定表达。"
+    },
+    {
+      "id": "L1-Q23",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "translation",
+      "question": "「これ、つまらないものですが、どうぞ。」最合适的中文是？",
+      "options": {
+        "A": "这个东西不好，请不要收。",
+        "B": "这个很便宜，请随便拿。",
+        "C": "这是一点小东西，请收下。",
+        "D": "这个没意思，请看看。"
+      },
+      "answer": "C",
+      "explanation": "送礼时的谦虚说法。"
+    },
+    {
+      "id": "L1-Q24",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "translation",
+      "question": "「何かあったら、いつでも言ってくださいね。」最合适的中文是？",
+      "options": {
+        "A": "要是没事，就不要说话。",
+        "B": "有什么好吃的，请告诉我。",
+        "C": "什么时候说都可以，但别说太多。",
+        "D": "有什么事的话，随时跟我说哦。"
+      },
+      "answer": "D",
+      "explanation": "「〜たら」假设，「いつでも」随时。"
+    },
+    {
+      "id": "L1-Q25",
+      "lesson": 1,
+      "lesson_title": "あいさつと自己紹介",
+      "type": "translation",
+      "question": "「我是前几天搬到隔壁的李。」用日语怎么说？",
+      "options": {
+        "A": "先日、隣の部屋に引っ越してきた李と申します。",
+        "B": "昨日、隣の部屋に引っ越してきた李と言います。",
+        "C": "先日、隣の部屋から引っ越していった李と申します。",
+        "D": "先日、隣の部屋に住んでいる佐藤です。"
+      },
+      "answer": "A",
+      "explanation": "「先日」前几天；「〜てきた」搬过来；「申します」自我介绍。"
+    },
+    {
+      "id": "L2-Q01",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「風邪薬」怎么读？",
+      "options": {
+        "A": "ふうじゃくすり",
+        "B": "かぜぐすり",
+        "C": "かぜくすり",
+        "D": "かぜやく"
+      },
+      "answer": "B",
+      "explanation": "「薬」连在词后变浊音，读「ぐすり」。"
+    },
+    {
+      "id": "L2-Q02",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「一人一箱」怎么读？",
+      "options": {
+        "A": "ひとりいちはこ",
+        "B": "いちにんいちはこ",
+        "C": "ひとりひとはこ",
+        "D": "ひとりひとばこ"
+      },
+      "answer": "C",
+      "explanation": "读作「ひとり ひとはこ」。"
+    },
+    {
+      "id": "L2-Q03",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「免税」怎么读？",
+      "options": {
+        "A": "めんしょう",
+        "B": "めんせい",
+        "C": "べんぜい",
+        "D": "めんぜい"
+      },
+      "answer": "D",
+      "explanation": "「税」在此读「ぜい」。"
+    },
+    {
+      "id": "L2-Q04",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「手続き」怎么读？",
+      "options": {
+        "A": "てつづき",
+        "B": "てつぎ",
+        "C": "てぞくき",
+        "D": "てつずき"
+      },
+      "answer": "A",
+      "explanation": "「続」读「つづ」，「づ」读 zu。"
+    },
+    {
+      "id": "L2-Q05",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「空港」怎么读？",
+      "options": {
+        "A": "そらみなと",
+        "B": "くうこう",
+        "C": "くうごう",
+        "D": "こうくう"
+      },
+      "answer": "B",
+      "explanation": "「空港」读「くうこう」。"
+    },
+    {
+      "id": "L2-Q06",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "reading",
+      "question": "「預ける」怎么读？",
+      "options": {
+        "A": "あすける",
+        "B": "あずかる",
+        "C": "あずける",
+        "D": "あづける"
+      },
+      "answer": "C",
+      "explanation": "现代假名用法写作「あずける」。"
+    },
+    {
+      "id": "L2-Q07",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "meaning",
+      "question": "「免税」的意思是？",
+      "options": {
+        "A": "免费赠送",
+        "B": "增加税金",
+        "C": "打折优惠",
+        "D": "免除税金"
+      },
+      "answer": "D",
+      "explanation": "购物时免除消费税。"
+    },
+    {
+      "id": "L2-Q08",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "meaning",
+      "question": "「払い戻し」的意思是？",
+      "options": {
+        "A": "退款",
+        "B": "预付款",
+        "C": "找零",
+        "D": "付款"
+      },
+      "answer": "A",
+      "explanation": "「払い戻し」＝退款、退还。"
+    },
+    {
+      "id": "L2-Q09",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "meaning",
+      "question": "「出国」的意思是？",
+      "options": {
+        "A": "入境",
+        "B": "出境",
+        "C": "回国",
+        "D": "留学"
+      },
+      "answer": "B",
+      "explanation": "「出国」＝出境，「出国のとき」＝出境的时候。"
+    },
+    {
+      "id": "L2-Q10",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "meaning",
+      "question": "「消費税」的意思是？",
+      "options": {
+        "A": "关税",
+        "B": "所得税",
+        "C": "消费税（购物时缴纳的税）",
+        "D": "手续费"
+      },
+      "answer": "C",
+      "explanation": "日本购物时需要缴纳的税。"
+    },
+    {
+      "id": "L2-Q11",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "meaning",
+      "question": "「これは一人一箱しか買えない」的意思是？",
+      "options": {
+        "A": "一个人可以买很多箱",
+        "B": "一个人至少要买一箱",
+        "C": "一箱要两个人一起买",
+        "D": "一个人最多只能买一箱"
+      },
+      "answer": "D",
+      "explanation": "「一人一箱」＝每人一箱，「しか〜ない」＝只能。"
+    },
+    {
+      "id": "L2-Q12",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "grammar",
+      "question": "「一人一箱しか買えない」中的「しか」是什么用法？",
+      "options": {
+        "A": "后面接否定，表示“只有…”",
+        "B": "后面接肯定，表示“也”",
+        "C": "表示“大约”",
+        "D": "表示“或者”"
+      },
+      "answer": "A",
+      "explanation": "「しか」必须搭配否定形式。"
+    },
+    {
+      "id": "L2-Q13",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "grammar",
+      "question": "「買える」是「買う」的什么形？",
+      "options": {
+        "A": "意志形",
+        "B": "可能形（能买）",
+        "C": "使役形",
+        "D": "被动形"
+      },
+      "answer": "B",
+      "explanation": "「買えない」＝不能买。"
+    },
+    {
+      "id": "L2-Q14",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "grammar",
+      "question": "「買えないことになってます」中的「ことになっている」表示什么？",
+      "options": {
+        "A": "过去的经历",
+        "B": "自己的打算",
+        "C": "规定、已经决定好的事",
+        "D": "希望做某事"
+      },
+      "answer": "C",
+      "explanation": "「ことになっている」表示规定、惯例。"
+    },
+    {
+      "id": "L2-Q15",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "grammar",
+      "question": "「この風邪薬でしたら、こちらにありますね」中「でしたら」的意思是？",
+      "options": {
+        "A": "虽然是感冒药",
+        "B": "难道是感冒药",
+        "C": "因为是感冒药",
+        "D": "如果是这个感冒药的话"
+      },
+      "answer": "D",
+      "explanation": "「でしたら」＝「ならば」，表示“如果是…的话”。"
+    },
+    {
+      "id": "L2-Q16",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "grammar",
+      "question": "「空港での払い戻しになる」中的「〜になる」表示什么？",
+      "options": {
+        "A": "变成／变为（结果为…）",
+        "B": "想要做…",
+        "C": "打算做…",
+        "D": "必须做…"
+      },
+      "answer": "A",
+      "explanation": "表示制度变化后的结果。"
+    },
+    {
+      "id": "L2-Q17",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "fill",
+      "question": "A：すみません、この風邪薬は（　　）ですか。",
+      "options": {
+        "A": "いつ",
+        "B": "どこ",
+        "C": "だれ",
+        "D": "なに"
+      },
+      "answer": "B",
+      "explanation": "问地点用「どこ」。"
+    },
+    {
+      "id": "L2-Q18",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "fill",
+      "question": "B：はい、免税の（　　）ですよ。",
+      "options": {
+        "A": "荷物",
+        "B": "制度",
+        "C": "対象",
+        "D": "手続き"
+      },
+      "answer": "C",
+      "explanation": "「免税の対象」＝免税对象。"
+    },
+    {
+      "id": "L2-Q19",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "fill",
+      "question": "荷物を預ける（　　）に手続きをしてください。",
+      "options": {
+        "A": "後",
+        "B": "間",
+        "C": "中",
+        "D": "前"
+      },
+      "answer": "D",
+      "explanation": "「預ける前に」＝在托运之前。"
+    },
+    {
+      "id": "L2-Q20",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "cloze",
+      "passage": "A：免税はできますか。\nB：はい、免税の対象ですよ。でも、11月から（①）が変わったんです。店内では免税できなくて、空港での（②）になるんです。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "制度",
+            "B": "風邪薬",
+            "C": "大盛り",
+            "D": "荷物"
+          },
+          "answer": "A"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "パスポート",
+            "B": "払い戻し",
+            "C": "出国",
+            "D": "預ける"
+          },
+          "answer": "B"
+        }
+      ],
+      "explanation": "11月起制度变了：店内不能免税，改为在机场退款（払い戻し）。"
+    },
+    {
+      "id": "L2-Q21",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "cloze",
+      "passage": "B：あ、お客様、これは一人一箱（①）買えないことになってますよ。\nA：そうですか。分かりました。じゃ、一つ（②）で。免税はできますか。\nB：はい、免税の（③）ですよ。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "だけ",
+            "B": "でも",
+            "C": "しか",
+            "D": "まで"
+          },
+          "answer": "C"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "まで",
+            "B": "しか",
+            "C": "から",
+            "D": "だけ"
+          },
+          "answer": "D"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "対象",
+            "B": "荷物",
+            "C": "空港",
+            "D": "風邪薬"
+          },
+          "answer": "A"
+        }
+      ],
+      "explanation": "①「しか〜ない」；②「一つだけで」＝就要一个；③「免税の対象」。"
+    },
+    {
+      "id": "L2-Q22",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "cloze",
+      "passage": "B：はい、出国の（①）に、パスポートを持って、荷物を（②）前に手続きをしてください。\nA：分かりました。気を（③）ます。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "はず",
+            "B": "とき",
+            "C": "ところ",
+            "D": "ほう"
+          },
+          "answer": "B"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "預けた",
+            "B": "預けない",
+            "C": "預ける",
+            "D": "預けて"
+          },
+          "answer": "C"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "つけて",
+            "B": "つく",
+            "C": "つき",
+            "D": "つけ"
+          },
+          "answer": "D"
+        }
+      ],
+      "explanation": "①「出国のとき」；②「〜前に」前接动词原形；③「気をつけます」。"
+    },
+    {
+      "id": "L2-Q23",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "translation",
+      "question": "「これは一人一箱しか買えないことになってますよ。」最合适的中文是？",
+      "options": {
+        "A": "按规定，这个一个人只能买一箱哦。",
+        "B": "这个一个人可以买一箱以上。",
+        "C": "这个一箱要两个人一起买。",
+        "D": "这个每买一箱就送一个人。"
+      },
+      "answer": "A",
+      "explanation": "「しか〜ない」只能；「ことになっている」按规定。"
+    },
+    {
+      "id": "L2-Q24",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "translation",
+      "question": "「店内では免税できなくて、空港での払い戻しになるんです。」最合适的中文是？",
+      "options": {
+        "A": "机场不能免税，要在店里退税。",
+        "B": "店里不能免税，改为在机场退税。",
+        "C": "店里和机场都不能免税。",
+        "D": "店里可以免税，机场也可以退税。"
+      },
+      "answer": "B",
+      "explanation": "店内免税→机场退款。"
+    },
+    {
+      "id": "L2-Q25",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "translation",
+      "question": "「请在托运行李之前办手续。」用日语怎么说？",
+      "options": {
+        "A": "荷物を預けた後で手続きをしてください。",
+        "B": "荷物を預ける前に免税をしてください。",
+        "C": "荷物を預ける前に手続きをしてください。",
+        "D": "荷物を持つ前に手続きをしてください。"
+      },
+      "answer": "C",
+      "explanation": "「預ける前に」＝在托运之前。"
+    },
+    {
+      "id": "L2-Q26",
+      "lesson": 2,
+      "lesson_title": "ドラッグストアで買い物",
+      "type": "translation",
+      "question": "「我会注意的。」用日语怎么说？",
+      "options": {
+        "A": "気がつきません。",
+        "B": "気に入ります。",
+        "C": "気になります。",
+        "D": "気をつけます。"
+      },
+      "answer": "D",
+      "explanation": "「気をつける」＝注意、小心。"
+    },
+    {
+      "id": "L3-Q01",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「券売機」怎么读？",
+      "options": {
+        "A": "けんばいき",
+        "B": "けんばいぎ",
+        "C": "けんまいき",
+        "D": "けんうりき"
+      },
+      "answer": "A",
+      "explanation": "「券売機」读「けんばいき」，是买餐券的机器。"
+    },
+    {
+      "id": "L3-Q02",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「現金」怎么读？",
+      "options": {
+        "A": "げんかね",
+        "B": "げんきん",
+        "C": "けんきん",
+        "D": "げんぎん"
+      },
+      "answer": "B",
+      "explanation": "「現金」读「げんきん」。"
+    },
+    {
+      "id": "L3-Q03",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「千円」怎么读？",
+      "options": {
+        "A": "せんまる",
+        "B": "ちえん",
+        "C": "せんえん",
+        "D": "せんいん"
+      },
+      "answer": "C",
+      "explanation": "「千円」读「せんえん」。"
+    },
+    {
+      "id": "L3-Q04",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「大盛り」怎么读？",
+      "options": {
+        "A": "たいもり",
+        "B": "だいせい",
+        "C": "おおざかり",
+        "D": "おおもり"
+      },
+      "answer": "D",
+      "explanation": "「大盛り」读「おおもり」。"
+    },
+    {
+      "id": "L3-Q05",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「別」怎么读？",
+      "options": {
+        "A": "べつ",
+        "B": "へつ",
+        "C": "べち",
+        "D": "わかれ"
+      },
+      "answer": "A",
+      "explanation": "「ボタンが別」＝按钮是另一个。"
+    },
+    {
+      "id": "L3-Q06",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "reading",
+      "question": "「追加」怎么读？",
+      "options": {
+        "A": "ついが",
+        "B": "ついか",
+        "C": "つうか",
+        "D": "おいか"
+      },
+      "answer": "B",
+      "explanation": "「追加」读「ついか」。"
+    },
+    {
+      "id": "L3-Q07",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "meaning",
+      "question": "「券売機」是什么？",
+      "options": {
+        "A": "自动取款机",
+        "B": "收银台",
+        "C": "买餐券的机器（点餐机）",
+        "D": "菜单"
+      },
+      "answer": "C",
+      "explanation": "定食屋常见的先买券再点餐的机器。"
+    },
+    {
+      "id": "L3-Q08",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "meaning",
+      "question": "「大盛り」的意思是？",
+      "options": {
+        "A": "小份",
+        "B": "套餐",
+        "C": "加汤",
+        "D": "大份"
+      },
+      "answer": "D",
+      "explanation": "「ご飯を大盛りにする」＝米饭加量。"
+    },
+    {
+      "id": "L3-Q09",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "meaning",
+      "question": "「追加」的意思是？",
+      "options": {
+        "A": "追加、补充",
+        "B": "找零",
+        "C": "退还",
+        "D": "取消"
+      },
+      "answer": "A",
+      "explanation": "「追加で入れる」＝追加投入（钱）。"
+    },
+    {
+      "id": "L3-Q10",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "meaning",
+      "question": "「現金」的意思是？",
+      "options": {
+        "A": "信用卡",
+        "B": "现金",
+        "C": "电子支付",
+        "D": "优惠券"
+      },
+      "answer": "B",
+      "explanation": "「現金だけ」＝只收现金。"
+    },
+    {
+      "id": "L3-Q11",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "meaning",
+      "question": "店员说「どうぞごゆっくり」，意思是？",
+      "options": {
+        "A": "请快一点",
+        "B": "请慢走",
+        "C": "请慢慢享用、请慢慢来",
+        "D": "请再来"
+      },
+      "answer": "C",
+      "explanation": "店员对客人的客气说法。"
+    },
+    {
+      "id": "L3-Q12",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "grammar",
+      "question": "「入れちゃった」相当于什么？",
+      "options": {
+        "A": "入れておいた",
+        "B": "入れてあげた",
+        "C": "入れてみた",
+        "D": "入れてしまった"
+      },
+      "answer": "D",
+      "explanation": "「〜ちゃった」是「〜てしまった」的口语缩略。"
+    },
+    {
+      "id": "L3-Q13",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "grammar",
+      "question": "「ボタンを押せばいいんです」的意思是？",
+      "options": {
+        "A": "按（它）就可以了",
+        "B": "禁止按",
+        "C": "不按也可以",
+        "D": "必须按两次"
+      },
+      "answer": "A",
+      "explanation": "「〜ばいい」＝只要…就可以。"
+    },
+    {
+      "id": "L3-Q14",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "grammar",
+      "question": "「先に押さないと…」后面省略的意思是？",
+      "options": {
+        "A": "先按了的话",
+        "B": "不先按的话（就不行）",
+        "C": "因为不先按",
+        "D": "虽然不先按"
+      },
+      "answer": "B",
+      "explanation": "「〜ないと」后面省略了「いけない」。"
+    },
+    {
+      "id": "L3-Q15",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "grammar",
+      "question": "「カードは使えないんですか」中的「使える」是「使う」的什么形？",
+      "options": {
+        "A": "命令形",
+        "B": "使役形",
+        "C": "可能形",
+        "D": "被动形"
+      },
+      "answer": "C",
+      "explanation": "「使える」＝能用。"
+    },
+    {
+      "id": "L3-Q16",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "grammar",
+      "question": "「追加で入れてもらって」中的「〜てもらう」表示什么？",
+      "options": {
+        "A": "别人禁止自己做某事",
+        "B": "自己为别人做某事",
+        "C": "别人替自己拒绝",
+        "D": "请别人为自己做某事"
+      },
+      "answer": "D",
+      "explanation": "「〜てもらう」表示得到别人的帮助。"
+    },
+    {
+      "id": "L3-Q17",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "fill",
+      "question": "じゃ、千円（　　）…あのう、ご飯って大盛りにできますか。",
+      "options": {
+        "A": "入れて",
+        "B": "使って",
+        "C": "押して",
+        "D": "出して"
+      },
+      "answer": "A",
+      "explanation": "「お金を入れる」＝投钱。"
+    },
+    {
+      "id": "L3-Q18",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "fill",
+      "question": "B：大丈夫ですよ。（　　）で入れてもらって、そのボタンを押せばいいんです。",
+      "options": {
+        "A": "現金",
+        "B": "追加",
+        "C": "大盛り",
+        "D": "券売機"
+      },
+      "answer": "B",
+      "explanation": "「追加で入れる」＝再补投。"
+    },
+    {
+      "id": "L3-Q19",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "fill",
+      "question": "B：できますよ。でも、大盛りはボタンが（　　）なんです。",
+      "options": {
+        "A": "全部",
+        "B": "同じ",
+        "C": "別",
+        "D": "一つ"
+      },
+      "answer": "C",
+      "explanation": "「ボタンが別」＝大份有单独的按钮。"
+    },
+    {
+      "id": "L3-Q20",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "cloze",
+      "passage": "A：すみません、この（①）、どうやって買うんですか。\nB：先にお金を入れて、それから、（②）を押してください。\nA：あのう、カードは使え（③）んですか。\nB：あ、すみません。うちは現金（④）なんですよ。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "大盛り",
+            "B": "追加",
+            "C": "千円",
+            "D": "券売機"
+          },
+          "answer": "D"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "ボタン",
+            "B": "カード",
+            "C": "ご飯",
+            "D": "現金"
+          },
+          "answer": "A"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "た",
+            "B": "ない",
+            "C": "て",
+            "D": "ます"
+          },
+          "answer": "B"
+        },
+        {
+          "no": 4,
+          "options": {
+            "A": "から",
+            "B": "まで",
+            "C": "だけ",
+            "D": "しか"
+          },
+          "answer": "C"
+        }
+      ],
+      "explanation": "「現金だけ」＝只收现金；「使えないんですか」＝不能用吗？"
+    },
+    {
+      "id": "L3-Q21",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "cloze",
+      "passage": "A：え？どうしよう…もうお金、入れ（①）んですけど…\nB：大丈夫ですよ。（②）で入れてもらって、そのボタンを押せば（③）んです。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "ちゃう",
+            "B": "そうな",
+            "C": "ている",
+            "D": "ちゃった"
+          },
+          "answer": "D"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "追加",
+            "B": "千円",
+            "C": "大盛り",
+            "D": "現金"
+          },
+          "answer": "A"
+        },
+        {
+          "no": 3,
+          "options": {
+            "A": "だめ",
+            "B": "いい",
+            "C": "わるい",
+            "D": "ない"
+          },
+          "answer": "B"
+        }
+      ],
+      "explanation": "①「入れちゃった」；②「追加で」；③「押せばいい」。"
+    },
+    {
+      "id": "L3-Q22",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "cloze",
+      "passage": "A：そうですか。じゃ、これで（①）ですね。\nB：はい、これでオッケーです。\nA：ありがとうございました。\nB：どうぞ（②）。",
+      "blanks": [
+        {
+          "no": 1,
+          "options": {
+            "A": "大盛り",
+            "B": "現金",
+            "C": "大丈夫",
+            "D": "追加"
+          },
+          "answer": "C"
+        },
+        {
+          "no": 2,
+          "options": {
+            "A": "ごめんなさい",
+            "B": "お先に",
+            "C": "お大事に",
+            "D": "ごゆっくり"
+          },
+          "answer": "D"
+        }
+      ],
+      "explanation": "①「これで大丈夫ですね」；②店员说「どうぞごゆっくり」。"
+    },
+    {
+      "id": "L3-Q23",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "translation",
+      "question": "「先にお金を入れて、それから、ボタンを押してください。」最合适的中文是？",
+      "options": {
+        "A": "请先投钱，然后按按钮。",
+        "B": "请先按按钮，然后拿钱。",
+        "C": "请先投钱，然后拿票。",
+        "D": "请先按按钮，然后投钱。"
+      },
+      "answer": "A",
+      "explanation": "「先に」先；「それから」然后。"
+    },
+    {
+      "id": "L3-Q24",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "translation",
+      "question": "「うちは現金だけなんですよ。」最合适的中文是？",
+      "options": {
+        "A": "我们现金和卡都收。",
+        "B": "我们只收现金。",
+        "C": "我们不收现金。",
+        "D": "我们只收卡。"
+      },
+      "answer": "B",
+      "explanation": "「だけ」＝只。"
+    },
+    {
+      "id": "L3-Q25",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "translation",
+      "question": "「追加で入れてもらって、そのボタンを押せばいいんです。」最合适的中文是？",
+      "options": {
+        "A": "把钱退掉，重新买一次。",
+        "B": "先按按钮，再把钱退出来。",
+        "C": "再补投钱，按那个按钮就可以了。",
+        "D": "不用投钱，直接按按钮就行。"
+      },
+      "answer": "C",
+      "explanation": "「追加で入れてもらう」＝补投；「押せばいい」＝按就行。"
+    },
+    {
+      "id": "L3-Q26",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "translation",
+      "question": "「饭能加大份吗？」用日语怎么说？",
+      "options": {
+        "A": "ご飯は小盛りにできますか。",
+        "B": "ご飯は大盛りですか。",
+        "C": "ご飯は大盛りにしましたか。",
+        "D": "ご飯は大盛りにできますか。"
+      },
+      "answer": "D",
+      "explanation": "「大盛りにできますか」＝能加大份吗。"
+    },
+    {
+      "id": "L3-Q27",
+      "lesson": 3,
+      "lesson_title": "定食屋で食券を買う",
+      "type": "translation",
+      "question": "「我已经把钱投进去了。」用日语怎么说？",
+      "options": {
+        "A": "もうお金、入れちゃったんです。",
+        "B": "お金を入れないといけません。",
+        "C": "お金を入れておきます。",
+        "D": "まだお金を入れていません。"
+      },
+      "answer": "A",
+      "explanation": "「もう〜ちゃった」＝已经…了。"
+    }
+  ]
+}</script>
+<script>
+{
+/* ================= data ================= */
+const D=JSON.parse(document.getElementById('data').textContent);
+const Q=D.questions,TYPES=D.meta.types,NUM='①②③④⑤⑥',EXAM_N=20,BEST='jpquiz-night-best';
+const TITLES={};Q.forEach(q=>{TITLES[q.lesson]=q.lesson_title});
+const CATS=[
+  {id:'reading',name:'读音/朗读',types:['reading'],col:'#9b2a1e',icon:'音'},
+  {id:'meaning',name:'词义',types:['meaning'],col:'#8a5a16',icon:'义'},
+  {id:'grammar',name:'语法/敬语',types:['grammar'],col:'#1f3f72',icon:'法'},
+  {id:'blank',name:'填空',types:['fill','cloze'],col:'#1f5a44',icon:'填',note:'单句+完形'},
+  {id:'translation',name:'翻译',types:['translation'],col:'#5e2a52',icon:'译'}];
+const CAT={};CATS.forEach(c=>{CAT[c.id]=c});
+const inCat=(q,id)=>!id||CAT[id].types.indexOf(q.type)>=0;
+const ONI=`<svg viewBox="0 0 140 140" aria-label="饭团">
+ <ellipse cx="70" cy="130" rx="44" ry="6" fill="#000" opacity=".35"/>
+ <path d="M70 14c10 0 17 6 23 16l28 52c8 16 1 38-22 40H41c-23-2-30-24-22-40l28-52c6-10 13-16 23-16z" fill="#fbf7f0" stroke="#e3d3c1" stroke-width="3"/>
+ <path d="M30 60c6-10 10-16 14-22" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"/>
+ <rect x="42" y="88" width="56" height="34" rx="8" fill="#2f4a3a"/><rect x="48" y="92" width="10" height="26" rx="4" fill="#3d5e4a"/>
+ <circle cx="55" cy="66" r="5" fill="#4a2e2a"/><circle cx="85" cy="66" r="5" fill="#4a2e2a"/>
+ <circle cx="56.5" cy="64.5" r="1.6" fill="#fff"/><circle cx="86.5" cy="64.5" r="1.6" fill="#fff"/>
+ <ellipse cx="45" cy="77" rx="7" ry="4.5" fill="#ffb3a6"/><ellipse cx="95" cy="77" rx="7" ry="4.5" fill="#ffb3a6"/>
+ <path d="M64 75q6 6 12 0" stroke="#4a2e2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M114 28l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f2b13c"/><circle cx="24" cy="36" r="4" fill="#f2b13c"/>
+</svg>`;
+
+/* ================= helpers ================= */
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const tween=(ms,f)=>new Promise(r=>{const s=performance.now();const step=n=>{const k=Math.min(1,Math.max(0,(n-s)/ms));f(k);if(k<1)requestAnimationFrame(step);else r()};requestAnimationFrame(step)});
+const easeIO=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,easeO=k=>1-Math.pow(1-k,3),easeI=k=>k*k*k;
+const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const T0=performance.now(),now=()=>(performance.now()-T0)/1000;
+const getBest=()=>{try{return localStorage.getItem(BEST)}catch(e){return null}};
+const setBest=v=>{try{const b=parseFloat(getBest());if(isNaN(b)||v>b)localStorage.setItem(BEST,String(v))}catch(e){}};
+const fmt=n=>Math.round(n)===n?String(n):n.toFixed(1);
+
+/* ================= WebGL ================= */
+const COMMON=`
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+float ss(float a,float b,float x){float t=clamp((x-a)/(b-a),0.,1.);return t*t*(3.-2.*t);}
+float h1(float n){return fract(sin(n)*43758.5453);}
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+float box(vec2 q,vec2 c,vec2 h){vec2 a=abs(q-c)-h;return max(a.x,a.y);}
+`;
+const BG_FS=COMMON+`
+uniform vec2 uRes;uniform float uTime;uniform vec2 uPtr;uniform float uGar;
+float torii(vec2 q){
+ float d=box(q,vec2(-.028,.035),vec2(.0045,.037));
+ d=min(d,box(q,vec2(.028,.035),vec2(.0045,.037)));
+ d=min(d,box(q,vec2(0.,.058),vec2(.043,.003)));
+ d=min(d,box(q,vec2(0.,.07),vec2(.048,.003)));
+ float cx=q.x/.06;d=min(d,box(q,vec2(0.,.078+.007*cx*cx),vec2(.06,.0045)));
+ return d;}
+vec3 mtn(vec3 col,float h,float py,vec3 ridge,vec3 mist,vec2 p){
+ float inside=ss(h+.003,h-.003,py);
+ vec3 mc=mix(ridge,mist,ss(0.,.13,h-py));
+ mc*=.88+.24*noise(p*vec2(46.,7.));
+ return mix(col,mc,inside);}
+void main(){
+ vec2 uv=gl_FragCoord.xy/uRes;float asp=uRes.x/uRes.y;
+ vec2 p=vec2((uv.x-.5)*asp,uv.y);float t=uTime;
+ vec3 col=mix(vec3(.12,.075,.065),vec3(.028,.026,.038),ss(0.,.85,uv.y));
+ float c=fbm(vec2(p.x*1.4+t*.012,p.y*2.6-t*.004)+3.);
+ float cl=ss(.48,.82,c)*ss(.35,.95,uv.y);
+ vec2 mp=vec2(asp*.27,.79);float md=length(p-mp);
+ col+=vec3(.93,.86,.72)*ss(.068,.062,md)*(1.-cl*.8)*.9;
+ col+=vec3(.85,.62,.38)*exp(-md*10.)*.15;
+ col=mix(col,vec3(.17,.15,.16),cl*.5);
+ col+=vec3(.55,.2,.06)*exp(-uv.y*5.5)*.38;
+ if(uGar>.001){for(int i=0;i<9;i++){float fi=float(i);float x=(fi+.5)/9.*asp-asp*.5;float s=x/(asp*.5);
+  vec2 lp=vec2(x,.982-.04*(1.-s*s)+.003*sin(t*1.3+fi));float d=length((p-lp)*vec2(1.,.8));
+  float fl=.82+.18*sin(t*4.+fi*2.1)*sin(t*2.3+fi);
+  col+=vec3(1.,.5,.18)*(ss(.0095,.0065,d)*.85+exp(-d*38.)*.22)*fl*uGar;}}
+ float par=uPtr.x*.012;
+ float hF=.42+.35*(fbm(vec2((p.x+par)*1.1,1.3))-.5);
+ col=mtn(col,hF,p.y,vec3(.075,.062,.066),vec3(.12,.085,.072),p);
+ float hM=.33+.3*(fbm(vec2((p.x+par*2.)*1.8,11.))-.5);
+ col=mtn(col,hM,p.y,vec3(.042,.036,.04),vec3(.09,.06,.05),p);
+ float hN=.2+.24*(fbm(vec2((p.x+par*3.)*2.6,23.))-.5);
+ col=mtn(col,hN,p.y,vec3(.018,.016,.02),vec3(.05,.035,.03),p);
+ float tx=-asp*.3;float th=.2+.24*(fbm(vec2((tx+par*3.)*2.6,23.))-.5);
+ col+=vec3(.5,.12,.05)*exp(-length(p-vec2(tx,th+.04))*16.)*.14;
+ float td=torii(p-vec2(tx,th-.006));
+ col=mix(col,vec3(.46,.1,.06),ss(.0015,-.0005,td));
+ for(int i=0;i<14;i++){float fi=float(i);
+  vec2 b=vec2((h1(fi*3.1)-.5)*asp*.95,.12+.42*h1(fi*7.7));
+  vec2 fp=b+vec2(.05*sin(t*.35+fi*1.7)+.03*sin(t*.9+fi),.04*cos(t*.3+fi*2.3));
+  vec2 tp=uPtr-fp;fp+=tp*.14*exp(-length(tp)*4.);
+  float pu=pow(.5+.5*sin(t*1.6+fi*2.7),3.);float d=length(p-fp);
+  col+=vec3(.78,1.,.5)*pu*(ss(.006,.0015,d)*.9+exp(-d*55.)*.35);}
+ col+=(hash(gl_FragCoord.xy)-.5)*.025;
+ col+=(noise(vec2(p.x*90.,p.y*7.))-.5)*.012;
+ col*=1.-.38*pow(length(uv-.5)*1.25,2.);
+ gl_FragColor=vec4(col,1.);
+}`;
+const FX_FS=COMMON+`
+uniform vec2 uRes;uniform float uTime;uniform float uWipe;uniform float uTor;
+uniform vec3 uF0;uniform vec3 uF1;uniform vec3 uF2;
+uniform vec4 uB0;uniform vec4 uB1;uniform vec4 uB2;uniform vec4 uB3;
+vec3 fw(vec2 q,vec3 F){
+ float t=uTime-F.z;if(t<0.||t>2.)return vec3(0.);
+ float s=uRes.y;if(length(q-F.xy)>.2*s+.035*s*t*t)return vec3(0.);
+ vec3 c=mix(vec3(1.,.8,.4),vec3(1.,.34,.2),ss(.4,1.5,t));
+ vec3 acc=vec3(0.);float r=.0036*s;
+ for(int i=0;i<36;i++){float fi=float(i);float a=fi/36.*6.2832+h1(fi+F.z)*.2;vec2 dir=vec2(cos(a),sin(a));
+  float sp=(.1+.05*h1(fi*1.3+F.z))*s;
+  for(int k=0;k<4;k++){float fk=float(k);float tk=max(t-fk*.035,0.);
+   vec2 pos=F.xy+dir*sp*(1.-exp(-3.2*tk))-vec2(0.,.025*s*tk*tk);float d=length(q-pos);
+   acc+=c*(1.-fk*.22)*exp(-d*d/(r*r));}}
+ acc*=ss(2.,.6,t)*(.75+.25*sin(t*25.));
+ acc+=vec3(1.,.85,.55)*exp(-length(q-F.xy)/(.04*s))*exp(-t*7.)*1.2;
+ return acc;}
+vec2 blot(vec2 q,vec4 B){
+ if(B.z<0.)return vec2(0.);vec2 v=q-B.xy;if(length(v)>B.w*2.)return vec2(0.);
+ float t=uTime-B.z;float R=B.w*(.25+.75*(1.-exp(-t*5.)));
+ float n=fbm(v/B.w*2.2+B.z);float d=length(v)/R+(n-.5)*.7;
+ float a=ss(1.,.8,d);float e=ss(.62,.92,d)*a;
+ for(int j=0;j<7;j++){float fj=float(j);float an=h1(fj*2.7+B.z)*6.2832;float rr=R*(1.15+.45*h1(fj*5.1+B.z));
+  vec2 dp=B.xy+vec2(cos(an),sin(an))*rr;float sz=R*(.05+.07*h1(fj*9.3+B.z));
+  a=max(a,ss(sz,sz*.6,length(q-dp))*ss(.05,.25,t));}
+ return vec2(a*mix(.92,.72,ss(.9,2.2,t)),e);}
+float crest(vec2 c,float R){
+ float a=atan(c.y,c.x)-1.5708;float r=length(c);
+ float petal=r-R*(.5+.5*pow(abs(cos(2.5*a)),.7));
+ float ring=abs(r-R*1.32)-R*.07;float dt=R*.16-r;
+ return ss(1.5/uRes.y,-1.5/uRes.y,min(max(petal,dt),ring));}
+vec4 noren(vec2 q){
+ if(uWipe<0.)return vec4(0.);
+ vec2 uv=q/uRes;float asp=uRes.x/uRes.y;float t=uTime;
+ float k=min(uWipe,1.),o=max(uWipe-1.,0.);
+ float bottom=1.-k*1.12+.02*sin(uv.x*13.+t*7.)*(1.-o);
+ float push=o*(.64+.42*(1.-uv.y));float wav=.014*sin(uv.y*16.+t*8.)*o;
+ float eL=.5-push+wav,eR=.5+push-wav;bool left=uv.x<.5;
+ float px=1.2/uRes.y,pxx=1.2/uRes.x,sl=.9/uRes.x;
+ float aB=ss(bottom-px,bottom+px,uv.y);
+ float aX=left?ss(eL-sl+pxx,eL-sl-pxx,uv.x):ss(eR+sl-pxx,eR+sl+pxx,uv.x);
+ float A=aB*aX;if(A<=0.)return vec4(0.);
+ float lx=left?uv.x-(eL-.5):uv.x-(eR-.5);float ly=uv.y;
+ vec3 c=vec3(.09,.17,.34);
+ c*=.8+.14*sin(lx*asp*24.+sin(ly*4.+t*2.)*1.3+o*9.);
+ c*=.92+.08*noise(q*.9)+.04*sin(q.x*2.3)*sin(q.y*2.3);
+ vec3 white=vec3(.9,.88,.82)*(.9+.1*noise(q*1.7));
+ float cr=crest(vec2((lx-.5)*asp,ly-.6),min(.11,asp*.2));
+ float hem=0.;
+ for(int i=0;i<3;i++){float fi=float(i);float y=.06+fi*.045+.012*sin(lx*asp*28.+fi*1.7);hem=max(hem,ss(.0045,.0015,abs(ly-y)));}
+ hem=max(hem,ss(.003,.001,abs(ly-.2)));
+ c=mix(c,white,max(cr,hem*.85));
+ float de=left?eL-uv.x:uv.x-eR;
+ c*=.62+.38*ss(0.,.035,de);
+ c*=.72+.28*ss(0.,.05,uv.y-bottom);
+ c+=vec3(.3,.14,.05)*ss(.35,1.,uv.y)*.3;
+ if(uv.y>.968){float w=(uv.y-.968)/.032;c=mix(vec3(.36,.22,.12),vec3(.16,.09,.05),w)*(.85+.15*noise(vec2(q.x*.08,q.y*2.)));}
+ return vec4(c,A);}
+float toriiL(vec2 l){
+ float d=box(l,vec2(-.38,0.),vec2(.055,.55));
+ d=min(d,box(l,vec2(.38,0.),vec2(.055,.55)));
+ d=min(d,box(l,vec2(0.,.3),vec2(.5,.035)));
+ d=min(d,box(l,vec2(0.,.43),vec2(.56,.03)));
+ d=min(d,box(l,vec2(0.,.37),vec2(.04,.06)));
+ float cx=l.x/.66;d=min(d,box(l,vec2(0.,.52+.07*cx*cx),vec2(.68,.045)));
+ return d;}
+vec4 tunnel(vec2 q){
+ if(uTor<0.)return vec4(0.);
+ vec2 uv=(q-uRes*.5)/uRes.y;
+ float pz=uTor*3.2;
+ float dark=uTor<1.?ss(.5,1.,uTor):1.-ss(1.,1.75,uTor);
+ float tv=uTor<1.?ss(0.,.2,uTor):1.-ss(1.25,1.9,uTor);
+ vec3 rgb=vec3(.02,.016,.02)*dark;float a=dark;
+ for(int j=0;j<7;j++){float i=float(6-j);float z=i+1.2-pz;
+  if(z>.1){float sc=.42/z;vec2 l=(uv-vec2(0.,-.03))/sc;float pxl=1.5/(uRes.y*sc);
+   float m=ss(pxl,-pxl,toriiL(l))*tv*ss(.1,.35,z);
+   float fog=exp(-z*.32);
+   vec3 tc=vec3(.66,.13,.07)*(.3+.7*fog)+vec3(.25,.08,.02)*ss(.2,.55,l.y)*fog;
+   tc+=vec3(1.,.6,.25)*exp(-abs(l.x)*2.)*.05*fog;
+   rgb=tc*m+rgb*(1.-m);a=m+a*(1.-m);}}
+ return vec4(rgb,a);}
+void main(){
+ vec2 q=gl_FragCoord.xy;
+ vec3 f=min(fw(q,uF0)+fw(q,uF1)+fw(q,uF2),vec3(1.));
+ float fa=max(max(f.r,f.g),f.b);
+ vec2 b=blot(q,uB0);vec2 bb=blot(q,uB1);if(bb.x>b.x)b=bb;bb=blot(q,uB2);if(bb.x>b.x)b=bb;bb=blot(q,uB3);if(bb.x>b.x)b=bb;
+ vec3 ink=mix(vec3(.02,.016,.018),vec3(.42,.3,.22),b.y*.8);
+ vec3 rgb=ink*b.x+f*(1.-b.x);float al=b.x+fa*(1.-b.x);
+ vec4 tn=tunnel(q);rgb=tn.rgb+rgb*(1.-tn.a);al=tn.a+al*(1.-tn.a);
+ vec4 nr=noren(q);rgb=nr.rgb*nr.a+rgb*(1.-nr.a);al=nr.a+al*(1.-nr.a);
+ gl_FragColor=vec4(rgb,al);
+}`;
+function setupGL(canvas,fs,opts){
+  let gl=null;
+  try{gl=canvas.getContext('webgl',opts)||canvas.getContext('experimental-webgl',opts)}catch(e){gl=null}
+  if(!gl)return null;
+  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(s));return null}return s};
+  const v=sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'),f=sh(gl.FRAGMENT_SHADER,fs);
+  if(!v||!f)return null;
+  const p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))return null;
+  gl.useProgram(p);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U={};return{gl:gl,canvas:canvas,u:n=>(n in U)?U[n]:(U[n]=gl.getUniformLocation(p,n))};
+}
+const bgC=document.getElementById('bg'),fxC=document.getElementById('fx');
+const BG=setupGL(bgC,BG_FS,{alpha:false,antialias:false});
+const FX=BG&&setupGL(fxC,FX_FS,{alpha:true,premultipliedAlpha:true,antialias:false});
+const GL=!!(BG&&FX);
+if(!GL){document.documentElement.classList.add('nogl');bgC.style.display='none';fxC.style.display='none'}
+const dpr=Math.min(window.devicePixelRatio||1,1.5);
+const small=Math.min(innerWidth,innerHeight)<600;
+const bgS=dpr*(small?.5:.6),fxS=dpr*(small?.65:.8);
+const ptr=[0,.3];let gar=1,garT=1;
+const wipe={p:-1},tor={p:-1},fws=[[0,0,-99],[0,0,-99],[0,0,-99]];
+let blots=[],fwi=0,fxWas=false;
+function fit(o,s){const w=Math.max(1,Math.round(innerWidth*s)),h=Math.max(1,Math.round(innerHeight*s));
+  if(o.canvas.width!==w||o.canvas.height!==h){o.canvas.width=w;o.canvas.height=h}o.gl.viewport(0,0,w,h);return[w,h]}
+window.addEventListener('pointermove',e=>{const a=innerWidth/innerHeight;ptr[0]=(e.clientX/innerWidth-.5)*a;ptr[1]=1-e.clientY/innerHeight},{passive:true});
+function frame(){
+  if(!document.hidden){
+    const t=now();
+    const wh=fit(BG,bgS),g=BG.gl;
+    gar+=(garT-gar)*.06;
+    g.uniform2f(BG.u('uRes'),wh[0],wh[1]);g.uniform1f(BG.u('uTime'),t);g.uniform2f(BG.u('uPtr'),ptr[0],ptr[1]);g.uniform1f(BG.u('uGar'),gar);
+    g.drawArrays(g.TRIANGLE_STRIP,0,4);
+    blots=blots.filter(b=>document.body.contains(b.el));
+    const active=wipe.p>=0||tor.p>=0||fws.some(f=>t-f[2]<2.1)||blots.length>0;
+    const WH=fit(FX,fxS),G=FX.gl;
+    if(active){
+      G.uniform2f(FX.u('uRes'),WH[0],WH[1]);G.uniform1f(FX.u('uTime'),t);G.uniform1f(FX.u('uWipe'),wipe.p);G.uniform1f(FX.u('uTor'),tor.p);
+      for(let i=0;i<3;i++){const f=fws[i];G.uniform3f(FX.u('uF'+i),f[0]*WH[0],(1-f[1])*WH[1],f[2])}
+      for(let i=0;i<4;i++){const b=blots[i];
+        if(b){const r=b.el.getBoundingClientRect();G.uniform4f(FX.u('uB'+i),(r.left+r.width*.3)*fxS,(innerHeight-r.top-r.height/2)*fxS,b.t,r.height*.95*fxS)}
+        else G.uniform4f(FX.u('uB'+i),0,0,-1,1)}
+      G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);G.drawArrays(G.TRIANGLE_STRIP,0,4);fxWas=true;
+    }else if(fxWas){G.clearColor(0,0,0,0);G.clear(G.COLOR_BUFFER_BIT);fxWas=false}
+  }
+  requestAnimationFrame(frame);
+}
+if(GL)requestAnimationFrame(frame);
+function firework(x,y,delay){if(!GL||reduce)return;fws[fwi]=[x,y,now()+(delay||0)];fwi=(fwi+1)%3}
+
+/* ================= transitions ================= */
+let busy=false;
+async function plain(fn){app.style.opacity=0;await wait(200);blots=[];fn();window.scrollTo(0,0);app.style.opacity=1}
+async function noren(fn){
+  if(busy)return;busy=true;
+  if(GL&&!reduce){
+    await tween(600,k=>{wipe.p=easeIO(k)});
+    blots=[];fn();window.scrollTo(0,0);await wait(140);
+    await tween(820,k=>{wipe.p=1+easeIO(k)});wipe.p=-1;
+  }else await plain(fn);
+  busy=false;
+}
+async function toriiGate(fn){
+  if(busy)return;busy=true;
+  if(GL&&!reduce){
+    await tween(950,k=>{tor.p=easeI(k)*.55+k*.45});
+    blots=[];fn();window.scrollTo(0,0);await wait(60);
+    await tween(900,k=>{tor.p=1+easeO(k)});tor.p=-1;
+  }else await plain(fn);
+  busy=false;
+}
+async function flip(fn){
+  if(busy)return;busy=true;blots=[];
+  if(reduce||!app.animate){fn();window.scrollTo(0,0);busy=false;return}
+  const r=app.getBoundingClientRect(),leaf=app.cloneNode(true);
+  leaf.removeAttribute('id');leaf.className='leaf';
+  leaf.style.left=r.left+'px';leaf.style.top=r.top+'px';leaf.style.width=r.width+'px';leaf.style.height=r.height+'px';
+  const fb=leaf.querySelectorAll('.fbk');for(let i=0;i<fb.length;i++)fb[i].classList.remove('show');
+  document.body.appendChild(leaf);
+  fn();window.scrollTo(0,0);
+  app.animate([{opacity:.35,transform:'translateX(10px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
+  const an=leaf.animate([{transform:'perspective(1600px) rotateY(0deg)',filter:'brightness(1)'},{transform:'perspective(1600px) rotateY(-100deg)',filter:'brightness(.35)'}],
+    {duration:440,easing:'cubic-bezier(.55,0,.45,1)',fill:'forwards'});
+  await (an.finished?an.finished.catch(()=>{}):wait(450));
+  leaf.remove();busy=false;
+}
+
+/* ================= session ================= */
+let S=null;
+function mk(q){
+  const parts=q.blanks?q.blanks:[{options:q.options,answer:q.answer}];
+  return{q:q,parts:parts.map(p=>({options:p.options,answer:p.answer,order:shuffle(Object.keys(p.options))})),picks:parts.map(()=>null)};
+}
+const right=it=>it.parts.every((p,i)=>it.picks[i]===p.answer);
+const partScore=it=>it.parts.filter((p,i)=>it.picks[i]===p.answer).length/it.parts.length;
+const allPicked=it=>it.picks.every(x=>x!==null);
+function startPractice(l,c){S={mode:'practice',lesson:l,cat:c||'',items:Q.filter(q=>q.lesson===l&&inCat(q,c)).map(mk),idx:0,arm:false}}
+function startExam(){S={mode:'exam',items:shuffle(Q).slice(0,EXAM_N).map(mk),idx:0,arm:false}}
+
+/* ================= screens ================= */
+function home(){
+  garT=1;S=null;
+  const best=getBest();
+  app.innerHTML=`
+  <div class="head">
+    <div class="ttl"><h1 class="vt" aria-label="日语练习"><span>日</span><span>语</span><span>练</span><span>习</span></h1><div class="seal">五<br>期</div></div>
+    <div class="oni">${ONI}</div>
+  </div>
+  <p class="tagline">日语选择题 · 第 5 期朗读训练营 · 共 ${Q.length} 题</p>
+  <div class="lans">
+    <button class="lanb" data-act="lessons"><span class="lg"><span class="str"></span><span class="cap"></span><span class="lan"><b>練</b></span><span class="cap"></span><span class="tas"></span></span><span class="lbl">练习模式<small>按课文与题型</small></span></button>
+    <button class="lanb" data-act="exam"><span class="lg"><span class="str"></span><span class="cap"></span><span class="lan"><b>試</b></span><span class="cap"></span><span class="tas"></span></span><span class="lbl">考试模式<small>随机 ${EXAM_N} 题${best!==null?' · 最高 '+esc(best)+' 分':''}</small></span></button>
+  </div>
+  <p class="foot">考试每题 5 分，满分 100 分；完形填空按空给分</p>`;
+}
+function lessons(){
+  garT=0;
+  app.innerHTML=`
+  <div class="bar"><button class="tagb" data-act="home">‹ 首页</button><span class="qt">练习模式</span><span class="cnt"></span></div>
+  <h2 class="h2">选择课文</h2><p class="sub">先选一篇课文，再选想练的题型</p>
+  <div class="emas">${[1,2,3].map(l=>`<button class="ema" data-act="cats" data-l="${l}"><span class="sw"><span class="rope"></span><span class="wood"><span class="no">${l}</span><span><b>${esc(TITLES[l])}</b><small>第 ${l} 篇 · ${Q.filter(q=>q.lesson===l).length} 题</small></span></span></span></button>`).join('')}</div>`;
+}
+function cats(l){
+  garT=0;
+  const pool=Q.filter(q=>q.lesson===l);
+  const tiles=CATS.map(c=>{const n=pool.filter(q=>inCat(q,c.id)).length;if(!n)return'';
+    return `<button class="cat" data-act="practice" data-l="${l}" data-c="${c.id}"><span class="rodc"></span><span class="cloth" style="background-color:${c.col}"><span class="ic">${c.icon}</span><b>${esc(c.name)}</b><small>${n} 题${c.note?' · '+c.note:''}</small></span></button>`}).join('');
+  app.innerHTML=`
+  <div class="bar"><button class="tagb" data-act="lessons">‹ 课文</button><span class="qt">第 ${l} 篇</span><span class="cnt"></span></div>
+  <h2 class="h2">${esc(TITLES[l])}</h2><p class="sub">选择想练习的题型</p>
+  <div class="cats">
+    <button class="cat all" data-act="practice" data-l="${l}" data-c=""><span class="rodc"></span><span class="cloth" style="background-color:#2a2320"><span class="ic">全</span><span><b>全部题目</b><small>按顺序练完这一篇 · ${pool.length} 题</small></span></span></button>
+    ${tiles}
+  </div>`;
+}
+function holeHTML(it,i,reveal){
+  const k=it.picks[i],p=it.parts[i];
+  if(k===null)return `<span class="hole" data-h="${i}">${NUM[i]}</span>`;
+  const cls=reveal?(k===p.answer?'ok':'ng'):'f';
+  return `<span class="hole ${cls}" data-h="${i}">${NUM[i]} ${esc(p.options[k])}</span>`;
+}
+const passageHTML=(it,reveal)=>it.q.passage.split(/（([①-⑥])）/).map((s,j)=>j%2?holeHTML(it,NUM.indexOf(s),reveal):esc(s)).join('');
+function progHTML(){
+  return `<div class="prog${S.items.length>12?' many':''}">${S.items.map((it,i)=>{
+    let c='';if(S.mode==='practice'&&allPicked(it))c=right(it)?' on':' miss';else if(S.mode==='exam'&&allPicked(it))c=' on';
+    return `<i class="pl${c}${i===S.idx?' cur':''}"></i>`}).join('')}</div>`;
+}
+function optsHTML(it,i){
+  const p=it.parts[i];
+  return `<div class="opts live" data-p="${i}">${p.order.map((k,n)=>{
+    const sel=S.mode==='exam'&&it.picks[i]===k?' sel':'';
+    return `<button class="opt${sel}" data-act="pick" data-p="${i}" data-k="${esc(k)}"><span class="k">${'ABCD'[n]}</span><span>${esc(p.options[k])}</span></button>`}).join('')}</div>`;
+}
+function quiz(){
+  garT=0;
+  const it=S.items[S.idx],q=it.q,n=S.items.length,last=S.idx===n-1,practice=S.mode==='practice';
+  const title=practice?`第 ${S.lesson} 篇 · ${S.cat?CAT[S.cat].name:'全部'}`:'考试';
+  const multi=it.parts.length>1;
+  const body=q.type==='cloze'?`<p class="qq psg">${passageHTML(it,practice)}</p><p class="hint">请选出每个空最合适的选项</p>`:`<p class="qq">${esc(q.question)}</p>`;
+  app.innerHTML=`
+  <div class="bar"><button class="tagb" data-act="back">‹ ${practice?'题型':'退出'}</button><span class="qt">${esc(title)}</span><span class="cnt">${S.idx+1} / ${n}</span></div>
+  ${progHTML()}
+  <div class="scroll"><i class="rod"></i><div class="paper"><div class="tags"><span class="tg">${esc(TYPES[q.type]||q.type)}</span><span class="tg o">第 ${q.lesson} 篇</span></div>${body}</div><i class="rod"></i></div>
+  ${it.parts.map((_,i)=>(multi?`<div class="bl">第 ${NUM[i]} 空</div>`:'')+optsHTML(it,i)).join('')}
+  <div class="fbk" id="fb">${practice?'':`<button class="next" data-act="next"${allPicked(it)?'':' disabled'}>${last?'交卷':'下一题'}<small>${last?'提出':'次へ'}</small></button>`}</div>`;
+}
+function setHole(it,i,reveal){const h=app.querySelector(`.hole[data-h="${i}"]`);if(h)h.outerHTML=holeHTML(it,i,reveal)}
+function pick(btn){
+  const it=S.items[S.idx],i=+btn.dataset.p,k=btn.dataset.k,p=it.parts[i];
+  const box=app.querySelector(`.opts[data-p="${i}"]`);
+  S.arm=false;const back=app.querySelector('[data-act="back"]');if(back){back.classList.remove('arm');back.textContent=S.mode==='practice'?'‹ 题型':'‹ 退出'}
+  if(S.mode==='exam'){
+    it.picks[i]=k;
+    const bs=box.querySelectorAll('.opt');for(let j=0;j<bs.length;j++)bs[j].classList.toggle('sel',bs[j]===btn);
+    setHole(it,i,false);
+    const nx=app.querySelector('[data-act="next"]');if(nx)nx.disabled=!allPicked(it);
+    if(allPicked(it)){const pl=app.querySelectorAll('.pl')[S.idx];if(pl)pl.classList.add('on')}
+    return;
+  }
+  if(it.picks[i]!==null)return;
+  it.picks[i]=k;box.classList.remove('live');
+  const ok=k===p.answer,rightBtn=box.querySelector(`[data-k="${p.answer}"]`);
+  const bs=box.querySelectorAll('.opt');for(let j=0;j<bs.length;j++)if(bs[j]!==rightBtn&&bs[j]!==btn)bs[j].classList.add('dim');
+  setHole(it,i,true);
+  if(ok){rightBtn.classList.add('lit');rightBtn.insertAdjacentHTML('beforeend','<span class="stamp">正</span>')}
+  else{
+    btn.classList.add('inked');
+    if(GL)blots.push({el:btn,t:now()});else btn.style.background='radial-gradient(ellipse at 30% 50%,rgba(5,4,4,.85),rgba(5,4,4,.4) 60%,rgba(0,0,0,0))';
+    setTimeout(()=>{rightBtn.classList.add('lit');
+      rightBtn.insertAdjacentHTML('beforeend','<svg class="kin" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M0 6L9 4L15 7L26 3L33 6L44 5L50 8L61 4L70 6L79 3L86 7L100 4"/></svg>')},420);
+  }
+  if(!allPicked(it))return;
+  const all=right(it),last=S.idx===S.items.length-1;
+  const pl=app.querySelectorAll('.pl')[S.idx];if(pl)pl.classList.add(all?'on':'miss');
+  if(all){setTimeout(()=>{const sc=app.querySelector('.scroll');if(sc)sc.classList.add('shake')},180);
+    firework(.16+Math.random()*.1,.09+Math.random()*.04,.1);firework(.74+Math.random()*.1,.07+Math.random()*.05,.4)}
+  const fb=document.getElementById('fb');
+  fb.innerHTML=`<div class="ex"><span class="sl">解</span><p><b class="${all?'ok':'ng'}">${all?'正解！答对了':'残念…再看看解析'}</b>${esc(it.q.explanation)}</p></div>
+    <button class="next" data-act="next">${last?'查看结果':'下一题'}<small>${last?'結果':'次へ'}</small></button>`;
+  fb.classList.add('show');
+  setTimeout(()=>{fb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})},350);
+}
+function verdict(p){return p>=90?['見事','太棒了，继续保持！']:p>=70?['良し','很不错，再巩固一下错题！']:p>=50?['惜し','差一点，多看看解析！']:['精進','多练几次，一定会进步！']}
+function reviewHTML(){
+  const wrong=S.items.filter(it=>!right(it));
+  if(!wrong.length)return `<p class="empty">全部答对，没有错题！</p>`;
+  return wrong.map(it=>{
+    const q=it.q;
+    const head=q.type==='cloze'?`<p class="qq psg">${passageHTML(it,true)}</p>`:`<p class="qq">${esc(q.question)}</p>`;
+    const rows=it.parts.map((p,i)=>it.picks[i]===p.answer?'':
+      `<p class="ans">${it.parts.length>1?NUM[i]+' ':''}你的答案：<span class="x">${esc(it.picks[i]!==null?p.options[it.picks[i]]:'未作答')}</span>　正确：<span class="o">${esc(p.options[p.answer])}</span></p>`).join('');
+    return `<div class="rv scroll"><i class="rod"></i><div class="paper"><div class="tags"><span class="tg">${esc(TYPES[q.type]||q.type)}</span><span class="tg o">第 ${q.lesson} 篇</span></div>${head}${rows}<p class="why">${esc(q.explanation)}</p></div><i class="rod"></i></div>`;
+  }).join('');
+}
+function result(){
+  garT=1;
+  const items=S.items,n=items.length,ok=items.filter(right).length,exam=S.mode==='exam';
+  const score=exam?Math.round(items.reduce((s,it)=>s+5*partScore(it),0)*10)/10:0;
+  const pct=exam?score:Math.round(ok/n*100);
+  if(exam)setBest(score);
+  const v=verdict(pct);
+  app.innerHTML=`<div class="done">
+    <div class="bigs"><span class="v">${v[0]}</span><span class="sc">${exam?fmt(score)+' <small>分</small>':ok+' / '+n}</span></div>
+    <p class="msg">${exam?'考试结束 · ':''}${v[1]}</p>
+    <div class="stats"><div><b>${ok}</b><span>全对</span></div><div><b>${n-ok}</b><span>有错</span></div><div><b>${pct}%</b><span>${exam?'得分率':'正确率'}</span></div></div>
+    ${exam?`<button class="next" data-act="exam">再考一次<small>もう一度</small></button>`:
+      `<button class="next" data-act="practice" data-l="${S.lesson}" data-c="${S.cat}">再练一次<small>もう一度</small></button>
+       <button class="next indigo" data-act="cats" data-l="${S.lesson}">换一类题型<small>他の問題</small></button>`}
+    <button class="next ghost" data-act="home">回首页<small>戻る</small></button>
+    <h2 class="rvh">错题回顾</h2>${reviewHTML()}</div>`;
+  if(pct>0){firework(.2,.1,.9);firework(.8,.08,1.2);if(pct>=90)firework(.5,.05,1.5)}
+}
+
+/* ================= events ================= */
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled||busy)return;
+  const a=b.dataset.act;
+  if(a==='home')flip(home);
+  else if(a==='lessons')flip(lessons);
+  else if(a==='cats')flip(()=>cats(+b.dataset.l));
+  else if(a==='practice')noren(()=>{startPractice(+b.dataset.l,b.dataset.c);quiz()});
+  else if(a==='exam')toriiGate(()=>{startExam();quiz()});
+  else if(a==='pick')pick(b);
+  else if(a==='next'){
+    if(S.idx<S.items.length-1)flip(()=>{S.idx++;quiz()});
+    else noren(result);
+  }
+  else if(a==='back'){
+    const touched=S.items.some(it=>it.picks.some(x=>x!==null));
+    if(S.mode==='practice'||!touched||S.arm){const l=S.lesson,pr=S.mode==='practice';flip(()=>{if(pr)cats(l);else home()});}
+    else{S.arm=true;b.classList.add('arm');b.textContent='再点一次退出'}
+  }
+});
+home();
+}
+</script>
+</body>
+</html>
