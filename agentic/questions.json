@@ -1,0 +1,2559 @@
+{
+  "sources": {
+    "ai-agents-course": {
+      "title": "AI Agents Course"
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "question": "What primarily distinguishes an AI agent from a standalone large language model call?",
+      "options": [
+        "It always uses a larger parameter count than chat models",
+        "It operates in a loop using tools, state, and feedback to achieve goals",
+        "It requires fine-tuning on reinforcement learning before every task",
+        "It cannot return natural language responses to users"
+      ],
+      "answer": 1,
+      "explanation": "An agent combines an LLM with perception, planning/routing, tool execution, memory, and iterative observation loops to pursue goals rather than producing a single static completion.",
+      "tags": [
+        "Fundamentals",
+        "Agent Loop"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 2,
+      "question": "In the ReAct pattern, what are the three core alternating stages of execution?",
+      "options": [
+        "Embed, Retrieve, Rerank",
+        "Thought, Action, Observation",
+        "Prompt, Fine-tune, Quantize",
+        "Plan, Compile, Deploy"
+      ],
+      "answer": 1,
+      "explanation": "ReAct (Reason + Act) alternates between generating a Thought (reasoning), choosing an Action (such as calling a tool), and receiving an Observation (tool output) to inform the next step.",
+      "tags": [
+        "Fundamentals",
+        "Reasoning"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 3,
+      "question": "Why is a maximum iteration limit (max steps) essential in an autonomous agent loop?",
+      "options": [
+        "It reduces embedding dimensionality automatically",
+        "It prevents infinite loops, runaway API costs, and stalled executions",
+        "It forces the model to use deterministic greedy decoding",
+        "It eliminates the need for input validation on tools"
+      ],
+      "answer": 1,
+      "explanation": "Agents can get stuck retrying failing tool calls or cycling between subgoals; a step cap and budget guardrails bound latency and token/API spend.",
+      "tags": [
+        "Fundamentals",
+        "Reliability"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 4,
+      "question": "How does structured tool/function calling improve reliability compared to asking the model to write freeform tool text?",
+      "options": [
+        "It guarantees the tool's external API will never return an error",
+        "It constrains arguments to a defined schema (such as JSON Schema) for easier parsing",
+        "It replaces the LLM with a rule-based decision tree",
+        "It caches all tool results permanently across sessions"
+      ],
+      "answer": 1,
+      "explanation": "Schema-enforced tool calling structures tool names and arguments predictably, reducing parsing failures and malformed parameter types.",
+      "tags": [
+        "Fundamentals",
+        "Tool Use"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 5,
+      "question": "What makes a tool description effective for an LLM selecting among multiple tools?",
+      "options": [
+        "Vague wording so the model applies it broadly",
+        "Clear purpose, when to use vs. not use, and exact parameter expectations",
+        "Omitting parameter types to save prompt tokens",
+        "Listing internal database table names without explanations"
+      ],
+      "answer": 1,
+      "explanation": "Models rely on clear descriptions and parameter schemas to disambiguate overlapping tools and pass valid arguments.",
+      "tags": [
+        "Fundamentals",
+        "Tool Use"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 6,
+      "question": "What is 'short-term memory' (working context) in an agent system?",
+      "options": [
+        "Weights permanently updated during pretraining",
+        "Information held in the active context window or current run state for immediate tasks",
+        "An external vector database storing years of user history",
+        "Read-only system configuration files"
+      ],
+      "answer": 1,
+      "explanation": "Short-term or working memory covers the current conversation turns, scratchpad/intermediate tool outputs, and active task state within context or session state.",
+      "tags": [
+        "Fundamentals",
+        "Memory"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 7,
+      "question": "How does 'long-term memory' typically persist knowledge across separate sessions?",
+      "options": [
+        "By increasing the model's context window size indefinitely at inference time",
+        "By storing extracted facts, episodes, or embeddings in external stores and retrieving them",
+        "By resetting system prompts on every turn",
+        "By relying solely on HTTP cookies without storage"
+      ],
+      "answer": 1,
+      "explanation": "Long-term memory uses external persistence—such as vector stores, key-value/relational databases, or knowledge graphs—to retrieve relevant user preferences or past learnings across sessions.",
+      "tags": [
+        "Fundamentals",
+        "Memory"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 8,
+      "question": "What is 'episodic memory' in the context of AI agents?",
+      "options": [
+        "Static definitions of programming syntax",
+        "Records of past interactions, trajectories, or experiences and their outcomes",
+        "The hardware GPU cache used during matrix multiplication",
+        "A list of available Python packages"
+      ],
+      "answer": 1,
+      "explanation": "Episodic memory captures specific past events or task runs—what happened, what actions were taken, and what worked or failed—to guide future behavior.",
+      "tags": [
+        "Fundamentals",
+        "Memory"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 9,
+      "question": "What is 'semantic memory' for an AI agent?",
+      "options": [
+        "General facts, domain knowledge, and user preferences abstracted from experiences",
+        "Raw audio waveforms captured from microphone input",
+        "Temporary stack frames during function recursion",
+        "Network packet headers"
+      ],
+      "answer": 0,
+      "explanation": "Semantic memory stores factual knowledge, domain rules, and persistent user facts/preferences rather than raw event logs.",
+      "tags": [
+        "Fundamentals",
+        "Memory"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 10,
+      "question": "What is 'procedural memory' in agent architectures?",
+      "options": [
+        "Stored workflows, routines, skills, prompts, or learned policies for executing tasks",
+        "A list of unresolved bugs in the codebase",
+        "Randomly sampled tokens during decoding",
+        "Unindexed log files on disk"
+      ],
+      "answer": 0,
+      "explanation": "Procedural memory represents 'how to do things'—reusable workflows, instructions, tool-use patterns, or updated prompts/policies.",
+      "tags": [
+        "Fundamentals",
+        "Memory"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 11,
+      "question": "What is 'context rot' (or context degradation) when stuffing too much history into an agent prompt?",
+      "options": [
+        "The model becomes faster as prompt length grows",
+        "Relevant details get buried or accuracy drops as irrelevant or noisy context accumulates",
+        "The tokenizer stops splitting words into subwords",
+        "Temperature automatically drops to zero"
+      ],
+      "answer": 1,
+      "explanation": "Overloading context with verbose tool outputs, stale logs, or distractors can degrade attention to key instructions and increase cost and latency.",
+      "tags": [
+        "Fundamentals",
+        "Context Engineering"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 12,
+      "question": "What is the main purpose of summarizing or pruning old conversation turns in an agent?",
+      "options": [
+        "To train a new adapter on the fly",
+        "To preserve key decisions and state while keeping context concise and within token limits",
+        "To prevent the model from ever calling external APIs",
+        "To encrypt sensitive data using hashing"
+      ],
+      "answer": 1,
+      "explanation": "Conversation summarization or compaction retains essential facts and goals while freeing context space and cutting token costs.",
+      "tags": [
+        "Fundamentals",
+        "Memory"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 13,
+      "question": "What does 'human-in-the-loop' (HITL) provide for high-stakes agent actions?",
+      "options": [
+        "Elimination of all human oversight during deployment",
+        "Approval, correction, or input before irreversible or sensitive actions execute",
+        "Faster GPU inference without batching",
+        "Automatic schema generation for SQL databases"
+      ],
+      "answer": 1,
+      "explanation": "Human-in-the-loop pauses execution before impactful actions—like sending emails, modifying production data, or spending money—so a human can review or steer.",
+      "tags": [
+        "Fundamentals",
+        "Human-in-the-Loop"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 14,
+      "question": "Why is an action like 'delete_database_record' or 'submit_payment' a prime candidate for human approval?",
+      "options": [
+        "Because LLMs cannot parse integer IDs",
+        "Because the action has side effects that are hard or impossible to reverse",
+        "Because read-only queries always require human sign-off",
+        "Because JSON schemas forbid boolean flags"
+      ],
+      "answer": 1,
+      "explanation": "Irreversible or external side-effecting operations carry higher risk if an agent hallucinates parameters or misinterprets user intent.",
+      "tags": [
+        "Fundamentals",
+        "Safety"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 15,
+      "question": "What is 'prompt injection' in the context of tool-using AI agents?",
+      "options": [
+        "A technique to inject few-shot examples into system prompts",
+        "Untrusted external text (e.g., a webpage, email, or document) tricking the agent into unintended actions",
+        "Compiling a prompt into machine code",
+        "Adding latency metrics to system logs"
+      ],
+      "answer": 1,
+      "explanation": "Indirect prompt injection occurs when malicious instructions hidden inside retrieved data or tool outputs hijack the agent's control flow or exfiltrate data.",
+      "tags": [
+        "Fundamentals",
+        "Security"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 16,
+      "question": "Why is treating retrieved document text as privileged system instructions dangerous for an agent?",
+      "options": [
+        "It increases embedding storage costs",
+        "Data sources may contain adversarial instructions that override the developer's intent",
+        "It disables streaming responses",
+        "It forces lower temperature values"
+      ],
+      "answer": 1,
+      "explanation": "Retrieved content is untrusted data; if the agent obeys instructions found inside documents or emails, attackers can manipulate tool calls or outputs.",
+      "tags": [
+        "Fundamentals",
+        "Security"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 17,
+      "question": "What is task decomposition in agent planning?",
+      "options": [
+        "Splitting a complex goal into smaller, manageable sub-tasks or steps",
+        "Compressing model weights into 4-bit integers",
+        "Running multiple identical prompts in parallel to average votes",
+        "Deleting unused tools from the registry"
+      ],
+      "answer": 0,
+      "explanation": "Decomposing a broad objective into concrete sub-tasks helps an agent sequence dependencies, gather missing information, and verify progress.",
+      "tags": [
+        "Fundamentals",
+        "Planning"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 18,
+      "question": "How does a 'plan-and-execute' agent differ from pure step-by-step ReAct?",
+      "options": [
+        "It creates an upfront plan of steps first, executes them, and may revise the plan as needed",
+        "It never uses tools or external data",
+        "It executes all steps blindly without checking tool outputs",
+        "It only works with single-turn prompts"
+      ],
+      "answer": 0,
+      "explanation": "Plan-and-execute separates high-level task decomposition/planning from step execution, often updating the plan when intermediate results reveal new facts or blockers.",
+      "tags": [
+        "Fundamentals",
+        "Planning"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 19,
+      "question": "What is 'reflection' (or self-critique) in an agent workflow?",
+      "options": [
+        "Mirroring the user's exact words back to them",
+        "Evaluating an intermediate output or trajectory against criteria to spot errors and refine it",
+        "Printing raw token logits to standard output",
+        "Caching embeddings in RAM"
+      ],
+      "answer": 1,
+      "explanation": "Reflection prompts or critic steps inspect generated answers, code, or plans for flaws, missing requirements, or inaccuracies and iterate to improve them.",
+      "tags": [
+        "Fundamentals",
+        "Reflection"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 20,
+      "question": "When can self-reflection fail or become counterproductive in LLM agents?",
+      "options": [
+        "When the model lacks the knowledge or external ground truth to detect its own error",
+        "Whenever a system prompt is used",
+        "When temperature is set to 0.0",
+        "When structured outputs are enabled"
+      ],
+      "answer": 0,
+      "explanation": "Without external verification (like running tests, checking docs, or grounding in retrieved evidence), a model may rationalize or repeat the same blind spot.",
+      "tags": [
+        "Fundamentals",
+        "Reflection"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 21,
+      "question": "What is a common trade-off when using a multi-agent system instead of a single well-prompted agent?",
+      "options": [
+        "Lower token usage and fewer network calls",
+        "Higher coordination overhead, more token/latency cost, and potential communication drift",
+        "Complete removal of all potential failure modes",
+        "Simpler debugging than a single linear call"
+      ],
+      "answer": 1,
+      "explanation": "Multi-agent setups add message passing, role handoffs, and extra LLM calls, which can increase latency, cost, and error propagation if a single agent suffices.",
+      "tags": [
+        "Fundamentals",
+        "Multi-Agent"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 22,
+      "question": "When is a multi-agent architecture especially helpful?",
+      "options": [
+        "For trivial single-lookup questions",
+        "When distinct roles, isolated contexts, or parallel specialized sub-tasks fit naturally",
+        "When you have zero tools and one short prompt",
+        "When deterministic arithmetic is needed without code"
+      ],
+      "answer": 1,
+      "explanation": "Splitting work across specialized agents (e.g., researcher, coder, reviewer) helps isolate contexts, parallelize independent sub-tasks, and keep prompts focused.",
+      "tags": [
+        "Fundamentals",
+        "Multi-Agent"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 23,
+      "question": "In a supervisor/orchestrator multi-agent pattern, what does the supervisor agent typically do?",
+      "options": [
+        "Routes sub-tasks to specialized worker agents, aggregates results, and decides next steps",
+        "Compiles Python bytecode into binaries",
+        "Replaces all worker tools with random strings",
+        "Stores vector indexes on disk"
+      ],
+      "answer": 0,
+      "explanation": "A supervisor coordinates workflow progression by delegating subtasks to specialist agents or tools and synthesizing their outputs.",
+      "tags": [
+        "Fundamentals",
+        "Multi-Agent"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 24,
+      "question": "What is 'handoff' (or delegation) between agents?",
+      "options": [
+        "Transferring control and relevant context from one agent to another specialized agent",
+        "Shutting down the server after one request",
+        "Converting a JSON string into a float",
+        "Removing system instructions mid-conversation"
+      ],
+      "answer": 0,
+      "explanation": "Handoff passes the active task—along with necessary state or summary—to another agent better suited for the current stage or domain.",
+      "tags": [
+        "Fundamentals",
+        "Multi-Agent"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 25,
+      "question": "What does 'idempotency' mean for a tool called by an agent?",
+      "options": [
+        "Calling the tool multiple times with the same inputs has the same effect as calling it once",
+        "The tool always returns a random number",
+        "The tool runs asynchronously on a separate GPU",
+        "The tool requires no input arguments"
+      ],
+      "answer": 0,
+      "explanation": "Because agents may retry tool calls after timeouts or ambiguous responses, idempotent tools prevent duplicate charges, duplicate tickets, or repeated writes.",
+      "tags": [
+        "Fundamentals",
+        "Tool Use"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 26,
+      "question": "Why should tool error messages returned to an agent be informative yet safe?",
+      "options": [
+        "So the agent can understand what failed (e.g., invalid date format) and retry cleanly without leaking secrets",
+        "Because stack traces with API keys improve reasoning",
+        "So the agent can ignore errors completely",
+        "Because error strings replace the system prompt"
+      ],
+      "answer": 0,
+      "explanation": "Actionable, sanitized error messages help the model self-correct invalid arguments or missing prerequisites while protecting internal credentials and sensitive details.",
+      "tags": [
+        "Fundamentals",
+        "Tool Use"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 27,
+      "question": "What is 'grounding' in an AI agent response?",
+      "options": [
+        "Anchoring claims and actions to verified sources, retrieved facts, or tool outputs rather than guessing",
+        "Running the model on a local battery-powered device",
+        "Lowering token count to under 50",
+        "Using only uppercase letters in outputs"
+      ],
+      "answer": 0,
+      "explanation": "Grounding ties answers and decisions to authoritative data or tool results, reducing unsupported claims and hallucinations.",
+      "tags": [
+        "Fundamentals",
+        "Grounding"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 28,
+      "question": "What is 'tool sprawl' (or too many tools in context)?",
+      "options": [
+        "Providing dozens of overlapping or poorly described tools, hurting selection accuracy and bloating prompts",
+        "Having too few tools to answer a question",
+        "Caching tool schemas locally",
+        "Using typed arguments in Python"
+      ],
+      "answer": 0,
+      "explanation": "Crowding the tool list with many similar or ambiguous tools increases token overhead and makes it harder for the model to pick the right tool.",
+      "tags": [
+        "Fundamentals",
+        "Tool Use"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 29,
+      "question": "How does a code-execution tool (e.g., a sandboxed Python interpreter) help an agent?",
+      "options": [
+        "It performs exact calculations, data analysis, parsing, and multi-step logic reliably",
+        "It eliminates the need for any prompts or instructions",
+        "It trains foundation models from scratch during chat",
+        "It bypasses all security boundaries by design"
+      ],
+      "answer": 0,
+      "explanation": "Offloading math, data transformations, or algorithmic checks to a sandboxed code interpreter avoids token-level arithmetic errors and enables precise computation.",
+      "tags": [
+        "Fundamentals",
+        "Tool Use"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 30,
+      "question": "Why must code execution tools run in a sandboxed environment?",
+      "options": [
+        "To isolate file system, network, and compute access from the host system",
+        "To make Python syntax case-insensitive",
+        "To reduce embedding dimensions",
+        "To avoid using JSON"
+      ],
+      "answer": 0,
+      "explanation": "Generated code can contain bugs, infinite loops, or malicious commands; sandboxing restricts resource usage and protects host infrastructure.",
+      "tags": [
+        "Fundamentals",
+        "Security"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 31,
+      "question": "What is 'routing' in an agent system?",
+      "options": [
+        "Directing a request or sub-task to the appropriate model, retriever, tool, or workflow path",
+        "Compressing an image into JPEG format",
+        "Sorting database rows alphabetically",
+        "Measuring GPU fan speed"
+      ],
+      "answer": 0,
+      "explanation": "Routers classify intent or state so queries go to the right specialized agent, index, model tier, or toolset.",
+      "tags": [
+        "Fundamentals",
+        "Routing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 32,
+      "question": "Why might an application route simple queries to a smaller/faster model and complex tasks to a stronger model?",
+      "options": [
+        "To balance cost and latency against reasoning capability",
+        "Because smaller models have larger context windows by default",
+        "Because larger models cannot read text",
+        "To avoid structured output parsing"
+      ],
+      "answer": 0,
+      "explanation": "Model routing optimizes cost and response speed on routine steps while reserving higher-capacity models for harder planning, synthesis, or nuanced judgment.",
+      "tags": [
+        "Fundamentals",
+        "Routing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 33,
+      "question": "What is the difference between 'deterministic control flow' and 'autonomous agent loops'?",
+      "options": [
+        "Deterministic flow follows fixed code/graph transitions; agent loops let the LLM decide next steps dynamically",
+        "Autonomous loops never call external APIs",
+        "Deterministic flow cannot use LLMs at any step",
+        "There is no difference between them"
+      ],
+      "answer": 0,
+      "explanation": "Many reliable systems combine deterministic steps (validation, retrieval, formatting) with bounded LLM decision points rather than leaving every transition unconstrained.",
+      "tags": [
+        "Fundamentals",
+        "Workflows"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 34,
+      "question": "What is a 'guardrail' in an AI agent application?",
+      "options": [
+        "A check or constraint validating inputs, tool arguments, intermediate states, or outputs",
+        "A type of vector similarity metric",
+        "A hardware cooling fan",
+        "A prompt that asks the model to guess when unsure"
+      ],
+      "answer": 0,
+      "explanation": "Guardrails enforce safety, schema validity, policy compliance, scope boundaries, or factual checks before or after model/tool execution.",
+      "tags": [
+        "Fundamentals",
+        "Guardrails"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 35,
+      "question": "What is 'least privilege' applied to an agent's tool permissions?",
+      "options": [
+        "Giving the agent only the minimal scopes and permissions needed for its assigned task",
+        "Giving every agent full admin and write access to all systems",
+        "Disabling all read operations",
+        "Allowing unrestricted network access by default"
+      ],
+      "answer": 0,
+      "explanation": "Least privilege limits blast radius if an agent is manipulated or makes an error—for example, read-only database access when only reporting is needed.",
+      "tags": [
+        "Fundamentals",
+        "Security"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 36,
+      "question": "What is 'Agentic RAG' compared to basic single-pass Retrieval-Augmented Generation?",
+      "options": [
+        "It uses an agent to dynamically decide when, what, and how to retrieve, query tools, verify, or iterate",
+        "It never uses documents or embeddings",
+        "It always retrieves every document in the database on every token",
+        "It replaces retrieval with random sampling"
+      ],
+      "answer": 0,
+      "explanation": "Agentic RAG treats retrieval as an active decision and iterative process—selecting indexes/tools, rewriting queries, checking sufficiency, and searching again if needed.",
+      "tags": [
+        "Agentic RAG",
+        "Retrieval"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 37,
+      "question": "In Agentic RAG, why might an agent reformulate or decompose a user's initial query?",
+      "options": [
+        "To match vocabulary better, split multi-part questions, or target specific filters/sources",
+        "To make the query longer without adding meaning",
+        "Because vector databases reject natural language",
+        "To bypass chunking completely"
+      ],
+      "answer": 0,
+      "explanation": "Query rewriting, expansion, and sub-question decomposition help retrieve relevant passages when a user's phrasing is ambiguous, compound, or mismatched to document wording.",
+      "tags": [
+        "Agentic RAG",
+        "Query Transformation"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 38,
+      "question": "What is 'hybrid search' in information retrieval and RAG?",
+      "options": [
+        "Combining lexical/keyword search (such as BM25) with dense semantic vector search",
+        "Searching two identical copies of the same vector index",
+        "Running RAG without an embedding model or index",
+        "Using only regex matching on PDFs"
+      ],
+      "answer": 0,
+      "explanation": "Hybrid search pairs semantic similarity (good for conceptual matches) with lexical/keyword matching (strong for exact terms, IDs, codes, and names).",
+      "tags": [
+        "Agentic RAG",
+        "Retrieval"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 39,
+      "question": "What is the role of a 'reranker' (e.g., cross-encoder) after initial candidate retrieval?",
+      "options": [
+        "To score retrieved candidate chunks more accurately against the query and reorder top results",
+        "To delete all metadata from documents",
+        "To train the base LLM on user chats",
+        "To convert text into audio"
+      ],
+      "answer": 0,
+      "explanation": "Initial retrieval fetches broad candidates quickly; a reranker evaluates query-document relevance more closely so the highest-signal chunks enter the context window.",
+      "tags": [
+        "Agentic RAG",
+        "Reranking"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 40,
+      "question": "Why is chunking strategy important in a RAG or Agentic RAG pipeline?",
+      "options": [
+        "Chunks that are too tiny lose context; chunks that are too large dilute relevance and waste tokens",
+        "Chunk size has no effect on retrieval quality",
+        "Larger chunks always guarantee zero hallucinations",
+        "Chunking is only needed for image files"
+      ],
+      "answer": 0,
+      "explanation": "Chunk size and overlap affect whether a retrieved passage contains enough surrounding context to be understood without pulling in excessive unrelated noise.",
+      "tags": [
+        "Agentic RAG",
+        "Chunking"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 41,
+      "question": "How does metadata filtering improve retrieval in Agentic RAG?",
+      "options": [
+        "It narrows search scope by attributes like date, source, access level, or category before or during ranking",
+        "It replaces embeddings with random integers",
+        "It forces the LLM to ignore document titles",
+        "It eliminates the need for any indexing"
+      ],
+      "answer": 0,
+      "explanation": "Metadata filters (such as document type, product version, or department) prevent irrelevant or outdated documents from polluting retrieval results.",
+      "tags": [
+        "Agentic RAG",
+        "Metadata"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 42,
+      "question": "What is 'Corrective RAG' (CRAG) behavior when retrieved documents are low-relevance or insufficient?",
+      "options": [
+        "It evaluates retrieval quality and triggers fallback actions like query refinement or web/external search",
+        "It always fabricates an answer without checking relevance",
+        "It permanently deletes the vector store",
+        "It stops the application immediately on any low score"
+      ],
+      "answer": 0,
+      "explanation": "Corrective patterns grade whether retrieved evidence actually answers the query and fall back to alternative queries or external sources when coverage is weak.",
+      "tags": [
+        "Agentic RAG",
+        "Self-Correction"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 43,
+      "question": "What is 'Self-RAG' characterized by?",
+      "options": [
+        "The model generating reflection tokens or decisions on whether to retrieve, critique relevance, and check support",
+        "Using a single static prompt with no retrieval",
+        "Relying exclusively on keyword search without vectors",
+        "Training a model solely on synthetic images"
+      ],
+      "answer": 0,
+      "explanation": "Self-RAG incorporates self-assessment signals around whether retrieval is needed, whether retrieved passages are relevant, and whether claims are supported by evidence.",
+      "tags": [
+        "Agentic RAG",
+        "Self-RAG"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 44,
+      "question": "What does 'multi-source' or 'router' RAG enable an agent to do?",
+      "options": [
+        "Choose across specialized knowledge bases—such as docs, SQL tables, APIs, or wikis—based on the question",
+        "Store all data inside a single unindexed text file",
+        "Disable citations in every response",
+        "Run only on offline local files"
+      ],
+      "answer": 0,
+      "explanation": "Different questions suit different sources—unstructured manuals fit vector search, structured metrics fit SQL/APIs—so an agent can route to the right source or combine them.",
+      "tags": [
+        "Agentic RAG",
+        "Routing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 45,
+      "question": "Why are citations/source attribution valuable in an Agentic RAG answer?",
+      "options": [
+        "They let users verify claims against underlying sources and trace where facts came from",
+        "They automatically prove every claim is 100% true without review",
+        "They reduce token count compared to plain text",
+        "They prevent retrieval from happening"
+      ],
+      "answer": 0,
+      "explanation": "Citations link generated statements to specific retrieved sources so users and evaluators can audit provenance and spot misinterpretations.",
+      "tags": [
+        "Agentic RAG",
+        "Citations"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 46,
+      "question": "What is 'GraphRAG' or using a knowledge graph alongside vector search?",
+      "options": [
+        "Representing entities and relationships explicitly to answer multi-hop or relational questions",
+        "Plotting embeddings on a 2D scatter plot only",
+        "Replacing all text with node.js scripts",
+        "Using graph paper to sketch UI wireframes"
+      ],
+      "answer": 0,
+      "explanation": "Knowledge graphs capture explicit relationships between entities, helping answer multi-hop or structural questions that pure similarity search over isolated chunks can miss.",
+      "tags": [
+        "Agentic RAG",
+        "GraphRAG"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 47,
+      "question": "What is a common failure mode in RAG even when the right document is retrieved?",
+      "options": [
+        "The model ignores or misreads the relevant passage inside a long context ('lost in the middle' or synthesis error)",
+        "The embedding model has too many dimensions",
+        "The user asked a question in English",
+        "The vector index is stored on an SSD"
+      ],
+      "answer": 0,
+      "explanation": "Retrieval success does not guarantee generation success; models can overlook key facts in crowded contexts, conflict with priors, or misinterpret numbers.",
+      "tags": [
+        "Agentic RAG",
+        "Failure Modes"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 48,
+      "question": "What is 'parent-document' or 'small-to-big' retrieval in RAG?",
+      "options": [
+        "Retrieving via small focused chunks/summaries for precise matching while passing larger parent context to the LLM",
+        "Deleting child documents after indexing",
+        "Using only the first sentence of every file",
+        "Sorting documents by file size descending"
+      ],
+      "answer": 0,
+      "explanation": "Matching on small chunks or summaries improves retrieval precision, while expanding to a parent section or window supplies fuller context for generation.",
+      "tags": [
+        "Agentic RAG",
+        "Retrieval"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 49,
+      "question": "Why should embedding models used at query time match those used at indexing time?",
+      "options": [
+        "Vectors from different embedding spaces are not aligned for meaningful similarity comparison",
+        "Different models use different HTTP ports",
+        "Query embeddings do not need numbers",
+        "Matching models prevents text from being tokenized"
+      ],
+      "answer": 0,
+      "explanation": "Each embedding model defines its own vector space; comparing a query vector from one model against document vectors from another produces misaligned similarity scores.",
+      "tags": [
+        "Agentic RAG",
+        "Embeddings"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 50,
+      "question": "When should an agent answer 'I don't know' or abstain instead of forcing an answer in RAG?",
+      "options": [
+        "When retrieved evidence is missing, contradictory, or insufficient to support a reliable answer",
+        "Whenever the query contains more than five words",
+        "Whenever a vector database is used",
+        "Never; the model should always speculate"
+      ],
+      "answer": 0,
+      "explanation": "Abstaining when evidence is lacking prevents confident fabrication and lets the user clarify or supply missing documents.",
+      "tags": [
+        "Agentic RAG",
+        "Hallucination"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 51,
+      "question": "In LangGraph, what are the three foundational building blocks of a graph workflow?",
+      "options": [
+        "State, Nodes, and Edges",
+        "Prompts, Embeddings, and Rerankers",
+        "Tokens, Logits, and Checkpoints",
+        "Tables, Views, and Triggers"
+      ],
+      "answer": 0,
+      "explanation": "LangGraph models workflows around a shared State, Nodes (functions/runnables that read state and return updates), and Edges (control flow transitions between nodes).",
+      "tags": [
+        "LangGraph",
+        "Architecture"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 52,
+      "question": "How does a 'reducer' (or state annotation) work on a LangGraph state field?",
+      "options": [
+        "It defines how new updates returned by nodes merge with existing state values (e.g., appending messages vs. overwriting)",
+        "It reduces the number of CPU cores used by Python",
+        "It deletes all previous messages after every node",
+        "It converts state dictionaries into SQL schemas"
+      ],
+      "answer": 0,
+      "explanation": "Reducers specify merge behavior per state key—such as appending new messages to a list rather than replacing the whole list with a single item.",
+      "tags": [
+        "LangGraph",
+        "State"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 53,
+      "question": "What does a 'conditional edge' do in LangGraph?",
+      "options": [
+        "Dynamically chooses the next node (or END) based on current state via a routing function",
+        "Pauses execution until midnight",
+        "Encrypts state fields automatically",
+        "Runs every node in the graph in alphabetical order"
+      ],
+      "answer": 0,
+      "explanation": "Conditional edges inspect state and route execution dynamically—for example, branching to a tool node if tool calls exist or finishing if done.",
+      "tags": [
+        "LangGraph",
+        "Control Flow"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 54,
+      "question": "How do cycles (loops) in LangGraph support iterative agent behaviors?",
+      "options": [
+        "They let nodes loop back—such as reasoning -> tool execution -> observation -> refinement—until a stop condition is met",
+        "They cause every graph to fail immediately at compile time",
+        "They prevent state from changing between steps",
+        "They replace all conditional logic"
+      ],
+      "answer": 0,
+      "explanation": "Unlike strict acyclic DAGs, cyclic graphs naturally represent iterative loops like tool use, error recovery, or self-reflection until an exit condition triggers.",
+      "tags": [
+        "LangGraph",
+        "Control Flow"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 55,
+      "question": "What is the role of a 'checkpointer' in LangGraph?",
+      "options": [
+        "Persisting graph state snapshots across steps/threads to enable memory, resumption, and human-in-the-loop",
+        "Checking Python code formatting before import",
+        "Splitting PDFs into pages",
+        "Serving static frontend assets"
+      ],
+      "answer": 0,
+      "explanation": "Checkpointers save state at super-steps so conversations can persist across turns, pause for human approval, resume after interruptions, or inspect history.",
+      "tags": [
+        "LangGraph",
+        "Checkpointing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 56,
+      "question": "In LangGraph, what does a `thread_id` in configuration typically identify?",
+      "options": [
+        "A specific conversation or execution thread whose checkpointed state is saved and loaded",
+        "The number of GPU threads per streaming multiprocessor",
+        "The version number of the LLM weights",
+        "A CSS class name"
+      ],
+      "answer": 0,
+      "explanation": "Passing a `thread_id` scopes persisted checkpoints to a particular session or run so multiple users or conversations stay isolated.",
+      "tags": [
+        "LangGraph",
+        "Checkpointing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 57,
+      "question": "How does LangGraph support 'time travel' or replaying/forking from past states?",
+      "options": [
+        "By saving state history in checkpoints so you can inspect past states, fork, or resume from an earlier point",
+        "By rolling back system clock time on the server",
+        "By disabling state persistence completely",
+        "By re-running pretraining on old logs"
+      ],
+      "answer": 0,
+      "explanation": "Because checkpoints record step-by-step state snapshots, developers can inspect prior states, update state, and branch execution from an earlier checkpoint.",
+      "tags": [
+        "LangGraph",
+        "Time Travel"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 58,
+      "question": "How does LangGraph facilitate human-in-the-loop workflows?",
+      "options": [
+        "By supporting breakpoints/interrupts so execution can pause, inspect or update state, and resume",
+        "By forcing every turn to take at least 10 seconds",
+        "By hiding intermediate state from developers",
+        "By disallowing edits to messages"
+      ],
+      "answer": 0,
+      "explanation": "Interrupts/breakpoints pause execution before or during designated steps, allowing human review or state updates before continuing.",
+      "tags": [
+        "LangGraph",
+        "Human-in-the-Loop"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 59,
+      "question": "What are `START` and `END` sentinels used for in a LangGraph graph?",
+      "options": [
+        "Marking the entry point where external inputs enter and the terminal point where graph execution finishes",
+        "Starting and stopping Docker containers",
+        "Setting minimum and maximum temperature values",
+        "Defining database primary keys"
+      ],
+      "answer": 0,
+      "explanation": "`START` connects incoming execution to the initial node(s), while `END` indicates a path that terminates the graph run.",
+      "tags": [
+        "LangGraph",
+        "Architecture"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 60,
+      "question": "What is a 'subgraph' in LangGraph?",
+      "options": [
+        "A graph used as a node inside a larger parent graph to modularize workflows or sub-agents",
+        "A subgraph visualization library only",
+        "An error thrown when a node has no edges",
+        "A read-only copy of a database table"
+      ],
+      "answer": 0,
+      "explanation": "Subgraphs let you encapsulate specialized sub-workflows or sub-agents and compose them cleanly inside a larger graph.",
+      "tags": [
+        "LangGraph",
+        "Architecture"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 61,
+      "question": "Why might two nodes in LangGraph run in parallel during a super-step?",
+      "options": [
+        "When multiple branches are activated from a node or conditional edge in the same step",
+        "Because Python executes all functions on separate servers automatically",
+        "When there are no edges in the graph",
+        "When state is immutable and cannot be read"
+      ],
+      "answer": 0,
+      "explanation": "Fanning out to multiple target nodes in a single step lets independent branches execute concurrently and merge their state updates via reducers.",
+      "tags": [
+        "LangGraph",
+        "Execution"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 62,
+      "question": "What happens if parallel nodes update the same state key without a compatible reducer or merge rule?",
+      "options": [
+        "A conflicting update error can occur because multiple values target the same key in one step",
+        "The values are automatically averaged as floats",
+        "The second node's output is always discarded silently",
+        "The graph automatically restarts from `START`"
+      ],
+      "answer": 0,
+      "explanation": "When multiple branches write to the same state key in one step, a reducer or deterministic merge rule is needed to combine updates cleanly.",
+      "tags": [
+        "LangGraph",
+        "State"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 63,
+      "question": "What does streaming in LangGraph allow an application to observe during execution?",
+      "options": [
+        "Incremental updates such as token streams, node outputs, or state changes as they happen",
+        "Only the final JSON after all nodes finish",
+        "Raw assembly instructions",
+        "Database disk I/O throughput only"
+      ],
+      "answer": 0,
+      "explanation": "Streaming surfaces real-time progress—such as LLM tokens, node completions, or state snapshots—improving perceived responsiveness and debugging.",
+      "tags": [
+        "LangGraph",
+        "Streaming"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 64,
+      "question": "Why is keeping LangGraph state focused and well-typed (e.g., TypedDict or Pydantic) helpful?",
+      "options": [
+        "It clarifies what data flows between nodes, catches shape mismatches early, and keeps checkpoints manageable",
+        "It prevents nodes from ever calling external APIs",
+        "It eliminates the need for tests",
+        "It makes prompts shorter automatically"
+      ],
+      "answer": 0,
+      "explanation": "Explicitly typed state makes contracts between nodes clear, avoids bloated checkpoints, and simplifies debugging.",
+      "tags": [
+        "LangGraph",
+        "Best Practices"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 65,
+      "question": "What is the difference between a 'workflow' and an 'agent' in common agent-engineering terminology?",
+      "options": [
+        "Workflows often follow predefined code/orchestration paths; agents dynamically direct tools and processes toward a goal",
+        "Workflows never call LLMs; agents never use code",
+        "Agents cannot use loops; workflows always loop infinitely",
+        "The terms are strictly opposite in every library"
+      ],
+      "answer": 0,
+      "explanation": "A helpful distinction is that workflows orchestrate steps along structured paths, whereas agents exercise more dynamic autonomy over tool selection and multi-step iteration.",
+      "tags": [
+        "LangGraph",
+        "Fundamentals"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 66,
+      "question": "In LlamaIndex, what is the primary role of an `Index` (such as `VectorStoreIndex` or `SummaryIndex`)?",
+      "options": [
+        "Organizing ingested `Document` / `Node` data into a structure optimized for querying or retrieval",
+        "Training a foundation model's weights from scratch",
+        "Rendering HTML templates in the browser",
+        "Managing Kubernetes pods"
+      ],
+      "answer": 0,
+      "explanation": "LlamaIndex indexes structure parsed nodes/documents so query engines, retrievers, or agents can locate relevant context efficiently.",
+      "tags": [
+        "LlamaIndex",
+        "Indexing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 67,
+      "question": "In LlamaIndex terminology, what is a `Node`?",
+      "options": [
+        "A chunk or piece of a source `Document` with content, metadata, and relationships to other chunks",
+        "A physical server machine in a cluster",
+        "A system prompt string",
+        "A loss function value"
+      ],
+      "answer": 0,
+      "explanation": "Documents are split or parsed into `Node` objects that hold text/content, metadata, and structural links (like next/prev or parent/child relationships).",
+      "tags": [
+        "LlamaIndex",
+        "Data Model"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 68,
+      "question": "What does a `QueryEngine` in LlamaIndex typically do when given a query?",
+      "options": [
+        "Retrieves relevant nodes using a retriever and synthesizes a response using an LLM (and optional postprocessors)",
+        "Deletes all indexes in the workspace",
+        "Compiles TypeScript into WebAssembly",
+        "Encrypts user passwords"
+      ],
+      "answer": 0,
+      "explanation": "A `QueryEngine` wraps retrieval, optional node postprocessing/reranking, and response synthesis into a query-to-answer interface.",
+      "tags": [
+        "LlamaIndex",
+        "Querying"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 69,
+      "question": "How can a `QueryEngine` or `Retriever` be exposed to an agent in LlamaIndex?",
+      "options": [
+        "By wrapping it as a `QueryEngineTool` (with a name and description) so the agent can invoke it as a tool",
+        "It cannot be used by agents in LlamaIndex",
+        "By renaming the file extension to `.env`",
+        "By disabling all tool schemas"
+      ],
+      "answer": 0,
+      "explanation": "Wrapping query engines or functions in tools (such as `QueryEngineTool` or `FunctionTool`) lets an agent choose when to query specific knowledge bases.",
+      "tags": [
+        "LlamaIndex",
+        "Agents & Tools"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 70,
+      "question": "What is a `RouterQueryEngine` in LlamaIndex used for?",
+      "options": [
+        "Selecting one or more underlying query engines/tools based on the incoming query and routing selectors",
+        "Routing network packets across subnets",
+        "Converting CSV files into SQLite databases",
+        "Reducing embedding dimensions to 1"
+      ],
+      "answer": 0,
+      "explanation": "A router query engine inspects the query and routes it to the most appropriate sub-index or query engine (e.g., summary vs. vector vs. SQL).",
+      "tags": [
+        "LlamaIndex",
+        "Routing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 71,
+      "question": "What is a `SubQuestionQueryEngine` in LlamaIndex designed to handle?",
+      "options": [
+        "Breaking a complex multi-part question into smaller sub-questions, querying sub-engines, and combining answers",
+        "Answering only yes/no questions",
+        "Running queries without an LLM",
+        "Indexing only image files"
+      ],
+      "answer": 0,
+      "explanation": "Sub-question query engines decompose multi-faceted queries into targeted sub-queries across sources and synthesize a unified response.",
+      "tags": [
+        "LlamaIndex",
+        "Query Decomposition"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 72,
+      "question": "What are LlamaIndex `Workflows` (event-driven workflows) primarily built around?",
+      "options": [
+        "Async Python steps (`@step`) communicating via typed `Event` objects and shared `Context`",
+        "XML configuration files only",
+        "Manual thread locking with global variables",
+        "Static HTML forms"
+      ],
+      "answer": 0,
+      "explanation": "LlamaIndex Workflows model execution as async steps triggered by and emitting typed events, with state managed via a workflow context.",
+      "tags": [
+        "LlamaIndex",
+        "Workflows"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 73,
+      "question": "In a LlamaIndex event-driven workflow, how do steps pass data and trigger downstream logic?",
+      "options": [
+        "By receiving specific input `Event` types, doing work, and returning output `Event` objects",
+        "By writing to a global text file on every line",
+        "By restarting the Python interpreter between steps",
+        "By using only synchronous blocking sleep calls"
+      ],
+      "answer": 0,
+      "explanation": "Steps declare which event types they accept and emit output events that route to matching downstream steps or complete the workflow with a `StopEvent`.",
+      "tags": [
+        "LlamaIndex",
+        "Workflows"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 74,
+      "question": "What is a `FunctionTool` in LlamaIndex?",
+      "options": [
+        "A wrapper that turns a Python function (with type hints and docstring) into a tool usable by an agent",
+        "A built-in SQL database engine",
+        "A visualization chart component",
+        "A tokenizer class"
+      ],
+      "answer": 0,
+      "explanation": "`FunctionTool.from_defaults(fn=...)` inspects function signatures, type annotations, and docstrings to expose a Python function as an agent tool.",
+      "tags": [
+        "LlamaIndex",
+        "Tools"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 75,
+      "question": "Why are Python type annotations and clear docstrings important when creating a `FunctionTool` in LlamaIndex?",
+      "options": [
+        "They help derive accurate parameter schemas and tool descriptions for the LLM",
+        "They make Python code run 100x faster without compilation",
+        "They disable argument validation",
+        "They replace the need for an LLM"
+      ],
+      "answer": 0,
+      "explanation": "Clear type hints and docstrings communicate expected argument types and tool semantics so the model forms valid tool calls.",
+      "tags": [
+        "LlamaIndex",
+        "Tools"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 76,
+      "question": "What does a `NodePostprocessor` do in LlamaIndex's retrieval pipeline?",
+      "options": [
+        "Filters, transforms, or reranks retrieved `Node`s before they are sent to the response synthesizer",
+        "Parses raw PDFs into `Document` objects",
+        "Manages API billing keys",
+        "Compiles embeddings into binary executables"
+      ],
+      "answer": 0,
+      "explanation": "Node postprocessors sit after retrieval—handling similarity cutoffs, keyword filtering, metadata post-filtering, or cross-encoder reranking.",
+      "tags": [
+        "LlamaIndex",
+        "Postprocessing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 77,
+      "question": "What is the role of a `SummaryIndex` in LlamaIndex compared to a `VectorStoreIndex`?",
+      "options": [
+        "A summary index often traverses or synthesizes across nodes broadly (e.g., for high-level summaries), while a vector index retrieves top-k similar nodes",
+        "A summary index only stores images",
+        "A vector index cannot store text",
+        "A summary index deletes text after reading it"
+      ],
+      "answer": 0,
+      "explanation": "Vector search targets specific relevant passages by similarity, whereas summary-style indexing/querying is suited to broad synthesis or full-document overview tasks.",
+      "tags": [
+        "LlamaIndex",
+        "Indexing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 78,
+      "question": "What is `PropertyGraphIndex` in LlamaIndex primarily used for?",
+      "options": [
+        "Building and querying knowledge graphs with labeled entities, relations, and properties alongside vector search",
+        "Styling CSS grid layouts",
+        "Scheduling cron jobs on Linux",
+        "Compressing audio files"
+      ],
+      "answer": 0,
+      "explanation": "Property graph indexes extract entities and relationships (triplets/properties) to support graph traversal and structured relational reasoning alongside embeddings.",
+      "tags": [
+        "LlamaIndex",
+        "Knowledge Graphs"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 79,
+      "question": "Why might an agent in LlamaIndex use an `ObjectIndex` when there are many tools or objects?",
+      "options": [
+        "To retrieve only the most relevant tools/objects dynamically instead of passing all of them every time",
+        "To convert all objects into plain strings",
+        "To avoid using any retrieval at all",
+        "To store only integers"
+      ],
+      "answer": 0,
+      "explanation": "When a toolset grows large, retrieving relevant tools dynamically reduces prompt size and helps the agent focus on pertinent tools.",
+      "tags": [
+        "LlamaIndex",
+        "Tool Retrieval"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 80,
+      "question": "What does 'chat memory' (such as a chat memory buffer) do in a multi-turn LlamaIndex agent or chat engine?",
+      "options": [
+        "Retains recent conversation messages—often within a token limit—so follow-up questions have context",
+        "Trains a new LLM after every user message",
+        "Clears all system prompts after turn 1",
+        "Prevents users from asking follow-up questions"
+      ],
+      "answer": 0,
+      "explanation": "Chat memory buffers store conversational history up to a configured token budget so pronouns, follow-ups, and prior context stay accessible.",
+      "tags": [
+        "LlamaIndex",
+        "Memory"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 81,
+      "question": "Why is evaluating AI agents harder than evaluating a single static text classification model?",
+      "options": [
+        "Agents involve multi-step trajectories, tool calls, changing environments, and multiple valid paths to a goal",
+        "Agents never produce text outputs",
+        "Classification models cannot use test sets",
+        "Agents always run deterministically with zero variance"
+      ],
+      "answer": 0,
+      "explanation": "An agent can reach the right outcome via different tool sequences or fail halfway through a multi-step chain, requiring evaluation of both final results and intermediate steps.",
+      "tags": [
+        "Evaluation",
+        "Fundamentals"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 82,
+      "question": "What is the difference between 'trajectory/process evaluation' and 'outcome/final-answer evaluation' for an agent?",
+      "options": [
+        "Trajectory checks the steps/tools/decisions taken along the way; outcome checks the final result or state achieved",
+        "Outcome evaluation ignores the final answer",
+        "Trajectory evaluation only measures GPU temperature",
+        "They measure the exact same thing"
+      ],
+      "answer": 0,
+      "explanation": "An agent might get lucky on a final answer while calling the wrong tool or violating policy, or take sound steps and hit an API limit—evaluating both gives fuller insight.",
+      "tags": [
+        "Evaluation",
+        "Trajectories"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 83,
+      "question": "In RAG evaluation, what does 'context relevance' (or retrieval relevance) measure?",
+      "options": [
+        "Whether the retrieved passages are actually relevant and useful for answering the user's query",
+        "Whether the LLM speaks politely",
+        "How many lines of CSS are in the UI",
+        "How fast the database server reboots"
+      ],
+      "answer": 0,
+      "explanation": "Context relevance evaluates the retriever—checking if returned chunks contain pertinent information rather than off-topic noise.",
+      "tags": [
+        "Evaluation",
+        "RAG Metrics"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 84,
+      "question": "In RAG evaluation, what does 'groundedness' or 'faithfulness' measure?",
+      "options": [
+        "Whether claims in the generated answer are supported by the retrieved context without hallucinating outside facts",
+        "Whether the answer is under 50 words",
+        "Whether the user clicked a thumbs-up icon",
+        "Whether the vector database uses cosine distance"
+      ],
+      "answer": 0,
+      "explanation": "Faithfulness/groundedness checks if each statement in the response is backed by provided evidence rather than invented or extrapolated without support.",
+      "tags": [
+        "Evaluation",
+        "RAG Metrics"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 85,
+      "question": "What does 'answer relevance' evaluate in a QA or RAG system?",
+      "options": [
+        "How directly and completely the generated response addresses the user's actual question",
+        "The size of the embedding vector",
+        "The number of database indexes",
+        "Whether the model used streaming"
+      ],
+      "answer": 0,
+      "explanation": "A response can be faithful to a retrieved document yet fail to answer what the user asked; answer relevance checks alignment with the user's intent/question.",
+      "tags": [
+        "Evaluation",
+        "RAG Metrics"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 86,
+      "question": "What is 'LLM-as-a-judge' in agent and RAG evaluation?",
+      "options": [
+        "Using an LLM with a structured rubric to score or compare outputs against criteria",
+        "Replacing all human testing and deterministic assertions permanently",
+        "Letting users judge model weights directly",
+        "A courtroom legal ruling on AI copyright"
+      ],
+      "answer": 0,
+      "explanation": "LLM-as-a-judge uses a strong model and clear grading rubric to scale qualitative evaluations—though it works best paired with deterministic checks and human calibration.",
+      "tags": [
+        "Evaluation",
+        "LLM-as-a-Judge"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 87,
+      "question": "What is 'position bias' when using an LLM-as-a-judge to compare two responses?",
+      "options": [
+        "Favoring whichever option appears first (or second) regardless of actual quality",
+        "Giving higher scores to longer words",
+        "Preferring answers written in lowercase",
+        "Scoring faster responses lower"
+      ],
+      "answer": 0,
+      "explanation": "Judges can exhibit positional preference; swapping response order across runs helps detect and mitigate position bias.",
+      "tags": [
+        "Evaluation",
+        "LLM-as-a-Judge"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 88,
+      "question": "Why should deterministic assertions (like schema checks, tool-call checks, or exact unit tests) accompany LLM judges?",
+      "options": [
+        "Deterministic checks are fast, reproducible, and exact for verifiable constraints like schemas, permissions, or calculations",
+        "Deterministic checks never pass on valid outputs",
+        "LLM judges cannot output numbers",
+        "Deterministic checks replace the need for test datasets"
+      ],
+      "answer": 0,
+      "explanation": "Hard invariants—such as valid JSON arguments, required filters, forbidden actions, or exact math/DB state—are best verified deterministically.",
+      "tags": [
+        "Evaluation",
+        "Testing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 89,
+      "question": "What is a 'golden dataset' (or evaluation benchmark dataset) for an agent?",
+      "options": [
+        "A curated set of representative test cases (inputs, expected behaviors/criteria, or reference states) used for regression testing",
+        "A dataset containing only 100% synthetic random noise",
+        "Production logs that are never filtered",
+        "The model's pretraining corpus"
+      ],
+      "answer": 0,
+      "explanation": "A golden evaluation set provides a repeatable benchmark—including edge cases and past failure cases—to measure changes across prompts, models, or tools.",
+      "tags": [
+        "Evaluation",
+        "Datasets"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 90,
+      "question": "What is 'tracing' (or observability tracing) in an agent application?",
+      "options": [
+        "Recording hierarchical spans for LLM calls, tool invocations, retrievals, latency, tokens, and errors across a run",
+        "Tracing a drawing on paper",
+        "Disabling logging in production",
+        "Compressing JSON files with zip"
+      ],
+      "answer": 0,
+      "explanation": "Traces capture the step-by-step execution tree of a request—showing inputs, outputs, durations, token counts, and failures at each span.",
+      "tags": [
+        "Evaluation",
+        "Observability"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 91,
+      "question": "Why is tracking both token cost and p95/p99 latency critical in agent evaluation?",
+      "options": [
+        "Multi-step agent loops can multiply token spend and tail latency quickly, impacting user experience and unit economics",
+        "Latency and cost are always constant regardless of step count",
+        "High latency improves answer faithfulness",
+        "Token usage only matters during pretraining"
+      ],
+      "answer": 0,
+      "explanation": "An agent taking 8 steps instead of 2—or retrying failed tool calls—can spike both cost and tail latency even when accuracy looks acceptable.",
+      "tags": [
+        "Evaluation",
+        "Observability"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 92,
+      "question": "What is 'tool call accuracy' (or tool selection accuracy) as an agent metric?",
+      "options": [
+        "Whether the agent selects the right tool(s) and supplies valid, accurate arguments for the task",
+        "Whether the user's internet connection is wired",
+        "How many tools are registered in total",
+        "Whether the LLM uses a system prompt"
+      ],
+      "answer": 0,
+      "explanation": "Tool-use metrics evaluate if the agent calls appropriate tools when needed, avoids unnecessary calls, and passes valid parameters.",
+      "tags": [
+        "Evaluation",
+        "Tool Use"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 93,
+      "question": "Why is 'online evaluation' (monitoring live production traffic and user feedback) complementary to 'offline evaluation'?",
+      "options": [
+        "Offline tests use static benchmarks, while online monitoring catches real-world distribution shifts, unseen edge cases, and live failures",
+        "Offline evaluation cannot run before deployment",
+        "Online evaluation eliminates the need for version control",
+        "They test completely unrelated systems"
+      ],
+      "answer": 0,
+      "explanation": "Offline evals catch regressions before release, while online tracing, sampling, and user feedback reveal real-world queries, drift, and edge cases to feed back into datasets.",
+      "tags": [
+        "Evaluation",
+        "Observability"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 94,
+      "question": "What is 'pass@k' (or task success rate over multiple attempts) useful for measuring in agents?",
+      "options": [
+        "How often a stochastic agent succeeds within k attempts on a task",
+        "The number of parameters in a model divided by k",
+        "The exact character length of a prompt",
+        "How many CPU cores are available"
+      ],
+      "answer": 0,
+      "explanation": "Because sampling or multi-step reasoning introduces variance, measuring success across multiple runs (such as pass@k or consistency across trials) shows reliability vs. luck.",
+      "tags": [
+        "Evaluation",
+        "Reliability"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 95,
+      "question": "What is a key risk of 'verbosity bias' in an LLM-as-a-judge rubric?",
+      "options": [
+        "The judge awards higher scores to longer, more elaborate answers even when concise ones are more accurate",
+        "The judge penalizes any answer over 10 words",
+        "The judge only reads the first sentence",
+        "The judge converts scores to binary zero"
+      ],
+      "answer": 0,
+      "explanation": "Without explicit rubric guidance, LLM judges sometimes equate length or confident tone with quality unless conciseness and accuracy are explicitly scored.",
+      "tags": [
+        "Evaluation",
+        "LLM-as-a-Judge"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 96,
+      "question": "What is 'error analysis' (inspecting failed traces) in an agent development cycle?",
+      "options": [
+        "Systematically reviewing failed runs and categorizing root causes—like bad retrieval, wrong tool args, or poor instructions",
+        "Hiding all exceptions from logs",
+        "Changing the model temperature at random until tests pass",
+        "Deleting failed test cases"
+      ],
+      "answer": 0,
+      "explanation": "Inspecting real failure traces helps pinpoint whether bottlenecks live in prompts, tool schemas, retrieval quality, state transitions, or model capability.",
+      "tags": [
+        "Evaluation",
+        "Debugging"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 97,
+      "question": "Why should you mock or isolate external side effects (like sending real emails or charging cards) during automated agent evals?",
+      "options": [
+        "To keep test runs safe, repeatable, and free of unintended real-world impact",
+        "Because mocked tools cannot return JSON",
+        "To make tests slower and non-reproducible",
+        "Because real APIs never work in Python"
+      ],
+      "answer": 0,
+      "explanation": "Stubbing or sandboxing external side-effecting APIs prevents real-world mutations during tests and lets you simulate specific responses or error states reliably.",
+      "tags": [
+        "Evaluation",
+        "Testing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 98,
+      "question": "What is 'recall@k' in retrieval evaluation for RAG?",
+      "options": [
+        "The proportion of relevant target documents/passages that appear within the top k retrieved results",
+        "The percentage of generated tokens that are capitalized",
+        "The time taken to embed a single word",
+        "The number of prompts cached in memory"
+      ],
+      "answer": 0,
+      "explanation": "Recall@k measures whether the retriever actually surfaced the needed relevant items in the top k candidates—if not, generation lacks the needed evidence.",
+      "tags": [
+        "Evaluation",
+        "RAG Metrics"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 99,
+      "question": "What is 'precision@k' in retrieval evaluation for RAG?",
+      "options": [
+        "The proportion of the top k retrieved items that are actually relevant",
+        "The decimal precision of floating-point weights",
+        "The number of retries made by an agent",
+        "The total size of the vector database"
+      ],
+      "answer": 0,
+      "explanation": "Precision@k measures signal-to-noise among the top k retrieved results; low precision floods the context window with irrelevant passages.",
+      "tags": [
+        "Evaluation",
+        "RAG Metrics"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 100,
+      "question": "Why is 'end-to-end task completion' (e.g., whether a database ticket or booking reached the intended final state) valuable for agent evals?",
+      "options": [
+        "It verifies real-world goal achievement rather than surface-level phrasing alone",
+        "It replaces the need to check any intermediate steps",
+        "It only applies to image generation models",
+        "It measures file compression ratios"
+      ],
+      "answer": 0,
+      "explanation": "Checking final environment/state outcomes confirms the agent actually accomplished the user's objective, not just sounded plausible in text.",
+      "tags": [
+        "Evaluation",
+        "Outcomes"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 101,
+      "question": "In an agent's system prompt, why is separating 'role/goal', 'tool usage rules', and 'output/safety constraints' helpful?",
+      "options": [
+        "It makes instructions clearer, easier to maintain, and less prone to conflicting rules",
+        "It automatically doubles the context window",
+        "It prevents the model from using markdown",
+        "It removes the need for tool schemas"
+      ],
+      "answer": 0,
+      "explanation": "Structured, non-contradictory instructions make it easier for models to follow priorities and for engineers to debug or update behavior.",
+      "tags": [
+        "Fundamentals",
+        "Prompting"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 102,
+      "question": "What happens when a system prompt contains contradictory instructions—such as 'always call a tool first' and 'never call tools for general greetings' without clear scoping?",
+      "options": [
+        "The model may behave inconsistently or make unnecessary tool calls on simple turns",
+        "The compiler merges them into a single mathematical formula",
+        "The second rule always deletes the first from memory",
+        "Token usage drops to zero"
+      ],
+      "answer": 0,
+      "explanation": "Conflicting rules create ambiguity in decision boundaries; explicit scoping and examples clarify when tools should vs. should not be invoked.",
+      "tags": [
+        "Fundamentals",
+        "Prompting"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 103,
+      "question": "What is 'few-shot prompting' in an agent or tool-calling setup?",
+      "options": [
+        "Providing concrete examples of inputs, tool calls, or reasoning patterns to guide desired behavior",
+        "Running only a few training epochs on a cluster",
+        "Limiting a user to three messages",
+        "Using a model with fewer than one billion parameters"
+      ],
+      "answer": 0,
+      "explanation": "Few-shot examples demonstrate expected formatting, argument conventions, or disambiguation patterns concretely.",
+      "tags": [
+        "Fundamentals",
+        "Prompting"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 104,
+      "question": "What is 'temperature' in LLM decoding, and how does it affect agent behavior?",
+      "options": [
+        "It scales randomness/diversity of token sampling; lower values favor more focused/deterministic choices, higher values increase variety",
+        "It measures server CPU heat in Celsius",
+        "It sets the maximum number of tool calls allowed",
+        "It controls vector database indexing speed"
+      ],
+      "answer": 0,
+      "explanation": "Lower temperature generally yields more consistent tool arguments and structured outputs, while higher temperature increases exploration or variability.",
+      "tags": [
+        "Fundamentals",
+        "Inference"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 105,
+      "question": "Why is 'timeout handling' important on every external tool or API call made by an agent?",
+      "options": [
+        "External services can hang or respond slowly, which would otherwise block the entire agent run",
+        "Timeouts increase embedding accuracy",
+        "External APIs never experience slowdowns",
+        "Timeouts convert synchronous code into assembly"
+      ],
+      "answer": 0,
+      "explanation": "Setting explicit timeouts prevents a slow or hung external API from stalling user requests or holding open worker connections indefinitely.",
+      "tags": [
+        "Fundamentals",
+        "Reliability"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 106,
+      "question": "What is 'exponential backoff with jitter' useful for during transient tool or API rate-limit errors?",
+      "options": [
+        "Spacing out retries progressively with slight randomness to avoid hammering rate-limited services simultaneously",
+        "Retrying immediately in a tight spin-loop with zero delay",
+        "Deleting all queued requests permanently",
+        "Lowering vector dimensions on every retry"
+      ],
+      "answer": 0,
+      "explanation": "Exponential backoff plus jitter reduces retry storms and gives transient rate limits or network hiccups room to recover.",
+      "tags": [
+        "Fundamentals",
+        "Reliability"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 107,
+      "question": "What is 'schema validation' (e.g., validating tool arguments with Pydantic or JSON Schema before execution)?",
+      "options": [
+        "Checking that required fields, types, ranges, and formats are valid before running a tool",
+        "Encrypting database backups",
+        "Rendering charts in a web browser",
+        "Removing docstrings from functions"
+      ],
+      "answer": 0,
+      "explanation": "Validating arguments against a strict schema catches missing required fields or wrong types early and can return clear validation feedback.",
+      "tags": [
+        "Fundamentals",
+        "Tool Use"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 108,
+      "question": "Why might an agent pass a stale or wrong identifier (like an order ID or user ID) to a tool?",
+      "options": [
+        "Because it guessed an ID instead of looking it up via a search/lookup tool or confused similar IDs in history",
+        "Because JSON cannot store strings or integers",
+        "Because IDs are always random on every read",
+        "Because system prompts forbid IDs"
+      ],
+      "answer": 0,
+      "explanation": "Agents sometimes fabricate plausible-looking IDs or mix up IDs from earlier turns if not required to retrieve and verify exact IDs from lookup tools.",
+      "tags": [
+        "Fundamentals",
+        "Failure Modes"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 109,
+      "question": "What is 'stateful' vs. 'stateless' behavior in an agent API or service?",
+      "options": [
+        "Stateful services persist/track conversation or workflow state across requests; stateless services rely on callers or external stores to supply context",
+        "Stateless services cannot use LLMs",
+        "Stateful services never store data anywhere",
+        "There is no difference in multi-turn apps"
+      ],
+      "answer": 0,
+      "explanation": "Multi-turn agents need state across turns—either passed explicitly each turn or persisted in a session/checkpoint store keyed by conversation/thread ID.",
+      "tags": [
+        "Fundamentals",
+        "State"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 110,
+      "question": "What is 'parallel tool calling' in modern tool-use models?",
+      "options": [
+        "Emitting multiple independent tool calls in a single model turn when they do not depend on each other's outputs",
+        "Running the same prompt on ten different companies' APIs at once",
+        "Compiling C++ code in parallel",
+        "Streaming audio and video simultaneously"
+      ],
+      "answer": 0,
+      "explanation": "When an agent needs independent pieces of info—like weather in two cities or two unrelated lookups—parallel tool calls reduce round-trips and latency.",
+      "tags": [
+        "Fundamentals",
+        "Tool Use"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 111,
+      "question": "When should an agent NOT issue tool calls in parallel?",
+      "options": [
+        "When step B depends on an output or ID returned by step A",
+        "When querying two independent read-only endpoints",
+        "When fetching two separate documents",
+        "When checking two unrelated metrics"
+      ],
+      "answer": 0,
+      "explanation": "Dependent steps—such as looking up a customer ID first and then querying that customer's orders—must wait for the prior result.",
+      "tags": [
+        "Fundamentals",
+        "Tool Use"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 112,
+      "question": "What is 'PII redaction' or 'data sanitization' in an agent pipeline?",
+      "options": [
+        "Masking or filtering sensitive personal/secret data before logging, storing, or sending to external models/tools",
+        "Adding extra personal details to every log entry",
+        "Converting text into uppercase",
+        "Increasing vector dimensions"
+      ],
+      "answer": 0,
+      "explanation": "Redacting sensitive fields (like API keys, SSNs, or private credentials) protects privacy and prevents secrets from leaking into logs, traces, or third-party prompts.",
+      "tags": [
+        "Fundamentals",
+        "Security"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 113,
+      "question": "What is a 'tool call loop' bug where an agent keeps calling the same tool with identical arguments?",
+      "options": [
+        "A failure mode where the agent does not recognize a repeated/unhelpful output and keeps retrying the same action",
+        "A hardware feature that speeds up loops",
+        "A type of vector index compression",
+        "A way to reduce token usage"
+      ],
+      "answer": 0,
+      "explanation": "If a tool returns empty/ambiguous results or an error the agent misinterprets, it may repeat identical calls unless loop detection or step limits intervene.",
+      "tags": [
+        "Fundamentals",
+        "Debugging"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 114,
+      "question": "Why is 'observability' distinct from basic 'logging' in complex agent systems?",
+      "options": [
+        "Observability connects structured traces, metrics, and context across distributed steps so you can understand why a system behaved a certain way",
+        "Observability means watching the screen without saving data",
+        "Logging cannot record timestamps",
+        "Observability replaces all error handling"
+      ],
+      "answer": 0,
+      "explanation": "While basic logs print individual events, agent observability correlates spans, inputs/outputs, tool calls, latency, and costs across a multi-step run.",
+      "tags": [
+        "Evaluation",
+        "Observability"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 115,
+      "question": "In Agentic RAG, what is 'query expansion' or 'multi-query retrieval'?",
+      "options": [
+        "Generating alternative phrasings or related angles of a query to retrieve broader relevant passages and union/rank results",
+        "Expanding a PDF file into a ZIP archive",
+        "Adding random words to pad token length",
+        "Replacing embeddings with keyword counts only"
+      ],
+      "answer": 0,
+      "explanation": "Generating variant queries helps overcome phrasing mismatch so relevant chunks missed by one wording are still surfaced.",
+      "tags": [
+        "Agentic RAG",
+        "Query Transformation"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 116,
+      "question": "What is 'HyDE' (Hypothetical Document Embeddings) in retrieval?",
+      "options": [
+        "Generating a hypothetical answer/document for a query and embedding it to search for similar real documents",
+        "Hiding all documents from search results",
+        "Using a hash function instead of embeddings",
+        "Deleting stop words from queries"
+      ],
+      "answer": 0,
+      "explanation": "HyDE generates a plausible answer draft to bridge the style gap between a short question and detailed passages in the corpus, then searches by similarity.",
+      "tags": [
+        "Agentic RAG",
+        "Retrieval"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 117,
+      "question": "Why can 'chunk overlap' help when splitting documents into chunks for RAG?",
+      "options": [
+        "It preserves context across chunk boundaries so sentences or ideas split near an edge are not cut off abruptly",
+        "It doubles the accuracy of all SQL queries",
+        "It eliminates the need for an embedding model",
+        "It prevents duplicate documents from ever existing"
+      ],
+      "answer": 0,
+      "explanation": "Overlapping adjacent chunks carries boundary context across splits, though too much overlap increases index size and duplicate retrieved text.",
+      "tags": [
+        "Agentic RAG",
+        "Chunking"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 118,
+      "question": "What is 'document access control' (permission-aware RAG)?",
+      "options": [
+        "Ensuring retrieval and generation respect user/role permissions so users only see authorized documents",
+        "Allowing every user to read every internal file",
+        "Encrypting public documentation",
+        "Disabling metadata on all files"
+      ],
+      "answer": 0,
+      "explanation": "Without permission filtering at retrieval time, a RAG system might surface confidential or unauthorized records in answers.",
+      "tags": [
+        "Agentic RAG",
+        "Security"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 119,
+      "question": "What is a 'reciprocal rank fusion' (RRF) or score-merging step commonly used for in RAG?",
+      "options": [
+        "Combining ranked lists from multiple retrievers (such as vector search and BM25) into a unified ranking",
+        "Fusing two LLMs into one binary file",
+        "Sorting documents by file creation date only",
+        "Converting text into base64"
+      ],
+      "answer": 0,
+      "explanation": "Different retrievers use incompatible raw score scales; rank-based fusion methods like RRF combine rankings from multiple sources cleanly.",
+      "tags": [
+        "Agentic RAG",
+        "Retrieval"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 120,
+      "question": "In Agentic RAG, what does an 'iterative retrieval loop' allow an agent to do?",
+      "options": [
+        "Inspect initial retrieved results, notice missing details, refine the search, and retrieve more before answering",
+        "Retrieve only once and ignore the results",
+        "Skip reading retrieved context completely",
+        "Answer before the user finishes typing"
+      ],
+      "answer": 0,
+      "explanation": "Complex questions often require multiple hops or refined queries as initial findings reveal new terms, entities, or gaps.",
+      "tags": [
+        "Agentic RAG",
+        "Agent Loop"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 121,
+      "question": "When is 'Text-to-SQL' (or structured query generation) preferable to vector search in an agent system?",
+      "options": [
+        "When answering exact aggregations, filtering, joins, or counts over structured tabular data",
+        "When searching unstructured narrative paragraphs for conceptual themes",
+        "When no database schema exists",
+        "When computing cosine similarity between images"
+      ],
+      "answer": 0,
+      "explanation": "Structured metrics, exact counts, date ranges, and joins are naturally handled by querying relational tables rather than similarity search over text chunks.",
+      "tags": [
+        "Agentic RAG",
+        "Structured Data"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 122,
+      "question": "Why should SQL queries generated by an agent be constrained or validated before execution?",
+      "options": [
+        "To prevent destructive mutations (like DROP/DELETE), SQL injection, or expensive full-table scans",
+        "Because SQL databases cannot run SELECT statements",
+        "To make column names case-sensitive",
+        "Because LLMs never make syntax mistakes"
+      ],
+      "answer": 0,
+      "explanation": "Read-only permissions, query timeouts, row limits, and AST/schema checks protect databases from unsafe or runaway generated queries.",
+      "tags": [
+        "Agentic RAG",
+        "Security"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 123,
+      "question": "What does 'lost in the middle' refer to in long-context retrieval/generation?",
+      "options": [
+        "Models sometimes attend better to information near the start or end of long contexts than in the middle",
+        "A database losing index files mid-query",
+        "A network packet dropped by a router",
+        "A token stuck between two vocabularies"
+      ],
+      "answer": 0,
+      "explanation": "Placing key evidence in the middle of a long list of passages can reduce recall compared to putting high-relevance context near the top or end—making reranking and top-k discipline valuable.",
+      "tags": [
+        "Agentic RAG",
+        "Context Engineering"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 124,
+      "question": "What is 'semantic chunking' compared to fixed-character chunking?",
+      "options": [
+        "Splitting text along meaning/topic boundaries or structural elements rather than arbitrary fixed character counts",
+        "Splitting text every 1 byte",
+        "Removing all punctuation before indexing",
+        "Storing an entire book as a single token"
+      ],
+      "answer": 0,
+      "explanation": "Respecting paragraphs, headings, sections, or semantic shifts helps keep coherent ideas intact inside a chunk.",
+      "tags": [
+        "Agentic RAG",
+        "Chunking"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 125,
+      "question": "In LangGraph, what does returning a partial dictionary from a node function do?",
+      "options": [
+        "Updates the graph state keys included in the returned dict (applying any configured reducers)",
+        "Crashes the graph unless every single state key is repeated",
+        "Clears all state keys not mentioned in the dictionary",
+        "Ends the graph immediately"
+      ],
+      "answer": 0,
+      "explanation": "Nodes in LangGraph typically return a dictionary of state updates for the keys they modify, which LangGraph merges into the graph state.",
+      "tags": [
+        "LangGraph",
+        "State"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 126,
+      "question": "Why is a `Command` / routing object or conditional edge useful when a node both updates state and chooses the next node?",
+      "options": [
+        "It lets control flow and state updates stay coordinated cleanly without duplicating routing logic",
+        "It disables state persistence across nodes",
+        "It prevents loops from ever running",
+        "It replaces Python functions with SQL scripts"
+      ],
+      "answer": 0,
+      "explanation": "Coordinating state updates with explicit routing decisions keeps transitions clear when a step's outcome determines both state changes and the next node.",
+      "tags": [
+        "LangGraph",
+        "Control Flow"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 127,
+      "question": "What happens in a LangGraph graph if a cycle has no exit condition to `END` and no recursion/step limit?",
+      "options": [
+        "It can loop indefinitely until hitting the configured recursion limit or timing out",
+        "It automatically stops after one iteration in all cases",
+        "It deletes the state dictionary",
+        "It converts the loop into a linear list"
+      ],
+      "answer": 0,
+      "explanation": "Cyclic graphs require a clear termination path to `END` and a recursion/step limit so runaway loops are caught safely.",
+      "tags": [
+        "LangGraph",
+        "Reliability"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 128,
+      "question": "How does `MessagesState` (or a messages list with an add-messages reducer) help in conversational LangGraph agents?",
+      "options": [
+        "It appends new messages cleanly and handles message updates/deduplication by ID",
+        "It deletes user messages automatically after each turn",
+        "It stores only numeric timestamps",
+        "It prevents tool messages from being recorded"
+      ],
+      "answer": 0,
+      "explanation": "A message-list state with an add-messages reducer appends new turns and updates existing messages matching an ID rather than overwriting history.",
+      "tags": [
+        "LangGraph",
+        "State"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 129,
+      "question": "What is a benefit of compiling a LangGraph `StateGraph` before invoking it?",
+      "options": [
+        "It validates graph structure/connections and attaches runtime options like checkpointers or interrupts",
+        "It translates Python into C++ binaries on disk",
+        "It removes all nodes from memory",
+        "It disables type checking"
+      ],
+      "answer": 0,
+      "explanation": "Compiling the `StateGraph` produces an executable runnable configured with structural checks, checkpointers, interrupts, and execution settings.",
+      "tags": [
+        "LangGraph",
+        "Architecture"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 130,
+      "question": "In LangGraph, what is the purpose of `interrupt_before` or an explicit interrupt inside a node?",
+      "options": [
+        "To pause execution so an external caller or human can inspect state, approve, or supply input before resuming",
+        "To permanently abort the application with an unhandled exception",
+        "To speed up token generation by 10x",
+        "To clear environment variables"
+      ],
+      "answer": 0,
+      "explanation": "Interrupts pause the run and persist state via the checkpointer so execution can resume cleanly once approval or human input is provided.",
+      "tags": [
+        "LangGraph",
+        "Human-in-the-Loop"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 131,
+      "question": "In LlamaIndex, what is an `IngestionPipeline` used for?",
+      "options": [
+        "Chaining document/node transformations—like chunking, metadata extraction, and embedding—in a reusable pipeline",
+        "Serving a GraphQL API to mobile apps",
+        "Running unit tests on frontend components",
+        "Managing TLS certificates"
+      ],
+      "answer": 0,
+      "explanation": "`IngestionPipeline` composes modular transformations (such as node parsers, extractors, and vector stores) with optional caching for repeatable data ingestion.",
+      "tags": [
+        "LlamaIndex",
+        "Ingestion"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 132,
+      "question": "What does a `SentenceSplitter` or `TokenTextSplitter` do in LlamaIndex?",
+      "options": [
+        "Splits text into smaller chunks/nodes respecting sentence/token boundaries and overlap settings",
+        "Translates English text into Spanish",
+        "Computes cosine similarity between two vectors",
+        "Authenticates OAuth tokens"
+      ],
+      "answer": 0,
+      "explanation": "Text splitters divide long documents into chunks using boundary rules and configured chunk sizes/overlaps so nodes fit embedding and context needs.",
+      "tags": [
+        "LlamaIndex",
+        "Chunking"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 133,
+      "question": "How does a `ReActAgent` in LlamaIndex differ from a function-calling agent?",
+      "options": [
+        "A ReAct agent uses prompting/parsing to reason step-by-step with Thought/Action/Observation, while a function-calling agent relies on native structured tool calling",
+        "A function-calling agent never uses tools",
+        "A ReAct agent cannot read text",
+        "They are identical classes with no differences"
+      ],
+      "answer": 0,
+      "explanation": "ReAct agents drive tool use through explicit reasoning/action formatting in prompts, whereas function-calling agents leverage native structured tool-call APIs when supported.",
+      "tags": [
+        "LlamaIndex",
+        "Agents"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 134,
+      "question": "What is the role of a `ResponseSynthesizer` in a LlamaIndex query pipeline?",
+      "options": [
+        "Generating the final answer from the user query and retrieved nodes using modes like compact, refine, or tree summarize",
+        "Indexing raw files into a vector database",
+        "Managing user login sessions",
+        "Generating random embeddings"
+      ],
+      "answer": 0,
+      "explanation": "Response synthesizers combine retrieved context with the query using different synthesis strategies—such as compacting context, iteratively refining, or summarizing trees.",
+      "tags": [
+        "LlamaIndex",
+        "Querying"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 135,
+      "question": "What does the `refine` response mode do when synthesizing an answer across multiple retrieved nodes?",
+      "options": [
+        "It generates an initial answer from the first chunk and iteratively refines it using subsequent chunks",
+        "It discards all chunks except the last one",
+        "It returns raw JSON without calling an LLM",
+        "It sorts chunks by alphabetical order"
+      ],
+      "answer": 0,
+      "explanation": "The `refine` mode builds and updates an answer sequentially across retrieved chunks, though it makes more LLM calls than compact modes.",
+      "tags": [
+        "LlamaIndex",
+        "Synthesis"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 136,
+      "question": "Why is metadata extraction during ingestion useful in LlamaIndex?",
+      "options": [
+        "It attaches structured attributes (like source filename, section, date, or category) for filtering and richer context",
+        "It shrinks the model's parameter size",
+        "It prevents documents from being searched",
+        "It replaces all text content with numbers"
+      ],
+      "answer": 0,
+      "explanation": "Metadata enables targeted filtering, source attribution, and clearer context when chunks are retrieved.",
+      "tags": [
+        "LlamaIndex",
+        "Metadata"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 137,
+      "question": "What is an 'agentic workflow' pattern in modern agent development?",
+      "options": [
+        "Combining structured steps, routing, loops, memory, and tool calls to solve multi-step tasks reliably",
+        "Using only a single hardcoded prompt with zero logic",
+        "Avoiding all evaluation and testing",
+        "Running LLMs without any inputs"
+      ],
+      "answer": 0,
+      "explanation": "Modern agentic workflows blend structured control flow with dynamic LLM reasoning, tool use, memory, and verification to balance flexibility and reliability.",
+      "tags": [
+        "Fundamentals",
+        "Workflows"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 138,
+      "question": "Why can 'over-prompting' (writing long, rigid rules for every edge case) sometimes hurt an agent?",
+      "options": [
+        "Excessive or contradictory rules can crowd attention, bloat tokens, and create brittle interactions",
+        "Models ignore system prompts whenever they exceed 10 words",
+        "Longer prompts always lower API costs",
+        "Structured schemas stop working"
+      ],
+      "answer": 0,
+      "explanation": "Bloated prompts waste tokens and can confuse priorities; clear principles, good tool descriptions, examples, and code-level guardrails often work better than walls of rules.",
+      "tags": [
+        "Fundamentals",
+        "Prompting"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 139,
+      "question": "What is 'graceful degradation' when a secondary tool or search source fails in an agent?",
+      "options": [
+        "Falling back to an alternative source, partial answer with caveats, or clear explanation instead of crashing completely",
+        "Returning fake numbers silently as if they were live data",
+        "Exposing raw internal credentials to the user",
+        "Retrying infinitely until the process is killed"
+      ],
+      "answer": 0,
+      "explanation": "Graceful degradation lets an agent recover or explain limitations transparently when an optional tool or secondary data source is unavailable.",
+      "tags": [
+        "Fundamentals",
+        "Reliability"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 140,
+      "question": "Why should sensitive write tools (like modifying permissions or sending external messages) verify parameters or state before executing?",
+      "options": [
+        "To catch misrouted intent, ambiguous targets, or hallucinated parameters before real-world impact occurs",
+        "Because read tools never take arguments",
+        "To make every request take longer",
+        "Because JSON does not support strings"
+      ],
+      "answer": 0,
+      "explanation": "Pre-execution validation and confirmation checks reduce costly mistakes on actions that alter state or communicate externally.",
+      "tags": [
+        "Fundamentals",
+        "Safety"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 141,
+      "question": "In Agentic RAG, what is 'hallucination' in a generated answer?",
+      "options": [
+        "Stating fabricated, unsupported, or contradictory facts as if they were true or grounded in sources",
+        "Using a fast embedding model",
+        "Retrieving zero documents when none exist",
+        "Formatting text with bullet points"
+      ],
+      "answer": 0,
+      "explanation": "Hallucination occurs when a model invents claims or extrapolates beyond evidence without basis or verification.",
+      "tags": [
+        "Agentic RAG",
+        "Hallucination"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 142,
+      "question": "How can 'context compression' or extracting only relevant snippets from large retrieved chunks help an agent?",
+      "options": [
+        "It reduces irrelevant tokens in the prompt, lowers cost, and keeps focus on key facts",
+        "It deletes all facts from the document",
+        "It requires retraining the embedding model",
+        "It prevents citations from being used"
+      ],
+      "answer": 0,
+      "explanation": "Filtering or distilling verbose passages down to relevant excerpts keeps context focused and reduces token overhead.",
+      "tags": [
+        "Agentic RAG",
+        "Context Engineering"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 143,
+      "question": "What is 'multi-hop reasoning' in knowledge retrieval or QA?",
+      "options": [
+        "Connecting clues across multiple documents or intermediate steps to reach the answer",
+        "Answering a question using a single word lookup",
+        "Jumping between two unrelated web pages randomly",
+        "Running one embedding call on one sentence"
+      ],
+      "answer": 0,
+      "explanation": "Multi-hop questions require chaining information—such as finding an entity in one source and looking up its attributes or relations in another.",
+      "tags": [
+        "Agentic RAG",
+        "Reasoning"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 144,
+      "question": "Why is 'schema drift' or 'API contract change' a risk for tool-using agents in production?",
+      "options": [
+        "If an underlying API changes fields or error formats and the agent's tool definition/handling is out of sync, tool calls fail",
+        "APIs never change once deployed",
+        "Schema changes only affect CSS colors",
+        "Agents automatically rewrite backend microservices safely"
+      ],
+      "answer": 0,
+      "explanation": "Changes to external APIs, database columns, or tool schemas can break agent calls unless tool definitions, parsers, and tests stay aligned.",
+      "tags": [
+        "Fundamentals",
+        "Maintenance"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 145,
+      "question": "What does 'regression testing' do when you change an agent's prompt, model version, or retriever?",
+      "options": [
+        "Verifies that previously working test cases still pass and checks whether metrics improved or degraded",
+        "Reverts all git commits automatically",
+        "Deletes the test suite after running once",
+        "Measures only disk free space"
+      ],
+      "answer": 0,
+      "explanation": "Agent changes often improve one scenario while breaking another; running a consistent eval suite catches regressions before or after shipping.",
+      "tags": [
+        "Evaluation",
+        "Testing"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 146,
+      "question": "Why is comparing a new prompt or model against a baseline on the *same* evaluation dataset important?",
+      "options": [
+        "It gives an apples-to-apples comparison so differences reflect the change rather than different test inputs",
+        "Because running on different inputs always gives higher scores",
+        "Because baselines never need metrics",
+        "Because datasets cannot be reused"
+      ],
+      "answer": 0,
+      "explanation": "Evaluating candidate changes on a shared test set against a baseline lets you measure real gains, trade-offs, and regressions objectively.",
+      "tags": [
+        "Evaluation",
+        "Methodology"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 147,
+      "question": "What is 'inter-rater agreement' or human calibration useful for when building an evaluation rubric?",
+      "options": [
+        "Checking whether evaluators/judges apply scoring criteria consistently so labels and rubrics are reliable",
+        "Replacing all rubric criteria with random numbers",
+        "Speeding up network requests",
+        "Compressing vector indexes"
+      ],
+      "answer": 0,
+      "explanation": "Clear rubrics and checking consistency across human raters (and aligning LLM judges with human judgments) make evaluation scores trustworthy.",
+      "tags": [
+        "Evaluation",
+        "Methodology"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 148,
+      "question": "Why should 'time-to-first-token' (TTFT) matter in interactive agent user interfaces?",
+      "options": [
+        "It affects how quickly the user sees initial progress or streaming response rather than staring at a blank screen",
+        "It determines the total number of parameters in the model",
+        "It replaces the need for accuracy metrics",
+        "It only applies to batch overnight jobs"
+      ],
+      "answer": 0,
+      "explanation": "Low TTFT and early status/streaming updates keep interactive agent experiences feeling responsive even when multi-step work takes several seconds.",
+      "tags": [
+        "Evaluation",
+        "Observability"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 149,
+      "question": "What is a common pitfall of evaluating an agent solely on happy-path prompts?",
+      "options": [
+        "It misses edge cases like ambiguous requests, missing data, tool failures, or adversarial inputs",
+        "Happy-path prompts are always harder than edge cases",
+        "Edge cases never occur in real usage",
+        "Happy-path tests cannot be automated"
+      ],
+      "answer": 0,
+      "explanation": "Real-world failures frequently cluster around messy inputs, empty search results, rate limits, conflicting constraints, and edge cases.",
+      "tags": [
+        "Evaluation",
+        "Datasets"
+      ],
+      "source": "ai-agents-course"
+    },
+    {
+      "id": 150,
+      "question": "What is a practical best practice when building an AI agent application from scratch?",
+      "options": [
+        "Start simple with clear tools, observability, and evals, then add complexity (like routing, sub-agents, or memory) where evidence shows a need",
+        "Start immediately with 10 autonomous agents and zero logging",
+        "Skip testing until after full public launch",
+        "Assume default prompts work for every domain without iteration"
+      ],
+      "answer": 0,
+      "explanation": "Starting with a clean baseline, full tracing, and concrete evaluations lets you add graph complexity, specialized retrievers, or multi-agent roles purposefully based on real failure modes.",
+      "tags": [
+        "Fundamentals",
+        "Best Practices"
+      ],
+      "source": "ai-agents-course"
+    }
+  ]
+}
