@@ -9,10 +9,10 @@
       "id": 1,
       "question": "What primarily distinguishes an AI agent from a standalone large language model call?",
       "options": [
-        "It always uses a larger parameter count than chat models",
-        "It operates in a loop using tools, state, and feedback to achieve goals",
-        "It requires fine-tuning on reinforcement learning before every task",
-        "It cannot return natural language responses to users"
+        "It always runs on a much larger parameter count than chat models do",
+        "It runs in a loop using tools, state, and feedback toward a goal",
+        "It must be fine-tuned with reinforcement learning before each task",
+        "It is unable to return natural language responses to its users"
       ],
       "answer": 1,
       "explanation": "An agent combines an LLM with perception, planning/routing, tool execution, memory, and iterative observation loops to pursue goals rather than producing a single static completion.",
@@ -26,10 +26,10 @@
       "id": 2,
       "question": "In the ReAct pattern, what are the three core alternating stages of execution?",
       "options": [
-        "Embed, Retrieve, Rerank",
-        "Thought, Action, Observation",
-        "Prompt, Fine-tune, Quantize",
-        "Plan, Compile, Deploy"
+        "Embed, Retrieve, and Rerank, repeated over every document chunk",
+        "Thought, Action, and Observation, repeated until the task is done",
+        "Prompt, Fine-tune, and Quantize, repeated for each model version",
+        "Plan, Compile, and Deploy, repeated for each tool in the registry"
       ],
       "answer": 1,
       "explanation": "ReAct (Reason + Act) alternates between generating a Thought (reasoning), choosing an Action (such as calling a tool), and receiving an Observation (tool output) to inform the next step.",
@@ -43,10 +43,10 @@
       "id": 3,
       "question": "Why is a maximum iteration limit (max steps) essential in an autonomous agent loop?",
       "options": [
-        "It reduces embedding dimensionality automatically",
-        "It prevents infinite loops, runaway API costs, and stalled executions",
-        "It forces the model to use deterministic greedy decoding",
-        "It eliminates the need for input validation on tools"
+        "It automatically reduces the embedding dimensionality of results",
+        "It stops infinite loops, runaway API costs, and stalled executions",
+        "It forces the model to switch to deterministic greedy decoding",
+        "It removes the need to validate inputs before every tool is called"
       ],
       "answer": 1,
       "explanation": "Agents can get stuck retrying failing tool calls or cycling between subgoals; a step cap and budget guardrails bound latency and token/API spend.",
@@ -60,10 +60,10 @@
       "id": 4,
       "question": "How does structured tool/function calling improve reliability compared to asking the model to write freeform tool text?",
       "options": [
-        "It guarantees the tool's external API will never return an error",
-        "It constrains arguments to a defined schema (such as JSON Schema) for easier parsing",
-        "It replaces the LLM with a rule-based decision tree",
-        "It caches all tool results permanently across sessions"
+        "It guarantees that the external tool API will never return errors",
+        "It constrains arguments to a schema such as JSON Schema for parsing",
+        "It swaps out the LLM's decisions for a fixed, rule-based decision tree",
+        "It caches every tool result permanently across all future sessions"
       ],
       "answer": 1,
       "explanation": "Schema-enforced tool calling structures tool names and arguments predictably, reducing parsing failures and malformed parameter types.",
@@ -77,10 +77,10 @@
       "id": 5,
       "question": "What makes a tool description effective for an LLM selecting among multiple tools?",
       "options": [
-        "Vague wording so the model applies it broadly",
-        "Clear purpose, when to use vs. not use, and exact parameter expectations",
-        "Omitting parameter types to save prompt tokens",
-        "Listing internal database table names without explanations"
+        "Deliberately vague wording so the model applies the tool broadly",
+        "A clear purpose, when to use it or not, and exact parameter details",
+        "Omitting parameter types and usage examples to save prompt tokens",
+        "Listing internal database table names with no further explanation"
       ],
       "answer": 1,
       "explanation": "Models rely on clear descriptions and parameter schemas to disambiguate overlapping tools and pass valid arguments.",
@@ -94,10 +94,10 @@
       "id": 6,
       "question": "What is 'short-term memory' (working context) in an agent system?",
       "options": [
-        "Weights permanently updated during pretraining",
-        "Information held in the active context window or current run state for immediate tasks",
-        "An external vector database storing years of user history",
-        "Read-only system configuration files"
+        "Weights that are permanently updated during model pretraining runs",
+        "Information held in the context window or run state for current tasks",
+        "An external vector database holding years of the user's history",
+        "Read-only system configuration files loaded when the agent starts"
       ],
       "answer": 1,
       "explanation": "Short-term or working memory covers the current conversation turns, scratchpad/intermediate tool outputs, and active task state within context or session state.",
@@ -111,10 +111,10 @@
       "id": 7,
       "question": "How does 'long-term memory' typically persist knowledge across separate sessions?",
       "options": [
-        "By increasing the model's context window size indefinitely at inference time",
-        "By storing extracted facts, episodes, or embeddings in external stores and retrieving them",
-        "By resetting system prompts on every turn",
-        "By relying solely on HTTP cookies without storage"
+        "By growing the model's context window without any limit at inference time",
+        "By saving facts, episodes, or embeddings externally and retrieving them",
+        "By resetting the system prompt at the start of every user turn",
+        "By relying only on HTTP cookies, with no storage behind the scenes"
       ],
       "answer": 1,
       "explanation": "Long-term memory uses external persistence—such as vector stores, key-value/relational databases, or knowledge graphs—to retrieve relevant user preferences or past learnings across sessions.",
@@ -128,10 +128,10 @@
       "id": 8,
       "question": "What is 'episodic memory' in the context of AI agents?",
       "options": [
-        "Static definitions of programming syntax",
-        "Records of past interactions, trajectories, or experiences and their outcomes",
-        "The hardware GPU cache used during matrix multiplication",
-        "A list of available Python packages"
+        "Static definitions of programming syntax stored for quick lookup",
+        "Records of past interactions or trajectories and how they turned out",
+        "The GPU hardware cache used during large matrix multiplications",
+        "A maintained list of the Python packages the agent may import"
       ],
       "answer": 1,
       "explanation": "Episodic memory captures specific past events or task runs—what happened, what actions were taken, and what worked or failed—to guide future behavior.",
@@ -145,10 +145,10 @@
       "id": 9,
       "question": "What is 'semantic memory' for an AI agent?",
       "options": [
-        "General facts, domain knowledge, and user preferences abstracted from experiences",
-        "Raw audio waveforms captured from microphone input",
-        "Temporary stack frames during function recursion",
-        "Network packet headers"
+        "General facts, domain knowledge, and user preferences from experience",
+        "Raw audio waveforms captured from a microphone for later playback",
+        "Temporary stack frames created during recursive function calls in code",
+        "Network packet headers recorded by the server hosting the agent runtime"
       ],
       "answer": 0,
       "explanation": "Semantic memory stores factual knowledge, domain rules, and persistent user facts/preferences rather than raw event logs.",
@@ -162,10 +162,10 @@
       "id": 10,
       "question": "What is 'procedural memory' in agent architectures?",
       "options": [
-        "Stored workflows, routines, skills, prompts, or learned policies for executing tasks",
-        "A list of unresolved bugs in the codebase",
-        "Randomly sampled tokens during decoding",
-        "Unindexed log files on disk"
+        "Stored workflows, routines, skills, or learned policies for doing tasks",
+        "A running list of unresolved bugs found across the whole codebase so far",
+        "Randomly sampled tokens produced while decoding a model response",
+        "Unindexed log files that pile up on disk during long agent runs"
       ],
       "answer": 0,
       "explanation": "Procedural memory represents 'how to do things'—reusable workflows, instructions, tool-use patterns, or updated prompts/policies.",
@@ -179,10 +179,10 @@
       "id": 11,
       "question": "What is 'context rot' (or context degradation) when stuffing too much history into an agent prompt?",
       "options": [
-        "The model becomes faster as prompt length grows",
-        "Relevant details get buried or accuracy drops as irrelevant or noisy context accumulates",
-        "The tokenizer stops splitting words into subwords",
-        "Temperature automatically drops to zero"
+        "The model becomes noticeably faster as the prompt keeps growing longer",
+        "Relevant details get buried and accuracy drops as noisy context piles up",
+        "The tokenizer stops splitting words into subwords on very long inputs",
+        "Temperature silently drops to zero once the context grows too large"
       ],
       "answer": 1,
       "explanation": "Overloading context with verbose tool outputs, stale logs, or distractors can degrade attention to key instructions and increase cost and latency.",
@@ -196,10 +196,10 @@
       "id": 12,
       "question": "What is the main purpose of summarizing or pruning old conversation turns in an agent?",
       "options": [
-        "To train a new adapter on the fly",
-        "To preserve key decisions and state while keeping context concise and within token limits",
-        "To prevent the model from ever calling external APIs",
-        "To encrypt sensitive data using hashing"
+        "To train a new adapter on the fly from the earlier conversation turns",
+        "To keep key decisions and state while staying within token limits",
+        "To stop the model from ever calling external APIs during a session",
+        "To encrypt any sensitive data in the history by hashing it first"
       ],
       "answer": 1,
       "explanation": "Conversation summarization or compaction retains essential facts and goals while freeing context space and cutting token costs.",
@@ -213,10 +213,10 @@
       "id": 13,
       "question": "What does 'human-in-the-loop' (HITL) provide for high-stakes agent actions?",
       "options": [
-        "Elimination of all human oversight during deployment",
-        "Approval, correction, or input before irreversible or sensitive actions execute",
-        "Faster GPU inference without batching",
-        "Automatic schema generation for SQL databases"
+        "Complete removal of human oversight once the agent is deployed",
+        "Approval, correction, or input before sensitive actions are carried out",
+        "Faster GPU inference by skipping batching of the incoming requests",
+        "Automatic schema generation for all of the SQL databases the agent queries"
       ],
       "answer": 1,
       "explanation": "Human-in-the-loop pauses execution before impactful actions—like sending emails, modifying production data, or spending money—so a human can review or steer.",
@@ -230,10 +230,10 @@
       "id": 14,
       "question": "Why is an action like 'delete_database_record' or 'submit_payment' a prime candidate for human approval?",
       "options": [
-        "Because LLMs cannot parse integer IDs",
-        "Because the action has side effects that are hard or impossible to reverse",
-        "Because read-only queries always require human sign-off",
-        "Because JSON schemas forbid boolean flags"
+        "Because LLMs are unable to parse integer IDs in tool arguments",
+        "Because the action has side effects that are hard to reverse",
+        "Because read-only queries always need a human to sign them off",
+        "Because JSON schemas forbid boolean flags in any tool parameters"
       ],
       "answer": 1,
       "explanation": "Irreversible or external side-effecting operations carry higher risk if an agent hallucinates parameters or misinterprets user intent.",
@@ -247,10 +247,10 @@
       "id": 15,
       "question": "What is 'prompt injection' in the context of tool-using AI agents?",
       "options": [
-        "A technique to inject few-shot examples into system prompts",
-        "Untrusted external text (e.g., a webpage, email, or document) tricking the agent into unintended actions",
-        "Compiling a prompt into machine code",
-        "Adding latency metrics to system logs"
+        "A technique for injecting few-shot examples into the system prompt",
+        "Untrusted text, such as a webpage or email, steering the agent's actions",
+        "Compiling a prompt into machine code so it runs much faster at inference time",
+        "Adding latency metrics to the system logs of each tool invocation"
       ],
       "answer": 1,
       "explanation": "Indirect prompt injection occurs when malicious instructions hidden inside retrieved data or tool outputs hijack the agent's control flow or exfiltrate data.",
@@ -264,10 +264,10 @@
       "id": 16,
       "question": "Why is treating retrieved document text as privileged system instructions dangerous for an agent?",
       "options": [
-        "It increases embedding storage costs",
-        "Data sources may contain adversarial instructions that override the developer's intent",
-        "It disables streaming responses",
-        "It forces lower temperature values"
+        "It sharply increases the embedding storage costs for the whole document index",
+        "Documents may contain adversarial instructions that override the developer",
+        "It disables streaming responses whenever the retrieved text is too long",
+        "It forces the model to run at a lower temperature on every request"
       ],
       "answer": 1,
       "explanation": "Retrieved content is untrusted data; if the agent obeys instructions found inside documents or emails, attackers can manipulate tool calls or outputs.",
@@ -281,10 +281,10 @@
       "id": 17,
       "question": "What is task decomposition in agent planning?",
       "options": [
-        "Splitting a complex goal into smaller, manageable sub-tasks or steps",
-        "Compressing model weights into 4-bit integers",
-        "Running multiple identical prompts in parallel to average votes",
-        "Deleting unused tools from the registry"
+        "Splitting a complex goal into smaller, more manageable sub-tasks",
+        "Compressing the model weights into 4-bit integers to save memory",
+        "Running identical prompts in parallel and averaging the votes",
+        "Deleting unused tools from the registry before each run starts"
       ],
       "answer": 0,
       "explanation": "Decomposing a broad objective into concrete sub-tasks helps an agent sequence dependencies, gather missing information, and verify progress.",
@@ -298,10 +298,10 @@
       "id": 18,
       "question": "How does a 'plan-and-execute' agent differ from pure step-by-step ReAct?",
       "options": [
-        "It creates an upfront plan of steps first, executes them, and may revise the plan as needed",
-        "It never uses tools or external data",
-        "It executes all steps blindly without checking tool outputs",
-        "It only works with single-turn prompts"
+        "It drafts a plan first, runs the steps, and revises it when needed",
+        "It never uses tools or external data when carrying out each step",
+        "It runs every step blindly without checking the tool outputs it gets",
+        "It only works with single-turn prompts and cannot handle follow-ups"
       ],
       "answer": 0,
       "explanation": "Plan-and-execute separates high-level task decomposition/planning from step execution, often updating the plan when intermediate results reveal new facts or blockers.",
@@ -315,10 +315,10 @@
       "id": 19,
       "question": "What is 'reflection' (or self-critique) in an agent workflow?",
       "options": [
-        "Mirroring the user's exact words back to them",
-        "Evaluating an intermediate output or trajectory against criteria to spot errors and refine it",
-        "Printing raw token logits to standard output",
-        "Caching embeddings in RAM"
+        "Mirroring the user's exact words back to them before it answers",
+        "Checking an output against criteria to spot errors and refine it",
+        "Printing the raw token logits to standard output for debugging",
+        "Caching the computed embeddings in RAM to speed up later lookups"
       ],
       "answer": 1,
       "explanation": "Reflection prompts or critic steps inspect generated answers, code, or plans for flaws, missing requirements, or inaccuracies and iterate to improve them.",
@@ -332,10 +332,10 @@
       "id": 20,
       "question": "When can self-reflection fail or become counterproductive in LLM agents?",
       "options": [
-        "When the model lacks the knowledge or external ground truth to detect its own error",
-        "Whenever a system prompt is used",
-        "When temperature is set to 0.0",
-        "When structured outputs are enabled"
+        "When the model lacks the knowledge or truth needed to spot its errors",
+        "Whenever any system prompt is used to configure the agent's behavior",
+        "When the temperature is set to 0.0 for deterministic sampling runs",
+        "When structured outputs are enabled for the final response format"
       ],
       "answer": 0,
       "explanation": "Without external verification (like running tests, checking docs, or grounding in retrieved evidence), a model may rationalize or repeat the same blind spot.",
@@ -349,10 +349,10 @@
       "id": 21,
       "question": "What is a common trade-off when using a multi-agent system instead of a single well-prompted agent?",
       "options": [
-        "Lower token usage and fewer network calls",
-        "Higher coordination overhead, more token/latency cost, and potential communication drift",
-        "Complete removal of all potential failure modes",
-        "Simpler debugging than a single linear call"
+        "Lower token usage and fewer network calls than a single agent needs",
+        "More coordination overhead, token and latency cost, and message drift",
+        "Complete removal of all of the potential failure modes in the pipeline",
+        "Much simpler debugging than tracing a single linear model call"
       ],
       "answer": 1,
       "explanation": "Multi-agent setups add message passing, role handoffs, and extra LLM calls, which can increase latency, cost, and error propagation if a single agent suffices.",
@@ -366,10 +366,10 @@
       "id": 22,
       "question": "When is a multi-agent architecture especially helpful?",
       "options": [
-        "For trivial single-lookup questions",
-        "When distinct roles, isolated contexts, or parallel specialized sub-tasks fit naturally",
-        "When you have zero tools and one short prompt",
-        "When deterministic arithmetic is needed without code"
+        "For trivial single-lookup questions that need just one quick answer",
+        "When distinct roles, separate contexts, or parallel sub-tasks fit well",
+        "When you have zero tools and only one short prompt to respond to",
+        "When deterministic arithmetic is required and no code can be run at all"
       ],
       "answer": 1,
       "explanation": "Splitting work across specialized agents (e.g., researcher, coder, reviewer) helps isolate contexts, parallelize independent sub-tasks, and keep prompts focused.",
@@ -383,10 +383,10 @@
       "id": 23,
       "question": "In a supervisor/orchestrator multi-agent pattern, what does the supervisor agent typically do?",
       "options": [
-        "Routes sub-tasks to specialized worker agents, aggregates results, and decides next steps",
-        "Compiles Python bytecode into binaries",
-        "Replaces all worker tools with random strings",
-        "Stores vector indexes on disk"
+        "Routes sub-tasks to specialist workers and aggregates their results",
+        "Compiles Python bytecode into standalone binaries for each worker",
+        "Replaces every worker tool with randomly generated text strings",
+        "Stores the vector indexes on disk for the entire worker team"
       ],
       "answer": 0,
       "explanation": "A supervisor coordinates workflow progression by delegating subtasks to specialist agents or tools and synthesizing their outputs.",
@@ -400,10 +400,10 @@
       "id": 24,
       "question": "What is 'handoff' (or delegation) between agents?",
       "options": [
-        "Transferring control and relevant context from one agent to another specialized agent",
-        "Shutting down the server after one request",
-        "Converting a JSON string into a float",
-        "Removing system instructions mid-conversation"
+        "Passing control and the relevant context to another specialized agent",
+        "Shutting the whole server down once a single request has been fully served",
+        "Converting a JSON string into a floating point number format",
+        "Removing the system instructions in the middle of a conversation"
       ],
       "answer": 0,
       "explanation": "Handoff passes the active task—along with necessary state or summary—to another agent better suited for the current stage or domain.",
@@ -417,10 +417,10 @@
       "id": 25,
       "question": "What does 'idempotency' mean for a tool called by an agent?",
       "options": [
-        "Calling the tool multiple times with the same inputs has the same effect as calling it once",
-        "The tool always returns a random number",
-        "The tool runs asynchronously on a separate GPU",
-        "The tool requires no input arguments"
+        "Calling it repeatedly with the same inputs has the same effect as once",
+        "The tool always returns a freshly generated random number on every call",
+        "The tool runs asynchronously on a separate GPU from the main model",
+        "The tool requires no input arguments of any kind to be called"
       ],
       "answer": 0,
       "explanation": "Because agents may retry tool calls after timeouts or ambiguous responses, idempotent tools prevent duplicate charges, duplicate tickets, or repeated writes.",
@@ -434,10 +434,10 @@
       "id": 26,
       "question": "Why should tool error messages returned to an agent be informative yet safe?",
       "options": [
-        "So the agent can understand what failed (e.g., invalid date format) and retry cleanly without leaking secrets",
-        "Because stack traces with API keys improve reasoning",
-        "So the agent can ignore errors completely",
-        "Because error strings replace the system prompt"
+        "So the agent can see what failed and retry without leaking any secrets",
+        "Because stack traces containing API keys improve the agent's reasoning",
+        "So the agent can safely ignore the errors completely and move on",
+        "Because error strings replace the system prompt after each failure"
       ],
       "answer": 0,
       "explanation": "Actionable, sanitized error messages help the model self-correct invalid arguments or missing prerequisites while protecting internal credentials and sensitive details.",
@@ -451,10 +451,10 @@
       "id": 27,
       "question": "What is 'grounding' in an AI agent response?",
       "options": [
-        "Anchoring claims and actions to verified sources, retrieved facts, or tool outputs rather than guessing",
-        "Running the model on a local battery-powered device",
-        "Lowering token count to under 50",
-        "Using only uppercase letters in outputs"
+        "Tying claims and actions to verified sources or tool outputs",
+        "Running the model on a local device powered by a small battery",
+        "Cutting the token count of a response to fewer than 50 tokens",
+        "Writing every output in uppercase letters only to avoid ambiguity"
       ],
       "answer": 0,
       "explanation": "Grounding ties answers and decisions to authoritative data or tool results, reducing unsupported claims and hallucinations.",
@@ -468,10 +468,10 @@
       "id": 28,
       "question": "What is 'tool sprawl' (or too many tools in context)?",
       "options": [
-        "Providing dozens of overlapping or poorly described tools, hurting selection accuracy and bloating prompts",
-        "Having too few tools to answer a question",
-        "Caching tool schemas locally",
-        "Using typed arguments in Python"
+        "Offering dozens of overlapping tools that hurt selection accuracy",
+        "Having too few tools available to answer a given user question",
+        "Caching tool schemas locally to avoid refetching them each time",
+        "Using typed arguments in Python when defining the tool functions"
       ],
       "answer": 0,
       "explanation": "Crowding the tool list with many similar or ambiguous tools increases token overhead and makes it harder for the model to pick the right tool.",
@@ -485,10 +485,10 @@
       "id": 29,
       "question": "How does a code-execution tool (e.g., a sandboxed Python interpreter) help an agent?",
       "options": [
-        "It performs exact calculations, data analysis, parsing, and multi-step logic reliably",
-        "It eliminates the need for any prompts or instructions",
-        "It trains foundation models from scratch during chat",
-        "It bypasses all security boundaries by design"
+        "It runs exact calculations, data analysis, and logic reliably",
+        "It removes the need for any prompts or instructions to the model",
+        "It trains foundation models from scratch during the chat session",
+        "It bypasses all of the security boundaries by design to run faster"
       ],
       "answer": 0,
       "explanation": "Offloading math, data transformations, or algorithmic checks to a sandboxed code interpreter avoids token-level arithmetic errors and enables precise computation.",
@@ -502,10 +502,10 @@
       "id": 30,
       "question": "Why must code execution tools run in a sandboxed environment?",
       "options": [
-        "To isolate file system, network, and compute access from the host system",
-        "To make Python syntax case-insensitive",
-        "To reduce embedding dimensions",
-        "To avoid using JSON"
+        "To isolate file system, network, and compute access from the host",
+        "To make Python syntax case-insensitive for the model's generated code",
+        "To reduce the embedding dimensions of the code before execution",
+        "To avoid having to use JSON for the tool call arguments at all"
       ],
       "answer": 0,
       "explanation": "Generated code can contain bugs, infinite loops, or malicious commands; sandboxing restricts resource usage and protects host infrastructure.",
@@ -519,10 +519,10 @@
       "id": 31,
       "question": "What is 'routing' in an agent system?",
       "options": [
-        "Directing a request or sub-task to the appropriate model, retriever, tool, or workflow path",
-        "Compressing an image into JPEG format",
-        "Sorting database rows alphabetically",
-        "Measuring GPU fan speed"
+        "Sending a request or sub-task to the right model, tool, or workflow path",
+        "Compressing an image into JPEG format before passing it to the model",
+        "Sorting the database rows alphabetically before returning them to the user",
+        "Measuring the GPU fan speed to schedule requests on cooler servers"
       ],
       "answer": 0,
       "explanation": "Routers classify intent or state so queries go to the right specialized agent, index, model tier, or toolset.",
@@ -536,10 +536,10 @@
       "id": 32,
       "question": "Why might an application route simple queries to a smaller/faster model and complex tasks to a stronger model?",
       "options": [
-        "To balance cost and latency against reasoning capability",
-        "Because smaller models have larger context windows by default",
-        "Because larger models cannot read text",
-        "To avoid structured output parsing"
+        "To balance cost and latency against the reasoning capability needed",
+        "Because smaller models always have larger context windows by default",
+        "Because larger models are unable to read plain text input at all",
+        "To avoid having to parse structured output from every response"
       ],
       "answer": 0,
       "explanation": "Model routing optimizes cost and response speed on routine steps while reserving higher-capacity models for harder planning, synthesis, or nuanced judgment.",
@@ -553,10 +553,10 @@
       "id": 33,
       "question": "What is the difference between 'deterministic control flow' and 'autonomous agent loops'?",
       "options": [
-        "Deterministic flow follows fixed code/graph transitions; agent loops let the LLM decide next steps dynamically",
-        "Autonomous loops never call external APIs",
-        "Deterministic flow cannot use LLMs at any step",
-        "There is no difference between them"
+        "Fixed code decides each transition; in agent loops the LLM decides",
+        "Autonomous loops never call external APIs while pipelines always do",
+        "Deterministic flow cannot use an LLM at any step in the pipeline",
+        "There is no real difference between the two beyond the naming used"
       ],
       "answer": 0,
       "explanation": "Many reliable systems combine deterministic steps (validation, retrieval, formatting) with bounded LLM decision points rather than leaving every transition unconstrained.",
@@ -570,10 +570,10 @@
       "id": 34,
       "question": "What is a 'guardrail' in an AI agent application?",
       "options": [
-        "A check or constraint validating inputs, tool arguments, intermediate states, or outputs",
-        "A type of vector similarity metric",
-        "A hardware cooling fan",
-        "A prompt that asks the model to guess when unsure"
+        "A check that validates inputs, tool arguments, states, or outputs",
+        "A type of vector similarity metric used to compare embeddings",
+        "A hardware cooling fan fitted to the servers running the model",
+        "A prompt that tells the model to guess whenever it feels unsure"
       ],
       "answer": 0,
       "explanation": "Guardrails enforce safety, schema validity, policy compliance, scope boundaries, or factual checks before or after model/tool execution.",
@@ -587,10 +587,10 @@
       "id": 35,
       "question": "What is 'least privilege' applied to an agent's tool permissions?",
       "options": [
-        "Giving the agent only the minimal scopes and permissions needed for its assigned task",
+        "Giving the agent only the minimal permissions its task requires",
         "Giving every agent full admin and write access to all systems",
-        "Disabling all read operations",
-        "Allowing unrestricted network access by default"
+        "Disabling all read operations so that the agent can only write",
+        "Allowing unrestricted network access for the agent by default"
       ],
       "answer": 0,
       "explanation": "Least privilege limits blast radius if an agent is manipulated or makes an error—for example, read-only database access when only reporting is needed.",
@@ -604,10 +604,10 @@
       "id": 36,
       "question": "What is 'Agentic RAG' compared to basic single-pass Retrieval-Augmented Generation?",
       "options": [
-        "It uses an agent to dynamically decide when, what, and how to retrieve, query tools, verify, or iterate",
-        "It never uses documents or embeddings",
-        "It always retrieves every document in the database on every token",
-        "It replaces retrieval with random sampling"
+        "It lets an agent decide when and how to retrieve, check, or iterate",
+        "It never uses any documents or embeddings to ground its answers",
+        "It always retrieves every single document in the database on every token",
+        "It replaces the retrieval step with random sampling of documents"
       ],
       "answer": 0,
       "explanation": "Agentic RAG treats retrieval as an active decision and iterative process—selecting indexes/tools, rewriting queries, checking sufficiency, and searching again if needed.",
@@ -621,10 +621,10 @@
       "id": 37,
       "question": "In Agentic RAG, why might an agent reformulate or decompose a user's initial query?",
       "options": [
-        "To match vocabulary better, split multi-part questions, or target specific filters/sources",
-        "To make the query longer without adding meaning",
-        "Because vector databases reject natural language",
-        "To bypass chunking completely"
+        "To match vocabulary, split multi-part questions, or apply filters",
+        "To make the query longer without adding any new meaning to it",
+        "Because vector databases reject natural language queries outright",
+        "To bypass the chunking step of the pipeline entirely and save time"
       ],
       "answer": 0,
       "explanation": "Query rewriting, expansion, and sub-question decomposition help retrieve relevant passages when a user's phrasing is ambiguous, compound, or mismatched to document wording.",
@@ -638,10 +638,10 @@
       "id": 38,
       "question": "What is 'hybrid search' in information retrieval and RAG?",
       "options": [
-        "Combining lexical/keyword search (such as BM25) with dense semantic vector search",
-        "Searching two identical copies of the same vector index",
-        "Running RAG without an embedding model or index",
-        "Using only regex matching on PDFs"
+        "Combining keyword search like BM25 with dense semantic vector search",
+        "Searching two identical copies of the same vector index in parallel",
+        "Running RAG with no embedding model or index of any kind in place",
+        "Using only regex matching to scan PDFs for the matching answers"
       ],
       "answer": 0,
       "explanation": "Hybrid search pairs semantic similarity (good for conceptual matches) with lexical/keyword matching (strong for exact terms, IDs, codes, and names).",
@@ -655,10 +655,10 @@
       "id": 39,
       "question": "What is the role of a 'reranker' (e.g., cross-encoder) after initial candidate retrieval?",
       "options": [
-        "To score retrieved candidate chunks more accurately against the query and reorder top results",
-        "To delete all metadata from documents",
-        "To train the base LLM on user chats",
-        "To convert text into audio"
+        "To score retrieved chunks against the query and reorder them",
+        "To delete all of the metadata from every indexed document chunk",
+        "To train the base LLM on the chat logs of every user session",
+        "To convert the retrieved text into audio for spoken playback"
       ],
       "answer": 0,
       "explanation": "Initial retrieval fetches broad candidates quickly; a reranker evaluates query-document relevance more closely so the highest-signal chunks enter the context window.",
@@ -672,10 +672,10 @@
       "id": 40,
       "question": "Why is chunking strategy important in a RAG or Agentic RAG pipeline?",
       "options": [
-        "Chunks that are too tiny lose context; chunks that are too large dilute relevance and waste tokens",
-        "Chunk size has no effect on retrieval quality",
-        "Larger chunks always guarantee zero hallucinations",
-        "Chunking is only needed for image files"
+        "Tiny chunks lose context; huge ones dilute relevance and waste tokens",
+        "Chunk size has no measurable effect on retrieval quality at all",
+        "Larger chunks always guarantee zero hallucinations in the final answers",
+        "Chunking is only ever needed when the source files are images"
       ],
       "answer": 0,
       "explanation": "Chunk size and overlap affect whether a retrieved passage contains enough surrounding context to be understood without pulling in excessive unrelated noise.",
@@ -689,10 +689,10 @@
       "id": 41,
       "question": "How does metadata filtering improve retrieval in Agentic RAG?",
       "options": [
-        "It narrows search scope by attributes like date, source, access level, or category before or during ranking",
-        "It replaces embeddings with random integers",
-        "It forces the LLM to ignore document titles",
-        "It eliminates the need for any indexing"
+        "It narrows the search by attributes such as date or access level",
+        "It replaces the stored embeddings with randomly generated integers",
+        "It forces the LLM to ignore the titles of all retrieved documents",
+        "It removes the need for any indexing of the underlying documents"
       ],
       "answer": 0,
       "explanation": "Metadata filters (such as document type, product version, or department) prevent irrelevant or outdated documents from polluting retrieval results.",
@@ -706,10 +706,10 @@
       "id": 42,
       "question": "What is 'Corrective RAG' (CRAG) behavior when retrieved documents are low-relevance or insufficient?",
       "options": [
-        "It evaluates retrieval quality and triggers fallback actions like query refinement or web/external search",
-        "It always fabricates an answer without checking relevance",
-        "It permanently deletes the vector store",
-        "It stops the application immediately on any low score"
+        "It grades retrieved results and falls back to refining or web search",
+        "It always fabricates an answer without first checking relevance",
+        "It permanently deletes the whole vector store when scores are low",
+        "It halts the whole application right away on any low relevance score"
       ],
       "answer": 0,
       "explanation": "Corrective patterns grade whether retrieved evidence actually answers the query and fall back to alternative queries or external sources when coverage is weak.",
@@ -723,10 +723,10 @@
       "id": 43,
       "question": "What is 'Self-RAG' characterized by?",
       "options": [
-        "The model generating reflection tokens or decisions on whether to retrieve, critique relevance, and check support",
-        "Using a single static prompt with no retrieval",
-        "Relying exclusively on keyword search without vectors",
-        "Training a model solely on synthetic images"
+        "Reflection tokens that let the model decide to retrieve and critique",
+        "Using one single static prompt with no retrieval step at all in play",
+        "Relying exclusively on keyword search and avoiding any vector index",
+        "Training a model solely on synthetic images of the retrieved pages"
       ],
       "answer": 0,
       "explanation": "Self-RAG incorporates self-assessment signals around whether retrieval is needed, whether retrieved passages are relevant, and whether claims are supported by evidence.",
@@ -740,10 +740,10 @@
       "id": 44,
       "question": "What does 'multi-source' or 'router' RAG enable an agent to do?",
       "options": [
-        "Choose across specialized knowledge bases—such as docs, SQL tables, APIs, or wikis—based on the question",
-        "Store all data inside a single unindexed text file",
-        "Disable citations in every response",
-        "Run only on offline local files"
+        "Choose among sources such as docs, SQL tables, or APIs per question",
+        "Store every piece of data together inside one big unindexed text file",
+        "Disable the citations in every single response the agent produces",
+        "Run only on offline local files with no network access of any kind"
       ],
       "answer": 0,
       "explanation": "Different questions suit different sources—unstructured manuals fit vector search, structured metrics fit SQL/APIs—so an agent can route to the right source or combine them.",
@@ -757,10 +757,10 @@
       "id": 45,
       "question": "Why are citations/source attribution valuable in an Agentic RAG answer?",
       "options": [
-        "They let users verify claims against underlying sources and trace where facts came from",
-        "They automatically prove every claim is 100% true without review",
-        "They reduce token count compared to plain text",
-        "They prevent retrieval from happening"
+        "They let users verify claims and trace where each fact came from",
+        "They automatically prove every claim is true without any review",
+        "They reduce the token count compared with plain unsourced text",
+        "They prevent the retrieval step from happening in the pipeline"
       ],
       "answer": 0,
       "explanation": "Citations link generated statements to specific retrieved sources so users and evaluators can audit provenance and spot misinterpretations.",
@@ -774,10 +774,10 @@
       "id": 46,
       "question": "What is 'GraphRAG' or using a knowledge graph alongside vector search?",
       "options": [
-        "Representing entities and relationships explicitly to answer multi-hop or relational questions",
-        "Plotting embeddings on a 2D scatter plot only",
-        "Replacing all text with node.js scripts",
-        "Using graph paper to sketch UI wireframes"
+        "Modeling entities and relationships to answer multi-hop questions",
+        "Plotting the embeddings on a two-dimensional scatter plot for viewing",
+        "Replacing all of the document text with node.js scripts to execute",
+        "Using graph paper to sketch the UI wireframes of the application"
       ],
       "answer": 0,
       "explanation": "Knowledge graphs capture explicit relationships between entities, helping answer multi-hop or structural questions that pure similarity search over isolated chunks can miss.",
@@ -791,10 +791,10 @@
       "id": 47,
       "question": "What is a common failure mode in RAG even when the right document is retrieved?",
       "options": [
-        "The model ignores or misreads the relevant passage inside a long context ('lost in the middle' or synthesis error)",
-        "The embedding model has too many dimensions",
-        "The user asked a question in English",
-        "The vector index is stored on an SSD"
+        "The model overlooks or misreads the right passage in a long context",
+        "The embedding model outputs too many dimensions for each vector",
+        "The user asked the question in plain English rather than in code",
+        "The vector index is stored on an SSD rather than held in memory"
       ],
       "answer": 0,
       "explanation": "Retrieval success does not guarantee generation success; models can overlook key facts in crowded contexts, conflict with priors, or misinterpret numbers.",
@@ -808,10 +808,10 @@
       "id": 48,
       "question": "What is 'parent-document' or 'small-to-big' retrieval in RAG?",
       "options": [
-        "Retrieving via small focused chunks/summaries for precise matching while passing larger parent context to the LLM",
-        "Deleting child documents after indexing",
-        "Using only the first sentence of every file",
-        "Sorting documents by file size descending"
+        "Match on small chunks, then hand the larger parent text to the LLM",
+        "Deleting all of the child documents once they have been indexed",
+        "Using only the first sentence of every file in the whole corpus",
+        "Sorting every document by file size in descending order first"
       ],
       "answer": 0,
       "explanation": "Matching on small chunks or summaries improves retrieval precision, while expanding to a parent section or window supplies fuller context for generation.",
@@ -825,10 +825,10 @@
       "id": 49,
       "question": "Why should embedding models used at query time match those used at indexing time?",
       "options": [
-        "Vectors from different embedding spaces are not aligned for meaningful similarity comparison",
-        "Different models use different HTTP ports",
-        "Query embeddings do not need numbers",
-        "Matching models prevents text from being tokenized"
+        "Vectors from different models live in unaligned embedding spaces",
+        "Different models are served over different HTTP ports on the host",
+        "Query embeddings are not supposed to contain any numbers at all",
+        "Using matching models stops the input text from being tokenized"
       ],
       "answer": 0,
       "explanation": "Each embedding model defines its own vector space; comparing a query vector from one model against document vectors from another produces misaligned similarity scores.",
@@ -842,10 +842,10 @@
       "id": 50,
       "question": "When should an agent answer 'I don't know' or abstain instead of forcing an answer in RAG?",
       "options": [
-        "When retrieved evidence is missing, contradictory, or insufficient to support a reliable answer",
-        "Whenever the query contains more than five words",
-        "Whenever a vector database is used",
-        "Never; the model should always speculate"
+        "When the evidence is missing, contradictory, or too thin to trust",
+        "Whenever the user query contains more than five words in total",
+        "Whenever a vector database is used somewhere in the pipeline",
+        "Never; the model should always speculate rather than admit doubt"
       ],
       "answer": 0,
       "explanation": "Abstaining when evidence is lacking prevents confident fabrication and lets the user clarify or supply missing documents.",
@@ -859,10 +859,10 @@
       "id": 51,
       "question": "In LangGraph, what are the three foundational building blocks of a graph workflow?",
       "options": [
-        "State, Nodes, and Edges",
-        "Prompts, Embeddings, and Rerankers",
-        "Tokens, Logits, and Checkpoints",
-        "Tables, Views, and Triggers"
+        "State, Nodes, and Edges that connect the steps of the workflow",
+        "Prompts, Embeddings, and Rerankers wired into a retrieval chain",
+        "Tokens, Logits, and Checkpoints produced during model decoding",
+        "Tables, Views, and Triggers defined in the underlying database"
       ],
       "answer": 0,
       "explanation": "LangGraph models workflows around a shared State, Nodes (functions/runnables that read state and return updates), and Edges (control flow transitions between nodes).",
@@ -876,10 +876,10 @@
       "id": 52,
       "question": "How does a 'reducer' (or state annotation) work on a LangGraph state field?",
       "options": [
-        "It defines how new updates returned by nodes merge with existing state values (e.g., appending messages vs. overwriting)",
-        "It reduces the number of CPU cores used by Python",
-        "It deletes all previous messages after every node",
-        "It converts state dictionaries into SQL schemas"
+        "It sets how node updates merge into existing state, such as appending",
+        "It reduces the number of CPU cores that Python uses for each node",
+        "It deletes all of the previous messages from state after every node runs",
+        "It converts the state dictionaries into SQL schemas for persistence"
       ],
       "answer": 0,
       "explanation": "Reducers specify merge behavior per state key—such as appending new messages to a list rather than replacing the whole list with a single item.",
@@ -893,10 +893,10 @@
       "id": 53,
       "question": "What does a 'conditional edge' do in LangGraph?",
       "options": [
-        "Dynamically chooses the next node (or END) based on current state via a routing function",
-        "Pauses execution until midnight",
-        "Encrypts state fields automatically",
-        "Runs every node in the graph in alphabetical order"
+        "It picks the next node, or END, using a routing function over state",
+        "It pauses execution of the whole graph until the following midnight",
+        "It encrypts each of the state fields automatically before every node",
+        "It runs every node in the graph in alphabetical order by node name"
       ],
       "answer": 0,
       "explanation": "Conditional edges inspect state and route execution dynamically—for example, branching to a tool node if tool calls exist or finishing if done.",
@@ -910,10 +910,10 @@
       "id": 54,
       "question": "How do cycles (loops) in LangGraph support iterative agent behaviors?",
       "options": [
-        "They let nodes loop back—such as reasoning -> tool execution -> observation -> refinement—until a stop condition is met",
-        "They cause every graph to fail immediately at compile time",
-        "They prevent state from changing between steps",
-        "They replace all conditional logic"
+        "They let nodes loop back, such as reason then act, until a stop condition",
+        "They make every single graph fail immediately at compile time with an error",
+        "They prevent the state from changing at all between consecutive steps",
+        "They replace all of the conditional logic that the graph would need"
       ],
       "answer": 0,
       "explanation": "Unlike strict acyclic DAGs, cyclic graphs naturally represent iterative loops like tool use, error recovery, or self-reflection until an exit condition triggers.",
@@ -927,10 +927,10 @@
       "id": 55,
       "question": "What is the role of a 'checkpointer' in LangGraph?",
       "options": [
-        "Persisting graph state snapshots across steps/threads to enable memory, resumption, and human-in-the-loop",
-        "Checking Python code formatting before import",
-        "Splitting PDFs into pages",
-        "Serving static frontend assets"
+        "Persisting state snapshots per step to enable memory and resumption",
+        "Checking the Python code formatting before the modules are imported",
+        "Splitting large PDF files into separate pages before ingestion runs",
+        "Serving static frontend assets for the web app that wraps the graph"
       ],
       "answer": 0,
       "explanation": "Checkpointers save state at super-steps so conversations can persist across turns, pause for human approval, resume after interruptions, or inspect history.",
@@ -944,10 +944,10 @@
       "id": 56,
       "question": "In LangGraph, what does a `thread_id` in configuration typically identify?",
       "options": [
-        "A specific conversation or execution thread whose checkpointed state is saved and loaded",
-        "The number of GPU threads per streaming multiprocessor",
-        "The version number of the LLM weights",
-        "A CSS class name"
+        "One conversation or run whose checkpointed state is saved and loaded",
+        "The number of GPU threads assigned to each streaming multiprocessor",
+        "The release version number of the LLM weights used by the model node",
+        "The name of a CSS class applied to style the chat interface output"
       ],
       "answer": 0,
       "explanation": "Passing a `thread_id` scopes persisted checkpoints to a particular session or run so multiple users or conversations stay isolated.",
@@ -961,10 +961,10 @@
       "id": 57,
       "question": "How does LangGraph support 'time travel' or replaying/forking from past states?",
       "options": [
-        "By saving state history in checkpoints so you can inspect past states, fork, or resume from an earlier point",
-        "By rolling back system clock time on the server",
-        "By disabling state persistence completely",
-        "By re-running pretraining on old logs"
+        "By saving checkpoint history so you can inspect, fork, or resume",
+        "By rolling back the system clock time on the host server machine",
+        "By disabling state persistence completely across all of the graph runs",
+        "By re-running model pretraining on the old log files from past runs"
       ],
       "answer": 0,
       "explanation": "Because checkpoints record step-by-step state snapshots, developers can inspect prior states, update state, and branch execution from an earlier checkpoint.",
@@ -978,10 +978,10 @@
       "id": 58,
       "question": "How does LangGraph facilitate human-in-the-loop workflows?",
       "options": [
-        "By supporting breakpoints/interrupts so execution can pause, inspect or update state, and resume",
-        "By forcing every turn to take at least 10 seconds",
-        "By hiding intermediate state from developers",
-        "By disallowing edits to messages"
+        "By supporting interrupts so a run can pause, be inspected, and resume",
+        "By forcing every turn of the conversation to take at least 10 seconds",
+        "By hiding all intermediate state from developers during execution",
+        "By disallowing any edits to the messages stored in the graph state"
       ],
       "answer": 0,
       "explanation": "Interrupts/breakpoints pause execution before or during designated steps, allowing human review or state updates before continuing.",
@@ -995,10 +995,10 @@
       "id": 59,
       "question": "What are `START` and `END` sentinels used for in a LangGraph graph?",
       "options": [
-        "Marking the entry point where external inputs enter and the terminal point where graph execution finishes",
-        "Starting and stopping Docker containers",
-        "Setting minimum and maximum temperature values",
-        "Defining database primary keys"
+        "Marking where external input enters and where graph execution finishes",
+        "Starting and stopping the Docker containers that host the whole application",
+        "Setting the minimum and maximum temperature values for model calls",
+        "Defining the primary keys for the tables in the checkpoint database"
       ],
       "answer": 0,
       "explanation": "`START` connects incoming execution to the initial node(s), while `END` indicates a path that terminates the graph run.",
@@ -1012,10 +1012,10 @@
       "id": 60,
       "question": "What is a 'subgraph' in LangGraph?",
       "options": [
-        "A graph used as a node inside a larger parent graph to modularize workflows or sub-agents",
-        "A subgraph visualization library only",
-        "An error thrown when a node has no edges",
-        "A read-only copy of a database table"
+        "A graph used as a node inside a larger parent graph for modularity",
+        "A visualization library that only draws diagrams of the compiled graph",
+        "An error that is thrown whenever a node is defined with no edges",
+        "A read-only copy of a database table kept for use by the graph state"
       ],
       "answer": 0,
       "explanation": "Subgraphs let you encapsulate specialized sub-workflows or sub-agents and compose them cleanly inside a larger graph.",
@@ -1029,10 +1029,10 @@
       "id": 61,
       "question": "Why might two nodes in LangGraph run in parallel during a super-step?",
       "options": [
-        "When multiple branches are activated from a node or conditional edge in the same step",
-        "Because Python executes all functions on separate servers automatically",
-        "When there are no edges in the graph",
-        "When state is immutable and cannot be read"
+        "Several branches are activated from the same node or conditional edge",
+        "Because Python runs all the functions on separate servers automatically",
+        "Whenever the graph has no edges connecting any of its nodes together",
+        "When the state is immutable and therefore cannot be read by any node"
       ],
       "answer": 0,
       "explanation": "Fanning out to multiple target nodes in a single step lets independent branches execute concurrently and merge their state updates via reducers.",
@@ -1046,10 +1046,10 @@
       "id": 62,
       "question": "What happens if parallel nodes update the same state key without a compatible reducer or merge rule?",
       "options": [
-        "A conflicting update error can occur because multiple values target the same key in one step",
-        "The values are automatically averaged as floats",
-        "The second node's output is always discarded silently",
-        "The graph automatically restarts from `START`"
+        "An update error can occur because several values target the same key",
+        "The values are automatically averaged together as float numbers",
+        "The second node's output is always discarded silently with no warning",
+        "The graph automatically restarts itself from the START node again"
       ],
       "answer": 0,
       "explanation": "When multiple branches write to the same state key in one step, a reducer or deterministic merge rule is needed to combine updates cleanly.",
@@ -1063,10 +1063,10 @@
       "id": 63,
       "question": "What does streaming in LangGraph allow an application to observe during execution?",
       "options": [
-        "Incremental updates such as token streams, node outputs, or state changes as they happen",
-        "Only the final JSON after all nodes finish",
-        "Raw assembly instructions",
-        "Database disk I/O throughput only"
+        "Incremental updates such as tokens, node outputs, or state changes",
+        "Only the final JSON output once every node in the graph has finished",
+        "The raw assembly instructions that the Python interpreter executes",
+        "Only the database disk I/O throughput while the graph is running live"
       ],
       "answer": 0,
       "explanation": "Streaming surfaces real-time progress—such as LLM tokens, node completions, or state snapshots—improving perceived responsiveness and debugging.",
@@ -1080,10 +1080,10 @@
       "id": 64,
       "question": "Why is keeping LangGraph state focused and well-typed (e.g., TypedDict or Pydantic) helpful?",
       "options": [
-        "It clarifies what data flows between nodes, catches shape mismatches early, and keeps checkpoints manageable",
-        "It prevents nodes from ever calling external APIs",
-        "It eliminates the need for tests",
-        "It makes prompts shorter automatically"
+        "It clarifies data flow between nodes and catches shape mismatches",
+        "It prevents nodes from ever calling external APIs during a graph run",
+        "It eliminates the need to write tests for any of the graph's nodes",
+        "It makes the prompts shorter automatically without any extra effort"
       ],
       "answer": 0,
       "explanation": "Explicitly typed state makes contracts between nodes clear, avoids bloated checkpoints, and simplifies debugging.",
@@ -1097,10 +1097,10 @@
       "id": 65,
       "question": "What is the difference between a 'workflow' and an 'agent' in common agent-engineering terminology?",
       "options": [
-        "Workflows often follow predefined code/orchestration paths; agents dynamically direct tools and processes toward a goal",
-        "Workflows never call LLMs; agents never use code",
-        "Agents cannot use loops; workflows always loop infinitely",
-        "The terms are strictly opposite in every library"
+        "Workflows follow set code paths; agents choose their own next steps",
+        "Workflows never call LLMs, while agents never use any code at all",
+        "Agents cannot use loops, whereas workflows always loop infinitely",
+        "The two terms are strictly opposite in every library and framework"
       ],
       "answer": 0,
       "explanation": "A helpful distinction is that workflows orchestrate steps along structured paths, whereas agents exercise more dynamic autonomy over tool selection and multi-step iteration.",
@@ -1114,10 +1114,10 @@
       "id": 66,
       "question": "In LlamaIndex, what is the primary role of an `Index` (such as `VectorStoreIndex` or `SummaryIndex`)?",
       "options": [
-        "Organizing ingested `Document` / `Node` data into a structure optimized for querying or retrieval",
-        "Training a foundation model's weights from scratch",
-        "Rendering HTML templates in the browser",
-        "Managing Kubernetes pods"
+        "Organizing ingested nodes into a structure optimized for retrieval",
+        "Training a foundation model's weights from scratch on the documents",
+        "Rendering the HTML templates for the web pages shown in the browser",
+        "Managing the Kubernetes pods that host the query service deployment"
       ],
       "answer": 0,
       "explanation": "LlamaIndex indexes structure parsed nodes/documents so query engines, retrievers, or agents can locate relevant context efficiently.",
@@ -1131,10 +1131,10 @@
       "id": 67,
       "question": "In LlamaIndex terminology, what is a `Node`?",
       "options": [
-        "A chunk or piece of a source `Document` with content, metadata, and relationships to other chunks",
-        "A physical server machine in a cluster",
-        "A system prompt string",
-        "A loss function value"
+        "A chunk of a source Document with metadata and links to other chunks",
+        "A physical server machine that belongs to a large compute cluster",
+        "A system prompt string that is sent to the LLM at the start of a run",
+        "A loss function value computed during training of the embedding model"
       ],
       "answer": 0,
       "explanation": "Documents are split or parsed into `Node` objects that hold text/content, metadata, and structural links (like next/prev or parent/child relationships).",
@@ -1148,10 +1148,10 @@
       "id": 68,
       "question": "What does a `QueryEngine` in LlamaIndex typically do when given a query?",
       "options": [
-        "Retrieves relevant nodes using a retriever and synthesizes a response using an LLM (and optional postprocessors)",
-        "Deletes all indexes in the workspace",
-        "Compiles TypeScript into WebAssembly",
-        "Encrypts user passwords"
+        "It retrieves relevant nodes and synthesizes a response with an LLM",
+        "It deletes all of the indexes that exist in the current workspace",
+        "It compiles TypeScript source code into WebAssembly binary modules",
+        "It encrypts the stored passwords for all of the application users"
       ],
       "answer": 0,
       "explanation": "A `QueryEngine` wraps retrieval, optional node postprocessing/reranking, and response synthesis into a query-to-answer interface.",
@@ -1165,10 +1165,10 @@
       "id": 69,
       "question": "How can a `QueryEngine` or `Retriever` be exposed to an agent in LlamaIndex?",
       "options": [
-        "By wrapping it as a `QueryEngineTool` (with a name and description) so the agent can invoke it as a tool",
-        "It cannot be used by agents in LlamaIndex",
-        "By renaming the file extension to `.env`",
-        "By disabling all tool schemas"
+        "By wrapping it as a QueryEngineTool with a name and a description",
+        "It cannot be used by agents in LlamaIndex under any circumstances",
+        "By renaming the file extension of the script to .env before running",
+        "By disabling every one of the tool schemas that the agent was given"
       ],
       "answer": 0,
       "explanation": "Wrapping query engines or functions in tools (such as `QueryEngineTool` or `FunctionTool`) lets an agent choose when to query specific knowledge bases.",
@@ -1182,10 +1182,10 @@
       "id": 70,
       "question": "What is a `RouterQueryEngine` in LlamaIndex used for?",
       "options": [
-        "Selecting one or more underlying query engines/tools based on the incoming query and routing selectors",
-        "Routing network packets across subnets",
-        "Converting CSV files into SQLite databases",
-        "Reducing embedding dimensions to 1"
+        "Selecting among query engines or tools based on the incoming query",
+        "Routing network packets across several different subnets in a cluster",
+        "Converting CSV files into SQLite databases before they get indexed",
+        "Reducing the embedding dimensions of every chunk all the way to one"
       ],
       "answer": 0,
       "explanation": "A router query engine inspects the query and routes it to the most appropriate sub-index or query engine (e.g., summary vs. vector vs. SQL).",
@@ -1199,10 +1199,10 @@
       "id": 71,
       "question": "What is a `SubQuestionQueryEngine` in LlamaIndex designed to handle?",
       "options": [
-        "Breaking a complex multi-part question into smaller sub-questions, querying sub-engines, and combining answers",
-        "Answering only yes/no questions",
-        "Running queries without an LLM",
-        "Indexing only image files"
+        "Breaking a complex question into sub-questions and merging answers",
+        "Answering only the yes/no questions that users send to the engine",
+        "Running queries against the index without ever involving any LLM call",
+        "Indexing only image files and skipping every other type of content"
       ],
       "answer": 0,
       "explanation": "Sub-question query engines decompose multi-faceted queries into targeted sub-queries across sources and synthesize a unified response.",
@@ -1216,10 +1216,10 @@
       "id": 72,
       "question": "What are LlamaIndex `Workflows` (event-driven workflows) primarily built around?",
       "options": [
-        "Async Python steps (`@step`) communicating via typed `Event` objects and shared `Context`",
-        "XML configuration files only",
-        "Manual thread locking with global variables",
-        "Static HTML forms"
+        "Async Python steps linked by typed Event objects and a shared Context",
+        "XML configuration files that declare each step of the pipeline only",
+        "Manual thread locking that relies on global variables across steps",
+        "Static HTML forms that users fill in to move between workflow steps"
       ],
       "answer": 0,
       "explanation": "LlamaIndex Workflows model execution as async steps triggered by and emitting typed events, with state managed via a workflow context.",
@@ -1233,10 +1233,10 @@
       "id": 73,
       "question": "In a LlamaIndex event-driven workflow, how do steps pass data and trigger downstream logic?",
       "options": [
-        "By receiving specific input `Event` types, doing work, and returning output `Event` objects",
-        "By writing to a global text file on every line",
-        "By restarting the Python interpreter between steps",
-        "By using only synchronous blocking sleep calls"
+        "By taking in specific Event types and returning new Event objects",
+        "By appending their results to one global text file, line by line",
+        "By restarting the Python interpreter itself between each of the steps",
+        "By using only synchronous blocking sleep calls to coordinate the steps"
       ],
       "answer": 0,
       "explanation": "Steps declare which event types they accept and emit output events that route to matching downstream steps or complete the workflow with a `StopEvent`.",
@@ -1250,10 +1250,10 @@
       "id": 74,
       "question": "What is a `FunctionTool` in LlamaIndex?",
       "options": [
-        "A wrapper that turns a Python function (with type hints and docstring) into a tool usable by an agent",
-        "A built-in SQL database engine",
-        "A visualization chart component",
-        "A tokenizer class"
+        "A wrapper that turns a Python function into a tool an agent can call",
+        "A built-in SQL database engine used for storing the agent's results",
+        "A visualization chart component for plotting the retrieval scores",
+        "A tokenizer class that splits the user input text into model tokens"
       ],
       "answer": 0,
       "explanation": "`FunctionTool.from_defaults(fn=...)` inspects function signatures, type annotations, and docstrings to expose a Python function as an agent tool.",
@@ -1267,10 +1267,10 @@
       "id": 75,
       "question": "Why are Python type annotations and clear docstrings important when creating a `FunctionTool` in LlamaIndex?",
       "options": [
-        "They help derive accurate parameter schemas and tool descriptions for the LLM",
-        "They make Python code run 100x faster without compilation",
-        "They disable argument validation",
-        "They replace the need for an LLM"
+        "They help derive accurate parameter schemas and tool descriptions",
+        "They make Python code run 100x faster even without any compilation",
+        "They disable argument validation inside the tool function entirely",
+        "They remove the need for an LLM anywhere else in the application"
       ],
       "answer": 0,
       "explanation": "Clear type hints and docstrings communicate expected argument types and tool semantics so the model forms valid tool calls.",
@@ -1284,10 +1284,10 @@
       "id": 76,
       "question": "What does a `NodePostprocessor` do in LlamaIndex's retrieval pipeline?",
       "options": [
-        "Filters, transforms, or reranks retrieved `Node`s before they are sent to the response synthesizer",
-        "Parses raw PDFs into `Document` objects",
-        "Manages API billing keys",
-        "Compiles embeddings into binary executables"
+        "Filters, transforms, or reranks retrieved Nodes before synthesis",
+        "Parses raw PDF files into Document objects before the indexing step",
+        "Manages the API billing keys for the LLM providers in the project",
+        "Compiles the embeddings into binary executables for faster lookup"
       ],
       "answer": 0,
       "explanation": "Node postprocessors sit after retrieval—handling similarity cutoffs, keyword filtering, metadata post-filtering, or cross-encoder reranking.",
@@ -1301,10 +1301,10 @@
       "id": 77,
       "question": "What is the role of a `SummaryIndex` in LlamaIndex compared to a `VectorStoreIndex`?",
       "options": [
-        "A summary index often traverses or synthesizes across nodes broadly (e.g., for high-level summaries), while a vector index retrieves top-k similar nodes",
-        "A summary index only stores images",
-        "A vector index cannot store text",
-        "A summary index deletes text after reading it"
+        "A summary index scans nodes broadly; a vector index fetches top-k",
+        "A summary index only stores image files, never any plain text content",
+        "A vector index cannot store any text, only numeric labels and flags",
+        "A summary index deletes each text chunk right after reading it once"
       ],
       "answer": 0,
       "explanation": "Vector search targets specific relevant passages by similarity, whereas summary-style indexing/querying is suited to broad synthesis or full-document overview tasks.",
@@ -1318,10 +1318,10 @@
       "id": 78,
       "question": "What is `PropertyGraphIndex` in LlamaIndex primarily used for?",
       "options": [
-        "Building and querying knowledge graphs with labeled entities, relations, and properties alongside vector search",
-        "Styling CSS grid layouts",
-        "Scheduling cron jobs on Linux",
-        "Compressing audio files"
+        "Building and querying knowledge graphs of entities and relations",
+        "Styling the CSS grid layouts used in the chat frontend of the app",
+        "Scheduling cron jobs on a Linux server for periodic index refreshes",
+        "Compressing audio files before they are passed to the speech model"
       ],
       "answer": 0,
       "explanation": "Property graph indexes extract entities and relationships (triplets/properties) to support graph traversal and structured relational reasoning alongside embeddings.",
@@ -1335,10 +1335,10 @@
       "id": 79,
       "question": "Why might an agent in LlamaIndex use an `ObjectIndex` when there are many tools or objects?",
       "options": [
-        "To retrieve only the most relevant tools/objects dynamically instead of passing all of them every time",
-        "To convert all objects into plain strings",
-        "To avoid using any retrieval at all",
-        "To store only integers"
+        "To fetch only the most relevant tools instead of passing all of them",
+        "To convert every one of the objects into plain strings before use",
+        "To avoid using any form of retrieval at all in the agent's setup",
+        "To make sure that the index stores only integers and nothing more"
       ],
       "answer": 0,
       "explanation": "When a toolset grows large, retrieving relevant tools dynamically reduces prompt size and helps the agent focus on pertinent tools.",
@@ -1352,10 +1352,10 @@
       "id": 80,
       "question": "What does 'chat memory' (such as a chat memory buffer) do in a multi-turn LlamaIndex agent or chat engine?",
       "options": [
-        "Retains recent conversation messages—often within a token limit—so follow-up questions have context",
-        "Trains a new LLM after every user message",
-        "Clears all system prompts after turn 1",
-        "Prevents users from asking follow-up questions"
+        "It keeps recent messages, often within a token limit, for follow-ups",
+        "It trains a brand new LLM from scratch after every user message",
+        "It clears all of the system prompts after the first turn is over",
+        "It prevents the users from asking any follow-up questions at all"
       ],
       "answer": 0,
       "explanation": "Chat memory buffers store conversational history up to a configured token budget so pronouns, follow-ups, and prior context stay accessible.",
@@ -1369,10 +1369,10 @@
       "id": 81,
       "question": "Why is evaluating AI agents harder than evaluating a single static text classification model?",
       "options": [
-        "Agents involve multi-step trajectories, tool calls, changing environments, and multiple valid paths to a goal",
-        "Agents never produce text outputs",
-        "Classification models cannot use test sets",
-        "Agents always run deterministically with zero variance"
+        "They run multi-step trajectories, use tools, and have many valid paths",
+        "Agents never produce any text outputs that can be scored directly",
+        "Classification models cannot be evaluated on a held-out test set",
+        "Agents always behave fully deterministically with absolutely zero variance"
       ],
       "answer": 0,
       "explanation": "An agent can reach the right outcome via different tool sequences or fail halfway through a multi-step chain, requiring evaluation of both final results and intermediate steps.",
@@ -1386,10 +1386,10 @@
       "id": 82,
       "question": "What is the difference between 'trajectory/process evaluation' and 'outcome/final-answer evaluation' for an agent?",
       "options": [
-        "Trajectory checks the steps/tools/decisions taken along the way; outcome checks the final result or state achieved",
-        "Outcome evaluation ignores the final answer",
-        "Trajectory evaluation only measures GPU temperature",
-        "They measure the exact same thing"
+        "Trajectory checks the steps taken; outcome checks the final result",
+        "Outcome evaluation ignores the final answer and checks only the logs",
+        "Trajectory evaluation only ever measures the GPU temperature of hosts",
+        "They both measure exactly the same thing in exactly the same way"
       ],
       "answer": 0,
       "explanation": "An agent might get lucky on a final answer while calling the wrong tool or violating policy, or take sound steps and hit an API limit—evaluating both gives fuller insight.",
@@ -1403,10 +1403,10 @@
       "id": 83,
       "question": "In RAG evaluation, what does 'context relevance' (or retrieval relevance) measure?",
       "options": [
-        "Whether the retrieved passages are actually relevant and useful for answering the user's query",
-        "Whether the LLM speaks politely",
-        "How many lines of CSS are in the UI",
-        "How fast the database server reboots"
+        "Whether the retrieved passages are useful for answering the query",
+        "Whether the LLM speaks politely when it phrases the final answer",
+        "How many lines of CSS are used to style the retrieval user interface",
+        "How fast the database server manages to reboot after a hard crash"
       ],
       "answer": 0,
       "explanation": "Context relevance evaluates the retriever—checking if returned chunks contain pertinent information rather than off-topic noise.",
@@ -1420,10 +1420,10 @@
       "id": 84,
       "question": "In RAG evaluation, what does 'groundedness' or 'faithfulness' measure?",
       "options": [
-        "Whether claims in the generated answer are supported by the retrieved context without hallucinating outside facts",
-        "Whether the answer is under 50 words",
-        "Whether the user clicked a thumbs-up icon",
-        "Whether the vector database uses cosine distance"
+        "Whether the claims in the answer are backed by the retrieved context",
+        "Whether the final answer is kept under fifty words in total length",
+        "Whether the user clicked a thumbs-up icon after reading the answer",
+        "Whether the vector database is configured to use cosine distance"
       ],
       "answer": 0,
       "explanation": "Faithfulness/groundedness checks if each statement in the response is backed by provided evidence rather than invented or extrapolated without support.",
@@ -1437,10 +1437,10 @@
       "id": 85,
       "question": "What does 'answer relevance' evaluate in a QA or RAG system?",
       "options": [
-        "How directly and completely the generated response addresses the user's actual question",
-        "The size of the embedding vector",
-        "The number of database indexes",
-        "Whether the model used streaming"
+        "How directly and completely the response addresses the actual question",
+        "The size of the embedding vector used to index the question text",
+        "The total number of database indexes that exist for the knowledge base",
+        "Whether the model used streaming to deliver the response to the user"
       ],
       "answer": 0,
       "explanation": "A response can be faithful to a retrieved document yet fail to answer what the user asked; answer relevance checks alignment with the user's intent/question.",
@@ -1454,10 +1454,10 @@
       "id": 86,
       "question": "What is 'LLM-as-a-judge' in agent and RAG evaluation?",
       "options": [
-        "Using an LLM with a structured rubric to score or compare outputs against criteria",
-        "Replacing all human testing and deterministic assertions permanently",
-        "Letting users judge model weights directly",
-        "A courtroom legal ruling on AI copyright"
+        "Using an LLM with a rubric to score or compare outputs on criteria",
+        "Replacing every human test and deterministic assertion permanently",
+        "Letting the users judge the model weights directly by inspection",
+        "A courtroom ruling on who owns the copyright of AI generated text"
       ],
       "answer": 0,
       "explanation": "LLM-as-a-judge uses a strong model and clear grading rubric to scale qualitative evaluations—though it works best paired with deterministic checks and human calibration.",
@@ -1471,10 +1471,10 @@
       "id": 87,
       "question": "What is 'position bias' when using an LLM-as-a-judge to compare two responses?",
       "options": [
-        "Favoring whichever option appears first (or second) regardless of actual quality",
-        "Giving higher scores to longer words",
-        "Preferring answers written in lowercase",
-        "Scoring faster responses lower"
+        "Favoring whichever response comes first or second regardless of quality",
+        "Giving systematically higher scores to the answers that use longer words",
+        "Preferring the answers that are written entirely in lowercase letters",
+        "Scoring the faster responses lower than the slower ones every time"
       ],
       "answer": 0,
       "explanation": "Judges can exhibit positional preference; swapping response order across runs helps detect and mitigate position bias.",
@@ -1488,10 +1488,10 @@
       "id": 88,
       "question": "Why should deterministic assertions (like schema checks, tool-call checks, or exact unit tests) accompany LLM judges?",
       "options": [
-        "Deterministic checks are fast, reproducible, and exact for verifiable constraints like schemas, permissions, or calculations",
-        "Deterministic checks never pass on valid outputs",
-        "LLM judges cannot output numbers",
-        "Deterministic checks replace the need for test datasets"
+        "They are fast, repeatable, and exact for schemas and permissions",
+        "Deterministic checks never pass on any valid outputs from the agent",
+        "LLM judges are unable to output numbers in any kind of scoring format",
+        "They remove the need to build any test dataset for the agent at all"
       ],
       "answer": 0,
       "explanation": "Hard invariants—such as valid JSON arguments, required filters, forbidden actions, or exact math/DB state—are best verified deterministically.",
@@ -1505,10 +1505,10 @@
       "id": 89,
       "question": "What is a 'golden dataset' (or evaluation benchmark dataset) for an agent?",
       "options": [
-        "A curated set of representative test cases (inputs, expected behaviors/criteria, or reference states) used for regression testing",
-        "A dataset containing only 100% synthetic random noise",
-        "Production logs that are never filtered",
-        "The model's pretraining corpus"
+        "A curated set of representative test cases used for regression testing",
+        "A dataset that consists only of purely synthetic random noise data",
+        "Raw production logs that are kept as they are and never filtered",
+        "The complete pretraining corpus that was used to train the base model itself"
       ],
       "answer": 0,
       "explanation": "A golden evaluation set provides a repeatable benchmark—including edge cases and past failure cases—to measure changes across prompts, models, or tools.",
@@ -1522,10 +1522,10 @@
       "id": 90,
       "question": "What is 'tracing' (or observability tracing) in an agent application?",
       "options": [
-        "Recording hierarchical spans for LLM calls, tool invocations, retrievals, latency, tokens, and errors across a run",
-        "Tracing a drawing on paper",
-        "Disabling logging in production",
-        "Compressing JSON files with zip"
+        "Recording nested spans for LLM calls, tools, retrievals, and errors",
+        "Tracing a drawing onto paper by following the outline of the shape",
+        "Disabling all logging in production to save on the storage costs",
+        "Compressing the JSON log files with zip to save a lot of disk space"
       ],
       "answer": 0,
       "explanation": "Traces capture the step-by-step execution tree of a request—showing inputs, outputs, durations, token counts, and failures at each span.",
@@ -1539,10 +1539,10 @@
       "id": 91,
       "question": "Why is tracking both token cost and p95/p99 latency critical in agent evaluation?",
       "options": [
-        "Multi-step agent loops can multiply token spend and tail latency quickly, impacting user experience and unit economics",
-        "Latency and cost are always constant regardless of step count",
-        "High latency improves answer faithfulness",
-        "Token usage only matters during pretraining"
+        "Multi-step loops can multiply token spend and tail latency quickly",
+        "Latency and cost are always constant regardless of the step count",
+        "High latency is known to improve the faithfulness of the answers",
+        "Token usage only matters while the foundation model is pretrained"
       ],
       "answer": 0,
       "explanation": "An agent taking 8 steps instead of 2—or retrying failed tool calls—can spike both cost and tail latency even when accuracy looks acceptable.",
@@ -1556,10 +1556,10 @@
       "id": 92,
       "question": "What is 'tool call accuracy' (or tool selection accuracy) as an agent metric?",
       "options": [
-        "Whether the agent selects the right tool(s) and supplies valid, accurate arguments for the task",
-        "Whether the user's internet connection is wired",
-        "How many tools are registered in total",
-        "Whether the LLM uses a system prompt"
+        "Whether the agent picks the right tools and passes valid arguments",
+        "Whether the user's internet connection is wired and not wireless",
+        "How many tools in total are registered with the agent at startup",
+        "Whether the LLM is given a system prompt at the start of each run"
       ],
       "answer": 0,
       "explanation": "Tool-use metrics evaluate if the agent calls appropriate tools when needed, avoids unnecessary calls, and passes valid parameters.",
@@ -1573,10 +1573,10 @@
       "id": 93,
       "question": "Why is 'online evaluation' (monitoring live production traffic and user feedback) complementary to 'offline evaluation'?",
       "options": [
-        "Offline tests use static benchmarks, while online monitoring catches real-world distribution shifts, unseen edge cases, and live failures",
-        "Offline evaluation cannot run before deployment",
-        "Online evaluation eliminates the need for version control",
-        "They test completely unrelated systems"
+        "Live monitoring catches real-world drift and edge cases offline misses",
+        "Offline evaluation is not able to run at all before the deployment happens",
+        "Online evaluation removes the need to use any version control tools",
+        "They test two entirely unrelated systems that never interact at all"
       ],
       "answer": 0,
       "explanation": "Offline evals catch regressions before release, while online tracing, sampling, and user feedback reveal real-world queries, drift, and edge cases to feed back into datasets.",
@@ -1590,10 +1590,10 @@
       "id": 94,
       "question": "What is 'pass@k' (or task success rate over multiple attempts) useful for measuring in agents?",
       "options": [
-        "How often a stochastic agent succeeds within k attempts on a task",
-        "The number of parameters in a model divided by k",
-        "The exact character length of a prompt",
-        "How many CPU cores are available"
+        "How often a stochastic agent succeeds within k attempts at a task",
+        "The number of model parameters divided by the value of k chosen",
+        "The exact character length of the prompt that is sent to the model",
+        "How many CPU cores are available to the machine running the agent"
       ],
       "answer": 0,
       "explanation": "Because sampling or multi-step reasoning introduces variance, measuring success across multiple runs (such as pass@k or consistency across trials) shows reliability vs. luck.",
@@ -1607,10 +1607,10 @@
       "id": 95,
       "question": "What is a key risk of 'verbosity bias' in an LLM-as-a-judge rubric?",
       "options": [
-        "The judge awards higher scores to longer, more elaborate answers even when concise ones are more accurate",
-        "The judge penalizes any answer over 10 words",
-        "The judge only reads the first sentence",
-        "The judge converts scores to binary zero"
+        "Longer answers score higher even if concise ones are more accurate",
+        "The judge penalizes any answer that goes over ten words in length",
+        "The judge only ever reads the first sentence of each submitted answer",
+        "The judge converts every score it assigns into a binary zero value"
       ],
       "answer": 0,
       "explanation": "Without explicit rubric guidance, LLM judges sometimes equate length or confident tone with quality unless conciseness and accuracy are explicitly scored.",
@@ -1624,10 +1624,10 @@
       "id": 96,
       "question": "What is 'error analysis' (inspecting failed traces) in an agent development cycle?",
       "options": [
-        "Systematically reviewing failed runs and categorizing root causes—like bad retrieval, wrong tool args, or poor instructions",
-        "Hiding all exceptions from logs",
-        "Changing the model temperature at random until tests pass",
-        "Deleting failed test cases"
+        "Reviewing failed runs and grouping root causes such as bad retrieval",
+        "Hiding all of the exceptions from the logs so runs look successful",
+        "Changing the model temperature at random until the tests all pass",
+        "Deleting the failed test cases so that the pass rate looks better"
       ],
       "answer": 0,
       "explanation": "Inspecting real failure traces helps pinpoint whether bottlenecks live in prompts, tool schemas, retrieval quality, state transitions, or model capability.",
@@ -1641,10 +1641,10 @@
       "id": 97,
       "question": "Why should you mock or isolate external side effects (like sending real emails or charging cards) during automated agent evals?",
       "options": [
-        "To keep test runs safe, repeatable, and free of unintended real-world impact",
-        "Because mocked tools cannot return JSON",
-        "To make tests slower and non-reproducible",
-        "Because real APIs never work in Python"
+        "To keep test runs safe, repeatable, and free of real-world impact",
+        "Because mocked tools are not able to return JSON in any response",
+        "To make the tests run slower and be less reproducible each time",
+        "Because the real APIs never work when they are called from Python"
       ],
       "answer": 0,
       "explanation": "Stubbing or sandboxing external side-effecting APIs prevents real-world mutations during tests and lets you simulate specific responses or error states reliably.",
@@ -1658,10 +1658,10 @@
       "id": 98,
       "question": "What is 'recall@k' in retrieval evaluation for RAG?",
       "options": [
-        "The proportion of relevant target documents/passages that appear within the top k retrieved results",
-        "The percentage of generated tokens that are capitalized",
-        "The time taken to embed a single word",
-        "The number of prompts cached in memory"
+        "The share of relevant documents that appear within the top k results",
+        "The percentage of the generated tokens that are capitalized letters",
+        "The time taken to compute an embedding for a single word of text",
+        "The number of prompts that are cached in memory at a given moment"
       ],
       "answer": 0,
       "explanation": "Recall@k measures whether the retriever actually surfaced the needed relevant items in the top k candidates—if not, generation lacks the needed evidence.",
@@ -1675,10 +1675,10 @@
       "id": 99,
       "question": "What is 'precision@k' in retrieval evaluation for RAG?",
       "options": [
-        "The proportion of the top k retrieved items that are actually relevant",
-        "The decimal precision of floating-point weights",
-        "The number of retries made by an agent",
-        "The total size of the vector database"
+        "The share of the top k retrieved items that are actually relevant",
+        "The decimal precision of the floating-point weights in the model",
+        "The number of retries an agent makes before finally giving up on it",
+        "The total on-disk size of the vector database across all of its shards"
       ],
       "answer": 0,
       "explanation": "Precision@k measures signal-to-noise among the top k retrieved results; low precision floods the context window with irrelevant passages.",
@@ -1692,10 +1692,10 @@
       "id": 100,
       "question": "Why is 'end-to-end task completion' (e.g., whether a database ticket or booking reached the intended final state) valuable for agent evals?",
       "options": [
-        "It verifies real-world goal achievement rather than surface-level phrasing alone",
-        "It replaces the need to check any intermediate steps",
-        "It only applies to image generation models",
-        "It measures file compression ratios"
+        "It confirms the real-world goal was met, not just surface phrasing",
+        "It replaces the need to check any of the intermediate steps taken at all",
+        "It only applies to image generation models and not to text agents",
+        "It measures the file compression ratios of the generated outputs"
       ],
       "answer": 0,
       "explanation": "Checking final environment/state outcomes confirms the agent actually accomplished the user's objective, not just sounded plausible in text.",
@@ -1709,10 +1709,10 @@
       "id": 101,
       "question": "In an agent's system prompt, why is separating 'role/goal', 'tool usage rules', and 'output/safety constraints' helpful?",
       "options": [
-        "It makes instructions clearer, easier to maintain, and less prone to conflicting rules",
-        "It automatically doubles the context window",
-        "It prevents the model from using markdown",
-        "It removes the need for tool schemas"
+        "It makes instructions clearer and less prone to conflicting rules",
+        "It automatically doubles the size of the model's context window",
+        "It stops the model from using markdown in any of its responses",
+        "It removes the need to define any schemas for the agent's tools"
       ],
       "answer": 0,
       "explanation": "Structured, non-contradictory instructions make it easier for models to follow priorities and for engineers to debug or update behavior.",
@@ -1726,10 +1726,10 @@
       "id": 102,
       "question": "What happens when a system prompt contains contradictory instructions—such as 'always call a tool first' and 'never call tools for general greetings' without clear scoping?",
       "options": [
-        "The model may behave inconsistently or make unnecessary tool calls on simple turns",
-        "The compiler merges them into a single mathematical formula",
-        "The second rule always deletes the first from memory",
-        "Token usage drops to zero"
+        "It may behave inconsistently or call tools needlessly on greetings",
+        "The compiler merges both of them into a single mathematical formula",
+        "The second rule always deletes the first one from the model's memory",
+        "The token usage for the conversation drops to exactly zero at once"
       ],
       "answer": 0,
       "explanation": "Conflicting rules create ambiguity in decision boundaries; explicit scoping and examples clarify when tools should vs. should not be invoked.",
@@ -1743,10 +1743,10 @@
       "id": 103,
       "question": "What is 'few-shot prompting' in an agent or tool-calling setup?",
       "options": [
-        "Providing concrete examples of inputs, tool calls, or reasoning patterns to guide desired behavior",
-        "Running only a few training epochs on a cluster",
-        "Limiting a user to three messages",
-        "Using a model with fewer than one billion parameters"
+        "Giving concrete examples of inputs and tool calls to guide behavior",
+        "Running only a few training epochs on a cluster of GPU machines",
+        "Limiting each user to only three messages per conversation window",
+        "Using a model that has fewer than one billion parameters in total"
       ],
       "answer": 0,
       "explanation": "Few-shot examples demonstrate expected formatting, argument conventions, or disambiguation patterns concretely.",
@@ -1760,10 +1760,10 @@
       "id": 104,
       "question": "What is 'temperature' in LLM decoding, and how does it affect agent behavior?",
       "options": [
-        "It scales randomness/diversity of token sampling; lower values favor more focused/deterministic choices, higher values increase variety",
-        "It measures server CPU heat in Celsius",
-        "It sets the maximum number of tool calls allowed",
-        "It controls vector database indexing speed"
+        "It scales sampling randomness; lower values are more deterministic",
+        "It measures how hot the server CPU gets while a model is running",
+        "It sets the maximum number of tool calls that an agent may make",
+        "It controls how fast the vector database builds its search index"
       ],
       "answer": 0,
       "explanation": "Lower temperature generally yields more consistent tool arguments and structured outputs, while higher temperature increases exploration or variability.",
@@ -1777,10 +1777,10 @@
       "id": 105,
       "question": "Why is 'timeout handling' important on every external tool or API call made by an agent?",
       "options": [
-        "External services can hang or respond slowly, which would otherwise block the entire agent run",
-        "Timeouts increase embedding accuracy",
-        "External APIs never experience slowdowns",
-        "Timeouts convert synchronous code into assembly"
+        "Services can hang or respond slowly and block the entire agent run",
+        "Timeouts increase the accuracy of the embeddings that are returned",
+        "External APIs never experience slowdowns or outages of any kind",
+        "Timeouts convert synchronous Python code into assembly language"
       ],
       "answer": 0,
       "explanation": "Setting explicit timeouts prevents a slow or hung external API from stalling user requests or holding open worker connections indefinitely.",
@@ -1794,10 +1794,10 @@
       "id": 106,
       "question": "What is 'exponential backoff with jitter' useful for during transient tool or API rate-limit errors?",
       "options": [
-        "Spacing out retries progressively with slight randomness to avoid hammering rate-limited services simultaneously",
-        "Retrying immediately in a tight spin-loop with zero delay",
-        "Deleting all queued requests permanently",
-        "Lowering vector dimensions on every retry"
+        "Spacing out retries with growing, slightly random delays between them",
+        "Retrying immediately in a tight spin-loop with absolutely zero delay",
+        "Permanently deleting all of the requests that are waiting in the queue",
+        "Lowering the vector dimensions a little more on every single retry"
       ],
       "answer": 0,
       "explanation": "Exponential backoff plus jitter reduces retry storms and gives transient rate limits or network hiccups room to recover.",
@@ -1811,10 +1811,10 @@
       "id": 107,
       "question": "What is 'schema validation' (e.g., validating tool arguments with Pydantic or JSON Schema before execution)?",
       "options": [
-        "Checking that required fields, types, ranges, and formats are valid before running a tool",
-        "Encrypting database backups",
-        "Rendering charts in a web browser",
-        "Removing docstrings from functions"
+        "Checking required fields, types, and ranges before running the tool",
+        "Encrypting the database backups before they are stored off-site",
+        "Rendering the charts that summarize the results in a web browser",
+        "Removing the docstrings from the functions before they are registered"
       ],
       "answer": 0,
       "explanation": "Validating arguments against a strict schema catches missing required fields or wrong types early and can return clear validation feedback.",
@@ -1828,10 +1828,10 @@
       "id": 108,
       "question": "Why might an agent pass a stale or wrong identifier (like an order ID or user ID) to a tool?",
       "options": [
-        "Because it guessed an ID instead of looking it up via a search/lookup tool or confused similar IDs in history",
-        "Because JSON cannot store strings or integers",
-        "Because IDs are always random on every read",
-        "Because system prompts forbid IDs"
+        "Because it guessed an ID rather than looking it up with a tool",
+        "Because JSON is unable to store either strings or integer values",
+        "Because IDs are generated afresh at random on every single read",
+        "Because system prompts are not allowed to mention any identifiers"
       ],
       "answer": 0,
       "explanation": "Agents sometimes fabricate plausible-looking IDs or mix up IDs from earlier turns if not required to retrieve and verify exact IDs from lookup tools.",
@@ -1845,10 +1845,10 @@
       "id": 109,
       "question": "What is 'stateful' vs. 'stateless' behavior in an agent API or service?",
       "options": [
-        "Stateful services persist/track conversation or workflow state across requests; stateless services rely on callers or external stores to supply context",
-        "Stateless services cannot use LLMs",
-        "Stateful services never store data anywhere",
-        "There is no difference in multi-turn apps"
+        "Stateful services keep state across requests; stateless ones do not",
+        "Stateless services are unable to make use of LLMs in processing",
+        "Stateful services never store any data anywhere in their system",
+        "There is no difference between them in a multi-turn application"
       ],
       "answer": 0,
       "explanation": "Multi-turn agents need state across turns—either passed explicitly each turn or persisted in a session/checkpoint store keyed by conversation/thread ID.",
@@ -1862,10 +1862,10 @@
       "id": 110,
       "question": "What is 'parallel tool calling' in modern tool-use models?",
       "options": [
-        "Emitting multiple independent tool calls in a single model turn when they do not depend on each other's outputs",
-        "Running the same prompt on ten different companies' APIs at once",
-        "Compiling C++ code in parallel",
-        "Streaming audio and video simultaneously"
+        "Emitting several independent tool calls in one turn at the same time",
+        "Running one prompt against ten different companies' APIs at once",
+        "Compiling C++ code on several separate processor cores in parallel at once",
+        "Streaming audio and video to the user's device at the same time"
       ],
       "answer": 0,
       "explanation": "When an agent needs independent pieces of info—like weather in two cities or two unrelated lookups—parallel tool calls reduce round-trips and latency.",
@@ -1879,10 +1879,10 @@
       "id": 111,
       "question": "When should an agent NOT issue tool calls in parallel?",
       "options": [
-        "When step B depends on an output or ID returned by step A",
-        "When querying two independent read-only endpoints",
-        "When fetching two separate documents",
-        "When checking two unrelated metrics"
+        "When the second step needs an output or ID from the first step",
+        "When querying two independent read-only endpoints for fresh data",
+        "When fetching two separate documents that do not overlap at all",
+        "When checking two unrelated metrics in different monitoring tools"
       ],
       "answer": 0,
       "explanation": "Dependent steps—such as looking up a customer ID first and then querying that customer's orders—must wait for the prior result.",
@@ -1896,10 +1896,10 @@
       "id": 112,
       "question": "What is 'PII redaction' or 'data sanitization' in an agent pipeline?",
       "options": [
-        "Masking or filtering sensitive personal/secret data before logging, storing, or sending to external models/tools",
-        "Adding extra personal details to every log entry",
-        "Converting text into uppercase",
-        "Increasing vector dimensions"
+        "Masking sensitive personal data before logging, storing, or sharing it",
+        "Adding extra personal details into every single entry written to the logs",
+        "Converting every piece of text into uppercase before it is stored",
+        "Increasing the vector dimensions of every embedding before storage"
       ],
       "answer": 0,
       "explanation": "Redacting sensitive fields (like API keys, SSNs, or private credentials) protects privacy and prevents secrets from leaking into logs, traces, or third-party prompts.",
@@ -1913,10 +1913,10 @@
       "id": 113,
       "question": "What is a 'tool call loop' bug where an agent keeps calling the same tool with identical arguments?",
       "options": [
-        "A failure mode where the agent does not recognize a repeated/unhelpful output and keeps retrying the same action",
-        "A hardware feature that speeds up loops",
-        "A type of vector index compression",
-        "A way to reduce token usage"
+        "The agent fails to notice an unhelpful output and keeps repeating it",
+        "A hardware feature that speeds up the loops in compiled programs",
+        "A type of vector index compression used in large scale databases",
+        "A technique for reducing token usage during very long agent runs"
       ],
       "answer": 0,
       "explanation": "If a tool returns empty/ambiguous results or an error the agent misinterprets, it may repeat identical calls unless loop detection or step limits intervene.",
@@ -1930,10 +1930,10 @@
       "id": 114,
       "question": "Why is 'observability' distinct from basic 'logging' in complex agent systems?",
       "options": [
-        "Observability connects structured traces, metrics, and context across distributed steps so you can understand why a system behaved a certain way",
-        "Observability means watching the screen without saving data",
-        "Logging cannot record timestamps",
-        "Observability replaces all error handling"
+        "It links traces, metrics, and context to explain why a system behaved",
+        "Observability means watching the screen without saving any of the data",
+        "Logging is unable to record timestamps for the events in a system",
+        "Observability replaces all of the error handling in the application"
       ],
       "answer": 0,
       "explanation": "While basic logs print individual events, agent observability correlates spans, inputs/outputs, tool calls, latency, and costs across a multi-step run.",
@@ -1947,10 +1947,10 @@
       "id": 115,
       "question": "In Agentic RAG, what is 'query expansion' or 'multi-query retrieval'?",
       "options": [
-        "Generating alternative phrasings or related angles of a query to retrieve broader relevant passages and union/rank results",
-        "Expanding a PDF file into a ZIP archive",
-        "Adding random words to pad token length",
-        "Replacing embeddings with keyword counts only"
+        "Generating alternative phrasings of a query to retrieve more passages",
+        "Expanding a PDF file into a ZIP archive before the index is built",
+        "Adding random words to a query so that it reaches a target token length",
+        "Replacing the embeddings with plain keyword counts for every query"
       ],
       "answer": 0,
       "explanation": "Generating variant queries helps overcome phrasing mismatch so relevant chunks missed by one wording are still surfaced.",
@@ -1964,10 +1964,10 @@
       "id": 116,
       "question": "What is 'HyDE' (Hypothetical Document Embeddings) in retrieval?",
       "options": [
-        "Generating a hypothetical answer/document for a query and embedding it to search for similar real documents",
-        "Hiding all documents from search results",
-        "Using a hash function instead of embeddings",
-        "Deleting stop words from queries"
+        "Embedding a generated, hypothetical answer to find real documents",
+        "Hiding all of the documents from the search results of each query",
+        "Using a hash function rather than embeddings to compare documents",
+        "Deleting the stop words from the user queries before they are run"
       ],
       "answer": 0,
       "explanation": "HyDE generates a plausible answer draft to bridge the style gap between a short question and detailed passages in the corpus, then searches by similarity.",
@@ -1981,10 +1981,10 @@
       "id": 117,
       "question": "Why can 'chunk overlap' help when splitting documents into chunks for RAG?",
       "options": [
-        "It preserves context across chunk boundaries so sentences or ideas split near an edge are not cut off abruptly",
-        "It doubles the accuracy of all SQL queries",
-        "It eliminates the need for an embedding model",
-        "It prevents duplicate documents from ever existing"
+        "It preserves context across chunk edges so ideas are not cut off",
+        "It doubles the accuracy of every SQL query that the agent writes",
+        "It eliminates the need for any embedding model in the whole pipeline",
+        "It prevents duplicate documents from ever existing in the corpus"
       ],
       "answer": 0,
       "explanation": "Overlapping adjacent chunks carries boundary context across splits, though too much overlap increases index size and duplicate retrieved text.",
@@ -1998,10 +1998,10 @@
       "id": 118,
       "question": "What is 'document access control' (permission-aware RAG)?",
       "options": [
-        "Ensuring retrieval and generation respect user/role permissions so users only see authorized documents",
-        "Allowing every user to read every internal file",
-        "Encrypting public documentation",
-        "Disabling metadata on all files"
+        "Making retrieval and generation respect each user's role permissions",
+        "Allowing every single user to read every internal file in the system",
+        "Encrypting the public documentation so that nobody is able to read it",
+        "Disabling the metadata fields on all of the files in the index store"
       ],
       "answer": 0,
       "explanation": "Without permission filtering at retrieval time, a RAG system might surface confidential or unauthorized records in answers.",
@@ -2015,10 +2015,10 @@
       "id": 119,
       "question": "What is a 'reciprocal rank fusion' (RRF) or score-merging step commonly used for in RAG?",
       "options": [
-        "Combining ranked lists from multiple retrievers (such as vector search and BM25) into a unified ranking",
-        "Fusing two LLMs into one binary file",
-        "Sorting documents by file creation date only",
-        "Converting text into base64"
+        "Combining ranked lists from several retrievers into a single ranking",
+        "Fusing two separate LLMs together into a single binary model file",
+        "Sorting all of the retrieved documents by their file creation date only",
+        "Converting the retrieved text into base64 before the LLM reads it"
       ],
       "answer": 0,
       "explanation": "Different retrievers use incompatible raw score scales; rank-based fusion methods like RRF combine rankings from multiple sources cleanly.",
@@ -2032,10 +2032,10 @@
       "id": 120,
       "question": "In Agentic RAG, what does an 'iterative retrieval loop' allow an agent to do?",
       "options": [
-        "Inspect initial retrieved results, notice missing details, refine the search, and retrieve more before answering",
-        "Retrieve only once and ignore the results",
-        "Skip reading retrieved context completely",
-        "Answer before the user finishes typing"
+        "Check results, notice gaps, refine the search, and retrieve more",
+        "Retrieve only a single time and then ignore whatever comes back",
+        "Skip reading the retrieved context completely when it gets long",
+        "Start answering before the user has even finished typing it all"
       ],
       "answer": 0,
       "explanation": "Complex questions often require multiple hops or refined queries as initial findings reveal new terms, entities, or gaps.",
@@ -2049,10 +2049,10 @@
       "id": 121,
       "question": "When is 'Text-to-SQL' (or structured query generation) preferable to vector search in an agent system?",
       "options": [
-        "When answering exact aggregations, filtering, joins, or counts over structured tabular data",
-        "When searching unstructured narrative paragraphs for conceptual themes",
-        "When no database schema exists",
-        "When computing cosine similarity between images"
+        "When answering exact counts, filters, joins, or sums over tabular data",
+        "When searching unstructured narrative text for broad conceptual themes",
+        "When no database schema exists anywhere for the data being queried",
+        "When computing cosine similarity between large sets of image files"
       ],
       "answer": 0,
       "explanation": "Structured metrics, exact counts, date ranges, and joins are naturally handled by querying relational tables rather than similarity search over text chunks.",
@@ -2066,10 +2066,10 @@
       "id": 122,
       "question": "Why should SQL queries generated by an agent be constrained or validated before execution?",
       "options": [
-        "To prevent destructive mutations (like DROP/DELETE), SQL injection, or expensive full-table scans",
-        "Because SQL databases cannot run SELECT statements",
-        "To make column names case-sensitive",
-        "Because LLMs never make syntax mistakes"
+        "To prevent destructive writes, SQL injection, or expensive table scans",
+        "Because most SQL databases are simply unable to run any SELECT statements",
+        "To make all of the column names case-sensitive in every database",
+        "Because LLMs never make any syntax mistakes when they write SQL"
       ],
       "answer": 0,
       "explanation": "Read-only permissions, query timeouts, row limits, and AST/schema checks protect databases from unsafe or runaway generated queries.",
@@ -2083,10 +2083,10 @@
       "id": 123,
       "question": "What does 'lost in the middle' refer to in long-context retrieval/generation?",
       "options": [
-        "Models sometimes attend better to information near the start or end of long contexts than in the middle",
-        "A database losing index files mid-query",
-        "A network packet dropped by a router",
-        "A token stuck between two vocabularies"
+        "Models often attend better to the start or end than to the middle",
+        "A database losing some of its index files in the middle of a query",
+        "A network packet that is dropped by a router somewhere mid-transit",
+        "A token that gets stuck somewhere between two different vocabularies"
       ],
       "answer": 0,
       "explanation": "Placing key evidence in the middle of a long list of passages can reduce recall compared to putting high-relevance context near the top or end—making reranking and top-k discipline valuable.",
@@ -2100,10 +2100,10 @@
       "id": 124,
       "question": "What is 'semantic chunking' compared to fixed-character chunking?",
       "options": [
-        "Splitting text along meaning/topic boundaries or structural elements rather than arbitrary fixed character counts",
-        "Splitting text every 1 byte",
-        "Removing all punctuation before indexing",
-        "Storing an entire book as a single token"
+        "Splitting along meaning or topic boundaries instead of fixed counts",
+        "Splitting the text after every single byte of the input document",
+        "Removing all of the punctuation from the text before indexing it",
+        "Storing the entire text of a book as one single token in the index"
       ],
       "answer": 0,
       "explanation": "Respecting paragraphs, headings, sections, or semantic shifts helps keep coherent ideas intact inside a chunk.",
@@ -2117,10 +2117,10 @@
       "id": 125,
       "question": "In LangGraph, what does returning a partial dictionary from a node function do?",
       "options": [
-        "Updates the graph state keys included in the returned dict (applying any configured reducers)",
-        "Crashes the graph unless every single state key is repeated",
-        "Clears all state keys not mentioned in the dictionary",
-        "Ends the graph immediately"
+        "It updates only the state keys in the dict, applying any reducers",
+        "It crashes the graph unless every single state key is repeated in it",
+        "It clears out all of the state keys not mentioned in the dictionary",
+        "It ends the whole graph run immediately without running more steps"
       ],
       "answer": 0,
       "explanation": "Nodes in LangGraph typically return a dictionary of state updates for the keys they modify, which LangGraph merges into the graph state.",
@@ -2134,10 +2134,10 @@
       "id": 126,
       "question": "Why is a `Command` / routing object or conditional edge useful when a node both updates state and chooses the next node?",
       "options": [
-        "It lets control flow and state updates stay coordinated cleanly without duplicating routing logic",
-        "It disables state persistence across nodes",
-        "It prevents loops from ever running",
-        "It replaces Python functions with SQL scripts"
+        "It keeps routing and state updates together without duplicated logic",
+        "It disables state persistence across all of the nodes in the graph",
+        "It prevents any of the loops in the graph from ever being able to run",
+        "It replaces all of the Python node functions with plain SQL scripts"
       ],
       "answer": 0,
       "explanation": "Coordinating state updates with explicit routing decisions keeps transitions clear when a step's outcome determines both state changes and the next node.",
@@ -2151,10 +2151,10 @@
       "id": 127,
       "question": "What happens in a LangGraph graph if a cycle has no exit condition to `END` and no recursion/step limit?",
       "options": [
-        "It can loop indefinitely until hitting the configured recursion limit or timing out",
-        "It automatically stops after one iteration in all cases",
-        "It deletes the state dictionary",
-        "It converts the loop into a linear list"
+        "It can keep looping until it hits the recursion limit or times out",
+        "It automatically stops itself after one single iteration in all cases",
+        "It silently deletes the whole state dictionary and then carries on",
+        "It converts the loop into a plain linear list of the same nodes"
       ],
       "answer": 0,
       "explanation": "Cyclic graphs require a clear termination path to `END` and a recursion/step limit so runaway loops are caught safely.",
@@ -2168,10 +2168,10 @@
       "id": 128,
       "question": "How does `MessagesState` (or a messages list with an add-messages reducer) help in conversational LangGraph agents?",
       "options": [
-        "It appends new messages cleanly and handles message updates/deduplication by ID",
-        "It deletes user messages automatically after each turn",
-        "It stores only numeric timestamps",
-        "It prevents tool messages from being recorded"
+        "It appends new messages and merges updates to existing ones by ID",
+        "It deletes the user messages automatically after each turn ends",
+        "It stores only the numeric timestamps and drops all message text",
+        "It prevents the tool messages from being recorded in the history"
       ],
       "answer": 0,
       "explanation": "A message-list state with an add-messages reducer appends new turns and updates existing messages matching an ID rather than overwriting history.",
@@ -2185,10 +2185,10 @@
       "id": 129,
       "question": "What is a benefit of compiling a LangGraph `StateGraph` before invoking it?",
       "options": [
-        "It validates graph structure/connections and attaches runtime options like checkpointers or interrupts",
-        "It translates Python into C++ binaries on disk",
-        "It removes all nodes from memory",
-        "It disables type checking"
+        "It validates graph structure and attaches checkpointers or interrupts",
+        "It translates the whole Python graph into compiled C++ binaries on the disk",
+        "It removes all of the nodes from memory once the graph is built",
+        "It disables all type checking for the state and the node inputs"
       ],
       "answer": 0,
       "explanation": "Compiling the `StateGraph` produces an executable runnable configured with structural checks, checkpointers, interrupts, and execution settings.",
@@ -2202,10 +2202,10 @@
       "id": 130,
       "question": "In LangGraph, what is the purpose of `interrupt_before` or an explicit interrupt inside a node?",
       "options": [
-        "To pause execution so an external caller or human can inspect state, approve, or supply input before resuming",
+        "To pause a run so a human or caller can inspect state before resuming",
         "To permanently abort the application with an unhandled exception",
-        "To speed up token generation by 10x",
-        "To clear environment variables"
+        "To speed up the token generation of the model by a factor of ten",
+        "To clear out all of the environment variables from the running process"
       ],
       "answer": 0,
       "explanation": "Interrupts pause the run and persist state via the checkpointer so execution can resume cleanly once approval or human input is provided.",
@@ -2219,10 +2219,10 @@
       "id": 131,
       "question": "In LlamaIndex, what is an `IngestionPipeline` used for?",
       "options": [
-        "Chaining document/node transformations—like chunking, metadata extraction, and embedding—in a reusable pipeline",
-        "Serving a GraphQL API to mobile apps",
-        "Running unit tests on frontend components",
-        "Managing TLS certificates"
+        "Chaining chunking, metadata, and embedding steps into a reusable flow",
+        "Serving a GraphQL API to the mobile apps that consume the indexed data",
+        "Running the unit tests for the frontend components of the web app",
+        "Managing the TLS certificates for the servers that host the index"
       ],
       "answer": 0,
       "explanation": "`IngestionPipeline` composes modular transformations (such as node parsers, extractors, and vector stores) with optional caching for repeatable data ingestion.",
@@ -2236,10 +2236,10 @@
       "id": 132,
       "question": "What does a `SentenceSplitter` or `TokenTextSplitter` do in LlamaIndex?",
       "options": [
-        "Splits text into smaller chunks/nodes respecting sentence/token boundaries and overlap settings",
-        "Translates English text into Spanish",
-        "Computes cosine similarity between two vectors",
-        "Authenticates OAuth tokens"
+        "Splits text into chunks that respect sentence or token boundaries",
+        "Translates the English input text into Spanish before it is indexed",
+        "Computes the cosine similarity between a pair of embedding vectors",
+        "Authenticates the OAuth tokens that the application users send in"
       ],
       "answer": 0,
       "explanation": "Text splitters divide long documents into chunks using boundary rules and configured chunk sizes/overlaps so nodes fit embedding and context needs.",
@@ -2253,10 +2253,10 @@
       "id": 133,
       "question": "How does a `ReActAgent` in LlamaIndex differ from a function-calling agent?",
       "options": [
-        "A ReAct agent uses prompting/parsing to reason step-by-step with Thought/Action/Observation, while a function-calling agent relies on native structured tool calling",
-        "A function-calling agent never uses tools",
-        "A ReAct agent cannot read text",
-        "They are identical classes with no differences"
+        "It reasons via parsed text steps, not native structured tool calls",
+        "A function-calling agent never makes use of any tools at any point",
+        "A ReAct agent is not able to read the text of the messages it gets",
+        "They are the identical class with no differences between them at all"
       ],
       "answer": 0,
       "explanation": "ReAct agents drive tool use through explicit reasoning/action formatting in prompts, whereas function-calling agents leverage native structured tool-call APIs when supported.",
@@ -2270,10 +2270,10 @@
       "id": 134,
       "question": "What is the role of a `ResponseSynthesizer` in a LlamaIndex query pipeline?",
       "options": [
-        "Generating the final answer from the user query and retrieved nodes using modes like compact, refine, or tree summarize",
-        "Indexing raw files into a vector database",
-        "Managing user login sessions",
-        "Generating random embeddings"
+        "Writing the final answer from the query and nodes in modes like refine",
+        "Indexing the raw source files into a vector database at ingest time only",
+        "Managing the user login sessions for the chat application frontend",
+        "Generating random embedding vectors for each of the retrieved nodes"
       ],
       "answer": 0,
       "explanation": "Response synthesizers combine retrieved context with the query using different synthesis strategies—such as compacting context, iteratively refining, or summarizing trees.",
@@ -2287,10 +2287,10 @@
       "id": 135,
       "question": "What does the `refine` response mode do when synthesizing an answer across multiple retrieved nodes?",
       "options": [
-        "It generates an initial answer from the first chunk and iteratively refines it using subsequent chunks",
-        "It discards all chunks except the last one",
-        "It returns raw JSON without calling an LLM",
-        "It sorts chunks by alphabetical order"
+        "It answers from the first chunk and refines it with each later chunk",
+        "It discards all of the chunks except for the very last retrieved one",
+        "It returns the raw JSON of the nodes without ever calling an LLM",
+        "It sorts all of the retrieved chunks in alphabetical order by text"
       ],
       "answer": 0,
       "explanation": "The `refine` mode builds and updates an answer sequentially across retrieved chunks, though it makes more LLM calls than compact modes.",
@@ -2304,10 +2304,10 @@
       "id": 136,
       "question": "Why is metadata extraction during ingestion useful in LlamaIndex?",
       "options": [
-        "It attaches structured attributes (like source filename, section, date, or category) for filtering and richer context",
-        "It shrinks the model's parameter size",
-        "It prevents documents from being searched",
-        "It replaces all text content with numbers"
+        "It attaches attributes like filename, section, or date for filtering",
+        "It shrinks the parameter size of the model that answers questions",
+        "It prevents the indexed documents from being found by any search",
+        "It replaces all of the text content of every chunk with numeric IDs"
       ],
       "answer": 0,
       "explanation": "Metadata enables targeted filtering, source attribution, and clearer context when chunks are retrieved.",
@@ -2321,10 +2321,10 @@
       "id": 137,
       "question": "What is an 'agentic workflow' pattern in modern agent development?",
       "options": [
-        "Combining structured steps, routing, loops, memory, and tool calls to solve multi-step tasks reliably",
-        "Using only a single hardcoded prompt with zero logic",
-        "Avoiding all evaluation and testing",
-        "Running LLMs without any inputs"
+        "Combining steps, routing, loops, memory, and tools for multi-step tasks",
+        "Using only a single hardcoded prompt with no logic wrapped around it at all",
+        "Avoiding all evaluation and testing so that the system ships faster",
+        "Running the LLMs without giving them any inputs at all to work with"
       ],
       "answer": 0,
       "explanation": "Modern agentic workflows blend structured control flow with dynamic LLM reasoning, tool use, memory, and verification to balance flexibility and reliability.",
@@ -2338,10 +2338,10 @@
       "id": 138,
       "question": "Why can 'over-prompting' (writing long, rigid rules for every edge case) sometimes hurt an agent?",
       "options": [
-        "Excessive or contradictory rules can crowd attention, bloat tokens, and create brittle interactions",
-        "Models ignore system prompts whenever they exceed 10 words",
-        "Longer prompts always lower API costs",
-        "Structured schemas stop working"
+        "Excessive rules can crowd attention, bloat tokens, and get brittle",
+        "Models ignore any system prompt once it exceeds ten words in length",
+        "Longer prompts always lower the API costs of the whole application",
+        "Structured output schemas stop working whenever a prompt is long"
       ],
       "answer": 0,
       "explanation": "Bloated prompts waste tokens and can confuse priorities; clear principles, good tool descriptions, examples, and code-level guardrails often work better than walls of rules.",
@@ -2355,10 +2355,10 @@
       "id": 139,
       "question": "What is 'graceful degradation' when a secondary tool or search source fails in an agent?",
       "options": [
-        "Falling back to an alternative source, partial answer with caveats, or clear explanation instead of crashing completely",
-        "Returning fake numbers silently as if they were live data",
-        "Exposing raw internal credentials to the user",
-        "Retrying infinitely until the process is killed"
+        "Falling back to another source, or explaining the gap, not crashing",
+        "Quietly returning made-up numbers as if they were real live data",
+        "Exposing the raw internal credentials to the end user of the agent",
+        "Retrying forever and ever until the process gets killed by the OS"
       ],
       "answer": 0,
       "explanation": "Graceful degradation lets an agent recover or explain limitations transparently when an optional tool or secondary data source is unavailable.",
@@ -2372,10 +2372,10 @@
       "id": 140,
       "question": "Why should sensitive write tools (like modifying permissions or sending external messages) verify parameters or state before executing?",
       "options": [
-        "To catch misrouted intent, ambiguous targets, or hallucinated parameters before real-world impact occurs",
-        "Because read tools never take arguments",
-        "To make every request take longer",
-        "Because JSON does not support strings"
+        "To catch misrouted intent or hallucinated parameters before any impact",
+        "Because read-only tools never ever take any arguments of their own at all",
+        "To make every one of the requests take noticeably longer to finish",
+        "Because JSON does not support string values in any tool arguments"
       ],
       "answer": 0,
       "explanation": "Pre-execution validation and confirmation checks reduce costly mistakes on actions that alter state or communicate externally.",
@@ -2389,10 +2389,10 @@
       "id": 141,
       "question": "In Agentic RAG, what is 'hallucination' in a generated answer?",
       "options": [
-        "Stating fabricated, unsupported, or contradictory facts as if they were true or grounded in sources",
-        "Using a fast embedding model",
-        "Retrieving zero documents when none exist",
-        "Formatting text with bullet points"
+        "Stating fabricated or unsupported facts as though they were true",
+        "Using a very fast embedding model to index the documents quickly",
+        "Retrieving zero documents when none exist in the knowledge base",
+        "Formatting the text of the answer with bullet points and headings"
       ],
       "answer": 0,
       "explanation": "Hallucination occurs when a model invents claims or extrapolates beyond evidence without basis or verification.",
@@ -2406,10 +2406,10 @@
       "id": 142,
       "question": "How can 'context compression' or extracting only relevant snippets from large retrieved chunks help an agent?",
       "options": [
-        "It reduces irrelevant tokens in the prompt, lowers cost, and keeps focus on key facts",
-        "It deletes all facts from the document",
-        "It requires retraining the embedding model",
-        "It prevents citations from being used"
+        "It cuts irrelevant tokens, lowers cost, and keeps focus on key facts",
+        "It deletes all of the facts from the retrieved document chunks first",
+        "It requires retraining the embedding model on every single query",
+        "It prevents any citations from ever being used in the final answer"
       ],
       "answer": 0,
       "explanation": "Filtering or distilling verbose passages down to relevant excerpts keeps context focused and reduces token overhead.",
@@ -2423,10 +2423,10 @@
       "id": 143,
       "question": "What is 'multi-hop reasoning' in knowledge retrieval or QA?",
       "options": [
-        "Connecting clues across multiple documents or intermediate steps to reach the answer",
-        "Answering a question using a single word lookup",
-        "Jumping between two unrelated web pages randomly",
-        "Running one embedding call on one sentence"
+        "Connecting clues across several documents or steps to reach an answer",
+        "Answering any question by doing a single word lookup in one lookup table",
+        "Jumping at random between two unrelated web pages on the internet",
+        "Running just one embedding call on one sentence of the user input"
       ],
       "answer": 0,
       "explanation": "Multi-hop questions require chaining information—such as finding an entity in one source and looking up its attributes or relations in another.",
@@ -2440,10 +2440,10 @@
       "id": 144,
       "question": "Why is 'schema drift' or 'API contract change' a risk for tool-using agents in production?",
       "options": [
-        "If an underlying API changes fields or error formats and the agent's tool definition/handling is out of sync, tool calls fail",
-        "APIs never change once deployed",
-        "Schema changes only affect CSS colors",
-        "Agents automatically rewrite backend microservices safely"
+        "If an API changes fields or errors, an out-of-sync tool call fails",
+        "APIs never change at all once they have been deployed to production",
+        "Schema changes only ever affect the CSS colors of the web interface",
+        "Agents automatically and safely rewrite the backend microservices"
       ],
       "answer": 0,
       "explanation": "Changes to external APIs, database columns, or tool schemas can break agent calls unless tool definitions, parsers, and tests stay aligned.",
@@ -2457,10 +2457,10 @@
       "id": 145,
       "question": "What does 'regression testing' do when you change an agent's prompt, model version, or retriever?",
       "options": [
-        "Verifies that previously working test cases still pass and checks whether metrics improved or degraded",
-        "Reverts all git commits automatically",
-        "Deletes the test suite after running once",
-        "Measures only disk free space"
+        "It checks that old test cases still pass and whether metrics changed",
+        "It automatically reverts every git commit made since the last run",
+        "It deletes the entire test suite after it has been run just once",
+        "It measures only the total amount of free disk space on the test machine"
       ],
       "answer": 0,
       "explanation": "Agent changes often improve one scenario while breaking another; running a consistent eval suite catches regressions before or after shipping.",
@@ -2474,10 +2474,10 @@
       "id": 146,
       "question": "Why is comparing a new prompt or model against a baseline on the *same* evaluation dataset important?",
       "options": [
-        "It gives an apples-to-apples comparison so differences reflect the change rather than different test inputs",
-        "Because running on different inputs always gives higher scores",
-        "Because baselines never need metrics",
-        "Because datasets cannot be reused"
+        "It ensures differences reflect the change, not different test inputs",
+        "Because running on different inputs always gives much higher scores",
+        "Because baselines never need any metrics to be measured against them",
+        "Because datasets cannot be reused once they have been run one time"
       ],
       "answer": 0,
       "explanation": "Evaluating candidate changes on a shared test set against a baseline lets you measure real gains, trade-offs, and regressions objectively.",
@@ -2491,10 +2491,10 @@
       "id": 147,
       "question": "What is 'inter-rater agreement' or human calibration useful for when building an evaluation rubric?",
       "options": [
-        "Checking whether evaluators/judges apply scoring criteria consistently so labels and rubrics are reliable",
-        "Replacing all rubric criteria with random numbers",
-        "Speeding up network requests",
-        "Compressing vector indexes"
+        "Checking that evaluators apply the scoring criteria consistently",
+        "Replacing all of the rubric criteria with randomly chosen numbers",
+        "Speeding up the network requests that the evaluators send to the API",
+        "Compressing the vector indexes that are used for the evaluation set"
       ],
       "answer": 0,
       "explanation": "Clear rubrics and checking consistency across human raters (and aligning LLM judges with human judgments) make evaluation scores trustworthy.",
@@ -2508,10 +2508,10 @@
       "id": 148,
       "question": "Why should 'time-to-first-token' (TTFT) matter in interactive agent user interfaces?",
       "options": [
-        "It affects how quickly the user sees initial progress or streaming response rather than staring at a blank screen",
-        "It determines the total number of parameters in the model",
-        "It replaces the need for accuracy metrics",
-        "It only applies to batch overnight jobs"
+        "It shows how soon the user sees progress instead of a blank screen",
+        "It determines the total number of parameters in the language model",
+        "It replaces the need to track any accuracy metrics for the agent",
+        "It only applies to overnight batch jobs that run without any users"
       ],
       "answer": 0,
       "explanation": "Low TTFT and early status/streaming updates keep interactive agent experiences feeling responsive even when multi-step work takes several seconds.",
@@ -2525,10 +2525,10 @@
       "id": 149,
       "question": "What is a common pitfall of evaluating an agent solely on happy-path prompts?",
       "options": [
-        "It misses edge cases like ambiguous requests, missing data, tool failures, or adversarial inputs",
-        "Happy-path prompts are always harder than edge cases",
-        "Edge cases never occur in real usage",
-        "Happy-path tests cannot be automated"
+        "It misses edge cases such as vague requests, tool errors, bad data",
+        "Happy-path prompts are always far harder than the usual edge cases",
+        "Edge cases never occur at all anywhere in real usage of the product",
+        "Happy-path tests cannot be automated in any kind of eval harness"
       ],
       "answer": 0,
       "explanation": "Real-world failures frequently cluster around messy inputs, empty search results, rate limits, conflicting constraints, and edge cases.",
@@ -2542,10 +2542,10 @@
       "id": 150,
       "question": "What is a practical best practice when building an AI agent application from scratch?",
       "options": [
-        "Start simple with clear tools, observability, and evals, then add complexity (like routing, sub-agents, or memory) where evidence shows a need",
-        "Start immediately with 10 autonomous agents and zero logging",
-        "Skip testing until after full public launch",
-        "Assume default prompts work for every domain without iteration"
+        "Start simple with tools and evals, then add complexity where needed",
+        "Start with ten autonomous agents on day one and skip all of the logging",
+        "Skip all of the testing until after the full public launch is done",
+        "Assume the default prompts will work for every domain without iteration"
       ],
       "answer": 0,
       "explanation": "Starting with a clean baseline, full tracing, and concrete evaluations lets you add graph complexity, specialized retrievers, or multi-agent roles purposefully based on real failure modes.",
